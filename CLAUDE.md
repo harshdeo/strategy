@@ -2,7 +2,11 @@
 
 Anvest's business workspace: the seed and partner decks, one-pager, data-provenance memo, the monthly operating model, outreach templates and tracker, and internal funding/GTM strategy. No product code lives here. This is its own git repository, split out of the ops repository's business/Strategy folder on 2026-10-20; earlier history stays in `ops`.
 
-Claude Code also loads the engineering guide at `/Users/harsh/anvest/CLAUDE.md`, because this folder sits inside the engineering workspace. For business work only its collaboration rules apply: commit only your own paths and never push without an explicit ask.
+The workspace guide at `/Users/harsh/anvest/CLAUDE.md` supplies the shared collaboration rules and documentation contract for business work. Commit only your own paths and push only when the user explicitly asks. Update established strategy materials in place.
+
+Save new Anvest project documents in the local workspace [docs folder](../docs/README.md). Cloud copies require an explicit request from the user. See the [workspace documentation contract](../CLAUDE.md#documentation-contract).
+
+Before you finish, remove scratch you created (worktrees, exports, throwaway databases, containers, duplicate installs) and never delete what you did not create. See the [workspace scratch-hygiene rules](../CLAUDE.md#scratch-hygiene).
 
 ## Where things are
 - `README.md`: the file guide. Read it first; it lists every current material and what it is for.
