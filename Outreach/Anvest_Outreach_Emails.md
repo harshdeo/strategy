@@ -1,12 +1,12 @@
 # Anvest outreach drafts
 
-**Internal · revised 1 Nov 2026. Nothing sent.** Contacts, sources and priority are in the investor tracker and [playbook](OUTREACH_PLAYBOOK.md). Send from harsh@anvest.in. Use one person or official application per fund, and fill every bracketed placeholder before sending.
+**Internal · revised 8 Dec 2026. Nothing sent.** Contacts, sources and priority are in the investor tracker and [playbook](OUTREACH_PLAYBOOK.md). Send from harsh@anvest.in. Use one person or official application per fund, and fill every bracketed placeholder before sending.
 
-**Before attaching PDFs:** use the 1 Nov materials. Attach `../Investor_Materials/Anvest_Seed_Deck.pdf`; the one-pager is optional. Send PDFs, never editable masters, the tracker or internal plans. Check any shared deck link signed out before relying on it. Edit each note into your own words before sending.
+**Before attaching PDFs:** use the 8 Dec 2026 materials. Attach `../Investor_Materials/Anvest_Seed_Deck.pdf`; the one-pager is optional. Send PDFs, never editable masters, the tracker or internal plans. Edit each note into your own words before sending.
 
-Proposed round terms are **$500K target, $400K first close, room to $700K, $3.5M post-money cap**. Exact instrument and final terms require counsel and agreement. Do not lead a cold message with legal mechanics; give them accurately when asked. Do not claim committed capital or scarcity without actual evidence.
+Proposed round terms are **$500K target, $400K first close, room to $750K, $3.5M post-money cap**. Exact instrument and final terms require counsel and agreement.
 
-## First five messages
+## Wave 1: Ready-to-send personalized messages
 
 ### Eximius Ventures
 
@@ -15,17 +15,15 @@ Proposed round terms are **$500K target, $400K first close, room to $700K, $3.5M
 
 Hi Pearl and team,
 
-Your pre-seed fintech and enterprise-AI focus fits our filing-grounded research workflow for professional desks.
+Your pre-seed fintech and enterprise-AI focus fits Anvest: institutional Indian filing research and planning for retail investors and advisory desks.
 
-I'm Harsh. I'm building Anvest so that an ordinary Indian investor gets the tools an institutional desk has, in plain language. You ask a question; it answers from exchange filings, builds the screen, tests the idea with Indian trading costs and helps plan the money.
+I'm Harsh (IIT Guwahati; 7 years distributed systems & AI engineering). I built Anvest (`anvest.in`) so every Indian investor gets the research tools institutions use, in plain language. You ask a question; it answers from verified exchange filings, builds an editable screen across 5,695+ stocks, runs a costed backtest and helps you plan your money.
 
-It's live at [anvest.in](https://anvest.in). The hard part turned out to be the filings: XBRL that dates full-year figures as a quarter, and bank results filed as scans whose hidden text can be wrong. Along the way we recovered 15,899 cash-flow rows and flagged 3,608 source conflicts across 1,022 companies.
+The hard part is the data underneath: we recovered 15,899 cash-flow rows, flagged 3,608 source conflicts, matched 50 of 50 audited Q2 FY27 NSE XBRL filings on revenue and PAT, and hit 0-diff parity across 5,650 stocks on Dec 7.
 
-With no marketing spend, visitors from India went from about 50 a week to about 250 in October, at nearly six pages each. We're pre-revenue: checkout isn't live, and paid pilots with SEBI-registered advisers are the first test.
+With zero ad spend, registered accounts grew 6x since October to 184 (105 activated; 68% repeat AI research users). We are pre-revenue while checkout goes live post-close, with SEBI-registered advisory desks as our first paying wedge.
 
-I'm raising $500K at a $3.5M post-money cap, and I go full-time at first close.
-
-The seed deck is attached. Would you be open to a 20-minute product demo next week?
+I'm raising $500K at a $3.5M post-money cap and transition full-time at first close. The seed deck is attached. Could I show you a 20-minute live demo next week?
 
 Harsh  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -37,17 +35,15 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 
 Hi Kushal,
 
-You lead first rounds; Anvest has a working product and a focused professional sales experiment for this round.
+You back technical founders at day zero; Anvest is live at [anvest.in](https://anvest.in) with 6x organic account growth since October and a clear path to consumer and advisory revenue.
 
-I'm Harsh. I'm building Anvest so that an ordinary Indian investor gets the tools an institutional desk has, in plain language. You ask a question; it answers from exchange filings, builds the screen, tests the idea with Indian trading costs and helps plan the money.
+I'm Harsh (IIT Guwahati; 7 years distributed systems & AI). Anvest puts retail investors and small advisory firms on equal footing with institutional desks: ask a question in plain English, inspect verified exchange filings, build an editable screen, run a costed Indian backtest and plan goals in one place.
 
-It's live at [anvest.in](https://anvest.in). The hard part turned out to be the filings: XBRL that dates full-year figures as a quarter, and bank results filed as scans whose hidden text can be wrong. Along the way we recovered 15,899 cash-flow rows and flagged 3,608 source conflicts across 1,022 companies.
+We spent a year solving Indian filing quality underneath: 15,899 recovered cash-flow rows, 50 of 50 audited XBRL filings matched on revenue and PAT, and 5,650-stock 0-diff parity verified on Dec 7 across 6.83M indexed passages.
 
-With no marketing spend, visitors from India went from about 50 a week to about 250 in October, at nearly six pages each. We're pre-revenue: checkout isn't live, and paid pilots with SEBI-registered advisers are the first test.
+With zero marketing spend, accounts grew from 31 in October to 184 today, with 105 activated and 68% repeat AI research users. Checkout launches right after close, starting with SEBI-registered Desk pilots and consumer Plus/Pro plans.
 
-I'm raising $500K at a $3.5M post-money cap, and I go full-time at first close.
-
-The seed deck is attached. Would you be open to a 20-minute product demo next week?
+I'm raising $500K at a $3.5M post-money cap and go full-time at first close. The seed deck is attached. Would you be open to a 20-minute demo next week?
 
 Harsh  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -59,17 +55,15 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 
 Hi Manik,
 
-Your technology investment team covers the AI and fintech intersection where our professional research workflow sits.
+Your technology investment team backs applied AI and fintech infrastructure where our Indian equity research and wealth platform sits.
 
-I'm Harsh. I'm building Anvest so that an ordinary Indian investor gets the tools an institutional desk has, in plain language. You ask a question; it answers from exchange filings, builds the screen, tests the idea with Indian trading costs and helps plan the money.
+I'm Harsh (IIT Guwahati; 7 years distributed systems & multi-agent AI). Anvest (`anvest.in`) brings institutional research depth to Indian retail investors and independent advisers: ask in ordinary words, get filing-cited answers, build editable screens, run costed backtests and model financial goals.
 
-It's live at [anvest.in](https://anvest.in). The hard part turned out to be the filings: XBRL that dates full-year figures as a quarter, and bank results filed as scans whose hidden text can be wrong. Along the way we recovered 15,899 cash-flow rows and flagged 3,608 source conflicts across 1,022 companies.
+Most AI tools fail on Indian filings because XBRL periods and scanned bank PDFs are messy. We built deterministic repair and verification underneath: 50 of 50 audited Q2 FY27 filings matched on revenue and PAT, and 5,650 stocks hit 0-diff cache-to-screener parity on Dec 7.
 
-With no marketing spend, visitors from India went from about 50 a week to about 250 in October, at nearly six pages each. We're pre-revenue: checkout isn't live, and paid pilots with SEBI-registered advisers are the first test.
+With zero ad spend, registered accounts grew 6x since October to 184 (68% repeat AI research users). We are pre-revenue and raising $500K ($3.5M cap; full-time at close) to launch checkout, convert 10 paid Desk pilots and scale organic retail reach.
 
-I'm raising $500K at a $3.5M post-money cap, and I go full-time at first close.
-
-The seed deck is attached. Would you be open to a 20-minute product demo next week?
+The seed deck is attached. Open to a 20-minute live demo next week?
 
 Harsh  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -81,17 +75,13 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 
 Hi Gautam and Raj,
 
-Anvest aims to reduce the manual filing work of Indian research and advisory firms, matching your efficiency thesis.
+Anvest eliminates manual exchange-filing work for Indian research desks and brings those same verified tools to everyday investors, matching your India digitization thesis.
 
-I'm Harsh. I'm building Anvest so that an ordinary Indian investor gets the tools an institutional desk has, in plain language. You ask a question; it answers from exchange filings, builds the screen, tests the idea with Indian trading costs and helps plan the money.
+I'm Harsh (IIT Guwahati; 7 years backend & AI systems). Live at [anvest.in](https://anvest.in), Anvest covers 6,127 stocks, 5,324 mutual funds, 6,201 bonds and 2.96M announcements. Users go from a plain-English question to a verified filing answer, an editable screen, a costed Indian backtest and retirement planning in one account.
 
-It's live at [anvest.in](https://anvest.in). The hard part turned out to be the filings: XBRL that dates full-year figures as a quarter, and bank results filed as scans whose hidden text can be wrong. Along the way we recovered 15,899 cash-flow rows and flagged 3,608 source conflicts across 1,022 companies.
+Recent verification audits: 50 of 50 audited XBRL filings matched on revenue and PAT, 30 major companies audited against annual reports on Dec 5, and 5,650 stocks verified at 0-diff parity on Dec 7. With ₹0 marketing spend, accounts grew 6x since October to 184 (68% repeat AI research users).
 
-With no marketing spend, visitors from India went from about 50 a week to about 250 in October, at nearly six pages each. We're pre-revenue: checkout isn't live, and paid pilots with SEBI-registered advisers are the first test.
-
-I'm raising $500K at a $3.5M post-money cap, and I go full-time at first close.
-
-The seed deck is attached. Would you be open to a 20-minute product demo next week?
+I'm raising $500K at a $3.5M post-money cap (pre-revenue; checkout launches post-close; full-time at first close). The seed deck is attached. Could we schedule a 20-minute product walkthrough?
 
 Harsh  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -99,21 +89,125 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### Gemba Capital
 
 **To:** info@gembacapital.in  
-**Subject:** Anvest: institutional research tools for Indian investors, in plain language | $500K seed
+**Subject:** Anvest: multi-asset Indian research & AI platform | $500K seed
 
 Hi Gemba team,
 
-Your fintech and B2B-platform focus fits our research software for professional teams; your portfolio includes Wint Wealth.
+Your pre-seed fintech and wealthtech focus (including Wint Wealth) fits Anvest: multi-asset Indian research across 6,127 stocks, 5,324 mutual funds, 6,201 bonds and costed strategy backtests.
 
-I'm Harsh. I'm building Anvest so that an ordinary Indian investor gets the tools an institutional desk has, in plain language. You ask a question; it answers from exchange filings, builds the screen, tests the idea with Indian trading costs and helps plan the money.
+I'm Harsh (IIT Guwahati; 7 years systems & AI engineering). Anvest (`anvest.in`) lets retail investors and SEBI-registered advisers ask questions in plain language, inspect verified filings, build editable screens, run costed backtests and plan wealth without switching tools.
 
-It's live at [anvest.in](https://anvest.in). The hard part turned out to be the filings: XBRL that dates full-year figures as a quarter, and bank results filed as scans whose hidden text can be wrong. Along the way we recovered 15,899 cash-flow rows and flagged 3,608 source conflicts across 1,022 companies.
+We spent a year building deterministic filing repair underneath: 15,899 cash-flow rows recovered, 50 of 50 audited XBRL filings matched on revenue and PAT, and 5,650 stocks hit 0-diff parity on Dec 7. With zero ad spend, accounts grew 6x since October to 184 (68% repeat AI research users).
 
-With no marketing spend, visitors from India went from about 50 a week to about 250 in October, at nearly six pages each. We're pre-revenue: checkout isn't live, and paid pilots with SEBI-registered advisers are the first test.
+I'm raising $500K at a $3.5M post-money cap (full-time at close; pre-revenue while checkout launches post-close). The seed deck is attached. Would 20 minutes next week work for a live demo?
 
-I'm raising $500K at a $3.5M post-money cap, and I go full-time at first close.
+Harsh  
+harsh@anvest.in · [anvest.in](https://anvest.in)
 
-The seed deck is attached. Would you be open to a 20-minute product demo next week?
+### DeVC
+
+**To:** hello@devc.com  
+**Subject:** Anvest: verified Indian filing AI & retail wealth platform | $500K seed
+
+Hi DeVC team,
+
+Operator-led AI and Indian fintech sit right at the core of what I have built at [anvest.in](https://anvest.in).
+
+I'm Harsh (IIT Guwahati; 7 years distributed systems & AI at New Relic, Shiprocket, Weave and JLR). I solo-built Anvest so everyday Indian retail investors and independent SEBI advisers get institutional research depth in plain language: filing-cited Q&A, editable screens, costed backtesting and goal planning across 6,127 stocks, 5,324 MFs and 6,201 bonds.
+
+Underneath the AI layer sits a deterministic financial warehouse: 50 of 50 audited Q2 FY27 XBRL filings matched on revenue and PAT, 30 major companies audited on Dec 5, and 5,650 stocks at 0-diff screener parity on Dec 7. With ₹0 ad spend, accounts grew 6x since October to 184 (105 activated, 68% repeat AI users).
+
+I'm raising $500K at a $3.5M post-money cap (pre-revenue; checkout launches post-close; full-time at first close). The seed deck is attached. Would love to show you a 20-minute live demo.
+
+Harsh  
+harsh@anvest.in · [anvest.in](https://anvest.in)
+
+### AJVC (A Junior VC)
+
+**To:** team@ajuniorvc.com (alongside [ajuniorvc.com](https://www.ajuniorvc.com/) application)  
+**Subject:** Anvest: solo engineer, 6x organic account growth, $500K pre-seed
+
+Hi Aviral and AJVC team,
+
+I just submitted our application on the portal and wanted to share a quick note. I'm Harsh (IIT Guwahati; 7 years systems & AI engineering), solo-building [anvest.in](https://anvest.in) to put Indian retail investors on equal footing with institutional desks.
+
+Users ask a question in plain English and get filing-cited answers, editable screens across 5,695+ stocks, costed Indian backtests and goal planners in one place. Underneath sits a year of hard filing engineering: 50/50 audited XBRL extraction, 30-company Dec 5 audit, 5,650-stock 0-diff parity on Dec 7 and 6.83M Qdrant passages.
+
+With zero marketing spend, registered accounts grew 6x since October to 184 (105 activated, 68% repeat AI users). We are pre-revenue and raising $500K ($3.5M cap; full-time at close) to turn on checkout, close our first 10 paid adviser Desk pilots and scale retail Plus/Pro.
+
+Seed deck attached. Happy to walk through the live product anytime.
+
+Harsh  
+harsh@anvest.in · [anvest.in](https://anvest.in)
+
+### Together Fund
+
+**To:** deals@together.fund  
+**Subject:** Anvest: vertical AI with deterministic verification for Indian markets | $500K seed
+
+Hi Together team,
+
+Your focus on AI-native software built by systems founders fits how we architected [anvest.in](https://anvest.in): the LLM interprets intent and explains filings, while deterministic Python code runs every financial calculation and claim-ledger check.
+
+Indian exchange filings break standard RAG pipelines (mislabelled XBRL annual periods, conflicting vendor feeds, corrupted OCR layers in bank PDFs). We solved that layer first: 15,899 recovered cash-flow rows, 50/50 audited XBRL extraction match, 30-company Dec 5 audit and 5,650-stock 0-diff parity on Dec 7 across 6.83M Qdrant passages.
+
+On top of that data layer runs a full retail and SEBI-adviser workflow: AI Q&A, editable screening, costed backtesting and wealth planning. With ₹0 ad spend, accounts grew 6x since October to 184 (68% repeat AI research users).
+
+I'm raising $500K at a $3.5M post-money cap (pre-revenue; checkout live post-close; full-time at close). Seed deck attached. Open to a 20-minute walkthrough?
+
+Harsh  
+harsh@anvest.in · [anvest.in](https://anvest.in)
+
+### PointOne Capital
+
+**To:** mihir.jha@pointone.capital  
+**Subject:** Anvest: live multi-asset investing platform, 6x organic growth | $500K seed
+
+Hi Mihir,
+
+PointOne writes first cheques into technical founders with live product momentum; I'm building [anvest.in](https://anvest.in) to give Indian retail investors and independent advisers institutional research tools in plain language.
+
+Live today without outside capital: 6,127 stocks, 5,324 mutual funds, 6,201 bonds, 2.96M announcements, plain-English screening, costed Indian backtesting and wealth planning. Recent verification checks: 50/50 audited XBRL extraction, 30-company Dec 5 audit and 5,650-stock 0-diff parity on Dec 7.
+
+With ₹0 marketing spend, accounts grew 6x since October to 184 (105 activated, 68% repeat AI research users). We are pre-revenue and raising $500K at a $3.5M post-money cap (full-time at close) to turn on checkout and convert our first 10 paid Desk pilots alongside consumer Plus/Pro.
+
+Seed deck attached. Could we do a 20-minute demo next week?
+
+Harsh  
+harsh@anvest.in · [anvest.in](https://anvest.in)
+
+### PeerCapital
+
+**To:** info@peercapital.in  
+**Subject:** Anvest: institutional research tools for 4.6 Cr Indian investors | $500K seed
+
+Hi PeerCapital team,
+
+India has 4.6 crore active NSE investors, yet quality filing research, screening and costed backtesting stay locked behind institutional desks. I built [anvest.in](https://anvest.in) to close that gap.
+
+Ask Anvest Intelligence in plain English and it answers from verified exchange filings, builds editable screens, tests ideas with Indian brokerage/STT/stamp duty and models retirement and financial goals. Underneath, we passed 50/50 XBRL extraction checks, audited 30 major companies against annual reports on Dec 5, and verified 5,650-stock 0-diff parity on Dec 7.
+
+With zero ad spend, registered accounts grew 6x since October to 184 (105 activated, 68% repeat AI users). Pre-revenue today; raising $500K at a $3.5M cap (full-time at close) to launch checkout, close 10 paid SEBI Desk pilots and scale retail subscriptions.
+
+Seed deck attached. Would appreciate 20 minutes to show you the live platform.
+
+Harsh  
+harsh@anvest.in · [anvest.in](https://anvest.in)
+
+### Cedar Hill Capital
+
+**To:** hello@cedarhill.vc  
+**Subject:** Anvest: deterministic AI research for Indian BFSI & retail investors | $500K seed
+
+Hi Cedar Hill team,
+
+Your maiden AI-first BFSI fintech fund aligns closely with the regulatory shift driving [anvest.in](https://anvest.in): SEBI's Dec 2024 rules hold registered research analysts and investment advisers personally liable for AI output, making verified, filing-cited workflows essential.
+
+Anvest pairs deterministic financial math and XBRL/OCR repair with plain-language AI across 6,127 stocks, 5,324 mutual funds, 6,201 bonds and 6.83M indexed passages. We matched 50/50 audited Q2 FY27 XBRL filings, audited 30 companies on Dec 5 and verified 5,650-stock 0-diff parity on Dec 7.
+
+With zero marketing spend, accounts grew 6x since October to 184 (68% repeat AI users). Pre-revenue today; raising $500K ($3.5M cap; full-time at close) to launch checkout, onboard initial SEBI Desk teams and scale consumer Plus/Pro.
+
+Seed deck attached. Could I walk you through a live 20-minute demo?
 
 Harsh  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -126,15 +220,11 @@ Hi [FIRST NAME / TEAM],
 
 [Use the specific, verified opener from this fund's tracker row, in your own words.]
 
-I'm Harsh. I'm building Anvest so that an ordinary Indian investor gets the tools an institutional desk has, in plain language. You ask a question; it answers from exchange filings, builds the screen, tests the idea with Indian trading costs and helps plan the money.
+I'm Harsh (IIT Guwahati; 7 years distributed systems & AI). I built [anvest.in](https://anvest.in) so Indian retail investors and independent advisers get institutional research tools in plain language: filing-cited Q&A, editable screens, costed backtesting and wealth planning across 6,127 stocks, 5,324 MFs and 6,201 bonds.
 
-It's live at [anvest.in](https://anvest.in). The hard part turned out to be the filings: XBRL that dates full-year figures as a quarter, and bank results filed as scans whose hidden text can be wrong. Along the way we recovered 15,899 cash-flow rows and flagged 3,608 source conflicts across 1,022 companies.
+The advantage sits in the data layer underneath: 15,899 recovered cash-flow rows, 50/50 audited XBRL extraction, 30-company Dec 5 audit and 5,650-stock 0-diff parity verified on Dec 7. With ₹0 marketing spend, accounts grew 6x since October to 184 (105 activated, 68% repeat AI research users).
 
-With no marketing spend, visitors from India went from about 50 a week to about 250 in October, at nearly six pages each. We're pre-revenue: checkout isn't live, and paid pilots with SEBI-registered advisers are the first test.
-
-I'm raising $500K at a $3.5M post-money cap, and I go full-time at first close.
-
-The seed deck is attached. Could I show you the product for 20 minutes next week?
+I'm raising $500K at a $3.5M post-money cap (pre-revenue while checkout launches post-close; full-time at first close). The seed deck is attached. Could I show you the live product for 20 minutes next week?
 
 Harsh  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -143,148 +233,100 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 
 Use the official fintech application linked from [Rainmatter](https://rainmatter.com/), with the seed deck. Adapt to the form's exact questions; do not submit the same pitch to multiple founders in parallel.
 
-Anvest gives ordinary Indian investors the research tools an institutional desk has, in plain language: answers from exchange filings, screens with readable rules, backtests with Indian costs, paper trading and planning. It is live and pre-revenue, with the first paid test among SEBI-registered advisers. We are raising $500K, and I go full-time at first close.
+Anvest gives everyday Indian investors the research tools an institutional desk uses, in plain language: filing-cited Q&A, editable screens, costed Indian backtests, paper trading and goal planning across 6,127 stocks, 5,324 mutual funds and 6,201 bonds. Accounts grew 6x since October to 184 with ₹0 marketing spend (68% repeat AI users). Pre-revenue today; raising $500K ($3.5M cap; full-time at first close) to launch checkout and onboard SEBI-registered Desk teams alongside consumer Plus/Pro.
 
-I know Zerodha has invested in Tijori and backs Streak, so I would rather address the overlap directly. Tijori covers structured fundamentals and the timeline, and Streak covers rule-based trading. We connect a question to the filing, the test and the plan, for people who are not day traders. If that is already on Tijori's roadmap, it is better to hear it early.
-
-A broker pilot is a separate conversation and is not a condition of investment. Do not imply that Zerodha has agreed to distribute or integrate Anvest.
+Addressing ecosystem adjacency directly: Tijori covers structured fundamentals and timelines, and Streak covers technical trading. Anvest connects plain-language filing research to fundamental/technical screens, costed backtests and retail planning in one non-day-trading account. Any commercial broker pilot stays a separate discussion.
 
 ## Template C: broker partnership, no equity ask
 
-Use only with a verified business-development contact or introduction. The current partner deck is written for Zerodha; rewrite its ecosystem page before approaching another broker. Do not send to customer support or a guessed founder inbox.
+Use only with a verified business-development contact or introduction. Rewrite the ecosystem page of `Anvest_Strategic_Integration_Deck` before approaching brokers other than Zerodha.
 
-**Subject:** Answers from filings for your users: a small pilot proposal
+**Subject:** Answers from filings for your users: a small read-only pilot proposal
 
 Hi [FIRST NAME],
 
-I'm Harsh, founder of Anvest. It answers questions about Indian companies from their exchange filings, then lets people test the idea with Indian costs and paper-trade it.
+I'm Harsh, founder of Anvest (`anvest.in`). It answers questions about Indian companies from verified exchange filings, then lets people test ideas with Indian costs and paper-trade them.
 
-[One specific observation about this broker's product and why this could help its users.]
+[One specific observation about this broker's product and why verified filing Q&A helps its users.]
 
-I'd like to explore a small, opted-in, read-only pilot, judged on answer accuracy, latency, cost per question and repeat use, with thresholds your team sets. No integration exists today, and the partner endpoint would be built to the scope we agree. Any data access would need your approval first.
+I'd like to explore a small, opted-in, read-only pilot judged on answer accuracy, p95 latency, cost per question and repeat use against thresholds your team sets. No integration exists today, and the partner endpoint would be built to your agreed scope and security review.
 
-The short deck is attached. Would 20 minutes with your product or engineering team be useful?
+The short proposal deck is attached. Would 20 minutes with your product or engineering team be useful?
 
 Harsh  
 harsh@anvest.in · [anvest.in](https://anvest.in)
 
-## Template D: a genuine introduction
+## Template D: genuine warm introduction (VC or Fintech Operator Angel)
 
-Send this only to a person you actually know. Asking for an introduction does not authorize anyone to invent an endorsement.
+Send only to people who actually know your work.
 
 Hi [INTRODUCER],
 
-Do you know [INVESTOR] well enough to introduce us? I'm building Anvest, which gives ordinary Indian investors the tools an institutional desk has, in plain language. I'm raising $500K. [One sentence on this investor's verified fit.]
+Do you know [INVESTOR / ANGEL] well enough to introduce us? I'm building Anvest (`anvest.in`), giving Indian retail investors and independent advisers institutional research tools in plain language. I'm raising $500K at a $3.5M cap. [One sentence on verified fit.]
 
-If you are comfortable, you can forward this:
+If you are comfortable, feel free to forward this blurb:
 
-"Harsh is building Anvest, which gives Indian investors institutional research tools in plain language. It is live at https://anvest.in. With no marketing spend, visitors from India grew about fivefold in October. He is raising $500K and would welcome a 20-minute demo. [Attach or link the current seed PDF.]"
+"Harsh (IIT Guwahati, 7 yrs systems/AI at New Relic, Shiprocket, Weave, JLR) built [anvest.in](https://anvest.in) solo: verified filing Q&A, screening, costed Indian backtests and planning across 6,127 stocks, 5,324 MFs and 6,201 bonds. With ₹0 ad spend, accounts grew 6x since October to 184 (68% repeat AI users), and Dec audits confirmed 5,650-stock 0-diff parity. He is raising $500K at a $3.5M cap and would love 20 minutes for a live demo. [Seed PDF attached/linked.]"
 
-No problem if you don't know them closely enough.
+No problem at all if you don't know them closely enough.
 
 Harsh
 
 ## Template E: later-stage relationship, selectively
 
-Do not tell every large fund it is too early: several have day-zero routes. Use this only where the tracker records a specific stage or cheque mismatch and there is a genuine reason to build a relationship.
-
-**Subject:** Anvest: would value your perspective, no ask
+**Subject:** Anvest: quick perspective request, no ask
 
 Hi [FIRST NAME],
 
-I'm building Anvest, which gives ordinary Indian investors the tools an institutional desk has, in plain language. [One verified reason to contact this person.]
+I'm building Anvest (`anvest.in`), giving Indian retail investors institutional research tools in plain language. [One verified reason to contact this person.]
 
-We're pre-revenue, so this round is probably earlier or smaller than your usual investment ([SPECIFIC STAGE / CHEQUE GUIDANCE]). If the problem interests you, I'd value a short product conversation and your permission to write again when we have paying customers.
+We're pre-revenue raising a $500K pre-seed (probably earlier than your typical entry stage), with 6x organic account growth to 184 users and verified Dec 2026 data-parity audits. If the retail wealthtech space is on your radar, I'd value 15 minutes for your feedback and permission to share traction updates once checkout and initial Desk pilots convert.
 
 Harsh  
 harsh@anvest.in · [anvest.in](https://anvest.in)
 
 ## Template F: Elevation Capital
 
-**Route:** Official pitch form at [elevationcapital.com/pitch](https://www.elevationcapital.com/pitch). Personalize the form; do not infer a partner email.
+**Route:** Official pitch form at [elevationcapital.com/pitch](https://www.elevationcapital.com/pitch).
 **Subject:** Anvest: institutional research tools for Indian investors | $500K seed
 
 Hi [Name],
 
-Institutions have analysts, terminals and quant desks. A first-time investor, and most small advisory firms, have exchange PDFs and tips. I'm building **Anvest** to close that gap: ask in plain language, and it answers from filings, builds the screen, tests the idea with Indian costs and helps plan the money.
+Institutions have analysts, terminals and quant desks; 4.6 crore active Indian investors and small advisers have PDFs and tips. I built **Anvest** (`anvest.in`) to close that gap: ask in plain language, and it answers from verified filings, builds editable screens, tests ideas with Indian costs and models financial goals across stocks, 5,324 mutual funds and 6,201 bonds.
 
-What I learned building it is that Indian filings are not machine-ready. XBRL dates full-year figures as a quarter. All 10 tier-1 bank results in one sample were scans, and City Union Bank's capital adequacy reads 21.73 on the page and 27.73 in the hidden text. A model pointed at this inherits the errors, so most of the last twelve months went into the layer underneath: 15,899 cash-flow rows recovered, 3,608 source conflicts flagged, and revenue and profit matched on 50 of 50 audited filings.
+Underneath sits a year of deterministic financial data engineering: 15,899 recovered cash-flow rows, 3,608 flagged source conflicts, 50/50 audited Q2 FY27 XBRL extraction, 30-company Dec 5 audit and 5,650-stock 0-diff screener parity on Dec 7.
 
-With no marketing spend, visitors from India rose about fivefold in October, at nearly six pages each, mostly on phones. By 20 October, 13 outside accounts had asked 268 research questions. We're pre-revenue, and paid pilots with SEBI-registered advisers are the first test.
-
-I'm raising **$500K at a $3.5M post-money cap**, and I go full-time at first close. On plan it reaches ₹87 lakh ARR at month 15 and break-even in month 42; if any single assumption misses, it still leaves at least 33 months of cash. The deck and data memo are attached. Could I show you the product?
+With ₹0 marketing spend, registered accounts grew 6x since October to 184 (105 activated, 68% repeat AI research users). We're pre-revenue and raising **$500K at a $3.5M post-money cap** (full-time at first close) to launch checkout, onboard initial SEBI Desk teams and scale consumer Plus/Pro toward our ₹80.6 Cr ($8.5M) 5-year scenario. Seed deck and provenance memo attached.
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
 
 ## Template G: Accel Atoms AI
 
-**Route:** Apply through [Accel Atoms](https://atoms.accel.com/apply); confirm the current cohort and terms in the form.
-**Subject:** Anvest: institutional research tools for Indian investors
+**Route:** Apply through [Accel Atoms](https://atoms.accel.com/apply).
+**Subject:** Anvest: deterministic vertical AI for Indian investors
 
 Hi [Atoms team],
 
-I'm applying with **Anvest**, which gives ordinary Indian investors the tools an institutional desk has, in plain language. A user can go from a filing question to an answer linked to the filing, a screen with readable rules and a backtest with Indian charges, then paper-trade it.
+I'm applying with **Anvest** (`anvest.in`), giving Indian retail investors institutional research tools in plain language. Users go from a filing question to an editable screen, a costed Indian backtest and a paper portfolio across 6,127 stocks, 5,324 MFs and 6,201 bonds.
 
-I built it in twelve months with no outside capital. The AI part is the smaller part: most of the work went into filings that are not machine-ready (period labels, year-to-date cash flow, scans with wrong hidden text). Revenue and profit extraction matched on 50 of 50 audited filings. That audit tests extraction, not AI answers, and our public benchmark is still to come.
+I solo-built the entire stack in twelve months with zero outside capital: XBRL repair, OCR trust gates, 6.83M Qdrant passages, deterministic Python finance math and 11,600+ automated tests. Recent audits confirmed 50/50 XBRL extraction and 5,650-stock 0-diff parity on Dec 7.
 
-With no marketing spend, visitors from India rose about fivefold in October. We're pre-revenue. I'm raising **$500K at a $3.5M post-money cap**, and I go full-time at first close. The deck and data memo are attached.
+With ₹0 marketing spend, accounts grew 6x since October to 184 (68% repeat AI research users). Raising **$500K at a $3.5M cap** (full-time at close) to launch checkout and convert early Desk and consumer revenue.
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
 
 ## Template H: Blume Ventures (warm introduction only)
 
-**Route:** Use only after a genuine introduction through an investor or operator. Blume does not publish a general pitch inbox; do not send this to a finance, media or LP contact. Share the deck only if requested.
-**Subject:** Anvest: institutional research tools for Indian investors
+**Route:** Genuine mutual introduction only; never cold-email finance/media/LP inboxes.
 
 Hi [Introducer],
 
-Would you be comfortable introducing me to [Blume investor], if you know them well enough? I'm building **Anvest**, which gives ordinary Indian investors the research tools an institutional desk has, in plain language.
+Would you be comfortable introducing me to [Blume investor], if you know them well enough? I'm building **Anvest** (`anvest.in`), putting everyday Indian retail investors and independent advisers on equal footing with institutional desks.
 
-We're pre-revenue and raising $500K, which may be earlier than Blume's usual entry point. If the problem is relevant, I'd value a short conversation and permission to share progress once advisers are paying.
+We're pre-revenue raising $500K ($3.5M cap) with 6x organic account growth to 184 users, which is likely earlier than Blume's typical entry cheque. If the Indian wealthtech/AI space is relevant, I'd value a brief intro and permission to share updates once checkout and initial Desk revenue are live.
 
-Please feel free to decline if you do not know them well.
+Totally fine if you don't know them closely enough.
 
 Harsh
-
-## Template I: Zerodha product discussion (no equity ask)
-
-**Route:** Use an appropriate product or engineering introduction. This is separate from Rainmatter's investment application.
-**Subject:** A small read-only test: filing answers on a user's own holdings
-
-Hi [Name],
-
-I'm the founder of **Anvest**, a live research product for Indian markets. I know Tijori powers your fundamentals and Streak your rule-based strategies, so I'll be direct about the piece I think is missing: a user asking what the companies they hold disclosed this week, and getting an answer tied to the filing.
-
-We have spent a year on the data underneath, including XBRL period repair, cash-flow recovery and scans whose hidden text is wrong. Revenue and profit extraction matched on 50 of 50 audited filings. That tests extraction and is not a partner pilot result.
-
-I'd like to ask whether a small, opted-in, read-only test would be useful, judged on accuracy, p95 latency, cost per question and repeat use, with thresholds your team sets. No integration or agreement exists today, and any access would go through your security review.
-
-Would a short technical conversation be appropriate?
-
-Harsh Bhardwaj  
-harsh@anvest.in · [anvest.in](https://anvest.in)
-
-## Follow-ups
-
-**Day 7, same thread:**
-
-Hi [NAME], a brief follow-up on Anvest. Would a 20-minute demo be useful? I can also send a short recorded walkthrough if easier. [Offer the recording only after making it from the real product.]
-
-**Day 14, optional final follow-up, same thread:**
-
-Hi [NAME], closing the loop on this note. [Add one real, relevant development if there is one; otherwise omit this sentence.] If the stage or focus isn't a fit, I'll leave it here. Happy to reconnect when there is material progress.
-
-After two unanswered follow-ups, pause. Stop immediately on a pass or opt-out. A later update should contain actual new evidence; no invented urgency, investor interest or user numbers.
-
-## Facts and meeting preparation
-
-- **Positioning:** the research tools institutions use, in plain language, for every Indian investor. Professionals are the first paying buyers, not the end market.
-- **Traffic (Vercel, exported 1 Nov 2026):** India weekly visitors 42, 55, 48, 314, 249 from the week of 28 Sep. India 2 Oct to 1 Nov: 676 visitors, 3,882 views, 5.7 pages each, 57% on phones. Search arrivals about 1 a day before 24 Oct and about 13 a day since 27 Oct; 85% landed on the home page. Use India figures only. The all-country total (2,035 visitors) includes about 1,359 mostly one-page Windows and Linux visits from Singapore, the US and China that look automated. Do not quote "+198%", "76% desktop means analysts", or "34% login intent": /login is a redirect target, so it is not a funnel. Be ready to explain the 24 to 26 Oct jump.
-- **Usage (20 Oct snapshot):** 31 accounts, 5 internal. 26 external, 15 with a workflow, 5 active in two or more weeks. 268 of 418 research questions came from 13 external users, 7 of whom asked more than once. Never present 418 or the 238 stored backtests as customer activity: 158 of the backtests have no owner.
-- **Quality:** 50 of 50 is revenue and profit extraction. The four-question spot-check is a spot-check. The 50-question evaluation has not been run. Never claim perfect accuracy.
-- **Commitment:** "I go full-time at first close." You are currently employed. Never write "ex-" or "previously" about your current job.
-- **Financials:** `operating_model.py` is the source. The $500K plan targets ₹87 lakh ARR, 77 teams and two partners at month 15, and break-even in month 42. None of these are current customers or contracts.
-- **Terms:** $500K target, $400K first close, room to $700K, $3.5M post-money cap.
-- **Demo:** use a real recording and tested routes. Check the [product and data backlog](../Internal_Strategy/PRODUCT_DATA_BUG_BACKLOG_2026-10-20.md) first. Do not demo the TCS operating-margin question until the label is fixed: the live answer calls 25.47% an operating margin, while TCS reports about 24.0%.

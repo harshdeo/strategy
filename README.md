@@ -1,6 +1,6 @@
 # Anvest Strategy — File Guide
 
-**Organised by use case, 14 October 2026. Current investor materials: 1 Nov 2026.**
+**Organised by use case, 14 October 2026. Current investor materials: 8 Dec 2026.**
 
 ## Folder map
 
@@ -26,7 +26,7 @@
 
 The `.pptx` files are the editable masters, with speaker notes. The `.pdf` files are the copies to send: they render the same everywhere and leave out the notes. Each PDF carries the same version label as its master.
 
-The story in one line: **the research tools institutions use, in plain language, for every Indian investor.** Professionals pay first, which keeps the public tools open; the public is the market. The $500K target, $400K first close and $700K room are proposed terms. ITR is deliberately left out while it is in progress.
+The story in one line: **the research tools institutions use, in plain language, for every Indian investor.** Putting retail investors on equal footing with institutional desks across stocks, mutual funds, bonds and IPOs, with Plus/Pro retail subscriptions, Anvest Desk for SEBI professionals and partner APIs. The $500K target, $400K first close and $750K room are proposed terms. ITR is deliberately left out while it is in progress.
 
 ## Working documents
 
@@ -36,7 +36,8 @@ The story in one line: **the research tools institutions use, in plain language,
 - [operating_model.py](Financial_Models/operating_model.py) is the single source for every revenue, cost, runway and market-size figure. Run it for a summary; run it with `--xlsx` to regenerate [Anvest_Operating_Model.xlsx](Financial_Models/Anvest_Operating_Model.xlsx). The [pricing reference](Financial_Models/PRICING_AND_UNIT_ECONOMICS.md) is the dated tier-design and unit-cost analysis.
 - Use the [funding plan](Internal_Strategy/FUNDING_PLAN.md), [GTM plan](Internal_Strategy/GTM_PLAN.md) and [targeting plan](Internal_Strategy/INVESTOR_TARGETING_PLAN.md) for priorities and diligence preparation.
 - The [broker/data strategy](Internal_Strategy/LIVE_DATA_AND_BROKER_STRATEGY.md) preserves a dated 9 October audit; it is not a fresh production certification.
-- Start with the [outreach playbook](Outreach/OUTREACH_PLAYBOOK.md): 27 current-round candidates sequenced across three waves, plus clearly marked networks, later-stage funds and unverified routes. Use the [drafts](Outreach/Anvest_Outreach_Emails.md), log actual sends and follow-ups in the [tracker](Outreach/Anvest_Investor_Tracker.xlsx), and review [contact research notes](Outreach/CONTACT_RESEARCH_NOTES.md). The contact register preserves source dates per target; Elevation, Blume, Accel/Atoms and Rainmatter were rechecked on 1 Nov 2026. No messages were sent.
+- Start with the [outreach playbook](Outreach/OUTREACH_PLAYBOOK.md): 44 current-round VC/micro-VC candidates sequenced across three waves (out of 77 total tracker rows including operator angels, networks and later-stage funds), verified through 8 Dec 2026. Use the [drafts](Outreach/Anvest_Outreach_Emails.md), log actual sends and follow-ups in the [tracker](Outreach/Anvest_Investor_Tracker.xlsx), and review [contact research notes](Outreach/CONTACT_RESEARCH_NOTES.md). No messages were sent.
+- Review the [investor-readiness & red-flag closure plan](../docs/investor-readiness-shortcomings-plan-2026-12-08.md) for P0/P1/P2 engineering, monetization, legal and SEBI actions.
 - The [brand guide](Brand/BRAND_GUIDE.md) maps the palette and backgrounds; the current seed deck is the visual reference.
 
 ## After any change

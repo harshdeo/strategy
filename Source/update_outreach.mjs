@@ -9,11 +9,11 @@ import {FileBlob, SpreadsheetFile} from '/Users/harsh/.cache/codex-runtimes/code
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const input=process.argv[2] || path.join(root,'Outreach/Anvest_Investor_Tracker.xlsx');
 const output=process.argv[3] || input;
-const previews=path.resolve(root,'../.tmp/outreach-20261101');
+const previews=path.resolve(root,'../.tmp/outreach-20261208');
 await fs.mkdir(previews,{recursive:true});
 const contacts=JSON.parse(await fs.readFile(path.join(root,'Outreach/investor_contacts.json'),'utf8'));
-const model=JSON.parse(execFileSync('/Users/harsh/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3',[path.join(root,'Financial_Models/operating_model.py'),'--json'],{encoding:'utf8'}));
-const measured=JSON.parse(await fs.readFile(path.join(root,'Source/product_metrics_snapshot.json'),'utf8'));
+const model=JSON.parse(execFileSync('/opt/homebrew/bin/python3',[path.join(root,'Financial_Models/operating_model.py'),'--json'],{encoding:'utf8'}));
+const measured=JSON.parse(await fs.readFile(path.join(root,'Source/product_metrics_snapshot_20261208.json'),'utf8'));
 const usage=measured.users_and_usage;
 const w=await SpreadsheetFile.importXlsx(await FileBlob.load(input));
 const navy='#203864', pale='#EAF0F8', green='#E2EFDA', yellow='#FFF2CC', gray='#F2F2F2';
@@ -47,78 +47,74 @@ function write(s,rows){if(rows.length)s.getRange(`A6:${col(rows[0].length)}${row
 function validate(s,range,list){s.getRange(range).dataValidation={allowBlank:true,list:{inCellDropDown:true,source:list}};}
 
 const targets=contacts.targets;
-let s=prep('Investor Targets','AC',targets.length+5,'ANVEST — VERIFIED CONTACTS & OUTREACH PIPELINE','Version 1 Nov 2026 | $500K target; $400K first close; room $700K | Source dates are recorded per row. Planned dates are proposed; nothing has been sent.');
+const lastRow=targets.length+5;
+let s=prep('Investor Targets','AC',lastRow,'ANVEST — VERIFIED CONTACTS & OUTREACH PIPELINE','Version 8 Dec 2026 | $500K target; $400K first close; room $750K | Source dates are recorded per row. Planned dates are proposed; nothing has been sent.');
 header(s,'AC',['Wave','Name','Type','Published cheque / terms','Lead role','Fit assessment','Why this target','Constraint / verification note','Introduction path','Priority','Status','Owner','Next action','Planned action date','Notes','Contact person','Published email','Best route','Contact / form URL','Primary source URL','Checked on','Suggested personal opener','First sent','Last touch','Follow-ups sent','Reply / outcome','Intro owner','Next follow-up','Record ID']);
 const rows=targets.map(t=>{
  const active=['1','2','3'].includes(t.wave), verified=!!t.source;
  const prior=history.get(t.id);
  const status=prior?.[10] || (active||['Network','Program'].includes(t.wave)?'Not started':t.wave==='Later'?'Paused':'Research needed');
  const oldPlanned=prior?.[13];
- const usePriorPlan=oldPlanned && new Date(oldPlanned).getTime()>=Date.parse('2026-11-01T00:00:00Z');
+ const usePriorPlan=oldPlanned && new Date(oldPlanned).getTime()>=Date.parse('2026-12-01T00:00:00Z');
  const checked=t.verified_on || contacts.reviewed_on;
  const r=[t.wave,t.name,t.type,t.size,t.lead,active?'Current-round candidate':t.wave,t.fit,t.caveat,'No actual introducer recorded',active?'P'+t.wave:t.wave,status,prior?.[11]||'Harsh',prior?.[12]||t.action,usePriorPlan?oldPlanned:date(t.date),prior?.[14]||'',t.person,t.email,t.route,t.url,t.source,verified?date(checked):null,t.angle,prior?.[22]||null,prior?.[23]||null,prior?.[24]||0,prior?.[25]||'',prior?.[26]||'',null,t.id];
  return r;
 });
 write(s,rows);widths(s,[95,225,135,220,160,155,300,370,220,95,135,95,350,145,240,250,255,265,310,310,125,380,130,130,110,230,180,140,95]);
-if(!history.size)s.tables.add('A5:AC55',true,'InvestorContacts');
+if(!history.size)s.tables.add(`A5:AC${lastRow}`,true,'InvestorContacts');
 s.freezePanes.freezeColumns(2);
-s.getRange('N6:N55').setNumberFormat('dd-mmm-yyyy');s.getRange('U6:U55').setNumberFormat('dd-mmm-yyyy');s.getRange('W6:X55').setNumberFormat('dd-mmm-yyyy');s.getRange('AB6:AB55').setNumberFormat('dd-mmm-yyyy');
-validate(s,'K6:K55',statuses);
-s.getRange('Y6:Y55').dataValidation={rule:{type:'whole',operator:'between',formula1:0,formula2:2},errorAlert:{style:'stop',title:'Follow-up count',message:'Enter 0, 1 or 2. Pause after two unanswered follow-ups.'}};
-for(let i=6;i<=targets.length+5;i++){
+s.getRange(`N6:N${lastRow}`).setNumberFormat('dd-mmm-yyyy');s.getRange(`U6:U${lastRow}`).setNumberFormat('dd-mmm-yyyy');s.getRange(`W6:X${lastRow}`).setNumberFormat('dd-mmm-yyyy');s.getRange(`AB6:AB${lastRow}`).setNumberFormat('dd-mmm-yyyy');
+validate(s,`K6:K${lastRow}`,statuses);
+s.getRange(`Y6:Y${lastRow}`).dataValidation={rule:{type:'whole',operator:'between',formula1:0,formula2:2},errorAlert:{style:'stop',title:'Follow-up count',message:'Enter 0, 1 or 2. Pause after two unanswered follow-ups.'}};
+for(let i=6;i<=lastRow;i++){
  const t=targets[i-6];
  s.getRange(`AB${i}`).formulas=[[`=IF(OR(K${i}="Passed",K${i}="Paused",K${i}="Committed",K${i}="Replied",K${i}="Meeting",K${i}="Diligence",K${i}="Do not contact",K${i}="Research needed",Z${i}<>"",Y${i}>=2,W${i}=""),"",IF(X${i}="",W${i},X${i})+7)`]];
  s.getRange(`A${i}:C${i}`).format.fill=t.wave==='1'?green:t.wave==='2'?yellow:t.wave==='3'?pale:gray;
  s.getRange(`A${i}:AC${i}`).format.rowHeightPx=100;
 }
-s.getRange('K6:O55').format.font.color='#1D4ED8';s.getRange('W6:AA55').format.font.color='#1D4ED8';
+s.getRange(`K6:O${lastRow}`).format.font.color='#1D4ED8';s.getRange(`W6:AA${lastRow}`).format.font.color='#1D4ED8';
 
 const actions=[
- ['1','2 Nov','Prepare INV01 and INV02 for first personalized pitches','Eximius + All In are current-round candidates. Review PDF links and demo before each send.','45 min','Not started',null,'One recipient/route per fund. No bulk BCC.','OUTREACH_PLAYBOOK.md'],
- ['2','2–4 Nov','Prepare INV03–INV05','Titan, Inuka, Gemba; use researched opener and actual published route.','60 min','Not started',null,'Full pitch now; no artificial paid-pilot prerequisite.','Investor Targets'],
- ['3','This week','Ask real mutual contacts for Better / Prime introductions','Record introducer name in AA and intro requested status; do not invent an alumni relationship.','30 min','Not started',null,'Wait up to 48 hours, then use appropriate official contact route.','INV13 / INV16'],
- ['4','Before a call','Record a real 3-minute product walkthrough','Use current anvest.in pages and disclose dated evidence. Replay signed-out mobile screen.','60 min','Not started',null,'Cold-run latency and virtual-cash tile remain open in the dated product backlog.','PRODUCT_DATA_BUG_BACKLOG_2026-10-20.md'],
- ['5','This week','Prepare verified company and financing answers','Cap table, legal entity, IP assignment/employment position, instrument advice, founder full-time from close.','1–2 hours','Not started',null,'Existing tracker’s assumed family ownership is not verified legal evidence.','Round Model'],
- ['6','5–11 Nov','Work wave 2, two targeted pitches per workday','India Quotient, Zeropearl, Whiteboard, z21, First Cheque, Rainmatter, SenseAI, Better, 3one4.','30–60 min/day','Not started',null,'Check form access and pitch wording; preserve a submission confirmation.','Investor Targets'],
- ['7','12–20 Nov','Work wave 3 after reviewing objections','Thirteen additional funds; fit and round-size exceptions are explicit.','30–60 min/day','Not started',null,'Refine clarity, not numbers. No response-rate promises.','Investor Targets'],
- ['8','Parallel','Interview 10 named professional prospects','Sell the research workflow; record customer objections, actual use and paid willingness.','Daily sales block','Not started',null,'Customer pipeline is separate from investor pipeline. No pilots claimed until started.','GTM_PLAN.md'],
- ['9','Within 24 hours of meeting','Send requested evidence and record next step','Keep investor-specific questions, next owner and due date.','15 min','Not started',null,'Diligence files on request; do not attach internal tracker.','Anvest_Outreach_Emails.md'],
- ['10','Day 7 after send','Follow up in same thread','One concise message; Next follow-up column calculates from actual send/touch dates.','10 min/day','Not started',null,'Do not create a second form submission to chase a reply.','Investor Targets AB'],
- ['11','Day 14 after send','Send final useful follow-up, then pause','Two follow-ups maximum without a reply. Later updates only with real progress.','10 min/day','Not started',null,'No fabricated urgency, allocation or other investor interest.','Investor Targets Y / Z'],
- ['12','By 2 Nov','Decide YC application separately','Official Winter 2027 deadline 2 Nov 8pm PT = 3 Nov 9:30am IST; in-person SF Jan–Mar.','Founder decision','Not started',null,'An application is optional; no assumed commitment to relocate.','INV30'],
- ['13','Weekly','Review replies and update qualified pipeline','Count actual sends, meetings, diligence and commitments separately; update date-sensitive claims.','30 min','Not started',null,'No send or commitment has been logged by this refresh.','Metrics Gate'],
- ['14','Before using Atoms route','Submit Atoms AI application through official form','INV38 now has a verified official application route; confirm current cohort and terms in the form.','As relevant','Not started',null,'Application is not an investment decision. Blank email is deliberate; do not infer addresses.','INV38'],
- ['15','Before attaching PDFs','Confirm refreshed PDFs carry the dated corpus snapshot','Use 6,155,194 passages / 633,688 distinct doc_ids, dated 20 Oct 2026.','Materials check','Not started',null,'Attach PDFs only after the full materials check passes.','Source/product_metrics_snapshot.json']
+ ['1','10 Dec','Prepare Wave 1 personalized pitches (11 funds)','Eximius, All In, Titan, Inuka, Gemba, DeVC, AJVC, Together, PointOne, PeerCapital, Cedar Hill.','60 min','Not started',null,'One recipient/route per fund. No bulk BCC.','OUTREACH_PLAYBOOK.md'],
+ ['2','10–12 Dec','Send Wave 1 pitches in two small batches','Attach updated Version 8 Dec 2026 Seed PDF; include live anvest.in link.','60 min','Not started',null,'Highlight 184 accounts (6x since Oct) and Dec 5–7 verification audits.','Investor Targets'],
+ ['3','This week','Ask genuine mutual contacts for warm intros (Better, Prime, Operator Angels)','Record introducer name in AA; wait up to 48h before official route.','30 min','Not started',null,'Includes Pravin Jadhav, Vasanth Kamath, Jitendra Gupta, Amrish Rau, Razorpay founders, Deepak Shenoy.','INV72–INV77'],
+ ['4','Before first call','Verify live production routes and record 3-minute walkthrough','Test anvest.in signed-out mobile screen and AI research answer before every call.','45 min','Not started',null,'Deploy market-ui@df8e0b9 and P6-intel :8002 cutover per shortcomings plan.','investor-readiness-shortcomings-plan-2026-12-08.md'],
+ ['5','This week','Prepare legal & diligence packet','Cap table, signed founder IP assignment, employment notice timeline, counsel-confirmed CCD/CCPS or iSAFE.','1–2 hours','Not started',null,'Close P0 legal hygiene items before first term sheet.','Round Model'],
+ ['6','16–20 Dec','Work Wave 2 fintech/AI specialists & global India funds','India Quotient, Zeropearl, Whiteboard, z21, First Cheque, Rainmatter, SenseAI, Better, 3one4, Flourish, QED, Quona, Arali, Kae, Multiply, Java, Riverwalk, Pravega.','45 min/day','Not started',null,'Save submission confirmations for every portal form.','Investor Targets'],
+ ['7','23–30 Dec','Work Wave 3 after reviewing Wave 1–2 feedback','WaterBridge, Prime, Elevation, Z47, Surge, Grayscale, Antler Direct, Neon, FortyTwo, 100X, OTP, Huddle, Info Edge, Stellaris, Speciale.','45 min/day','Not started',null,'Refine messaging clarity based on real investor questions.','Investor Targets'],
+ ['8','Parallel daily','Run 15–20 customer calls & launch checkout','Contact SEBI RAs/IAs for Desk pilots and turn on Plus/Pro self-serve checkout.','Daily sales block','Not started',null,'Turning pre-revenue into first paying users removes the top seed objection.','GTM_PLAN.md'],
+ ['9','Within 24h of meeting','Send Data Provenance Memo & requested diligence answers','Share Anvest_Data_Provenance_Memo.pdf (8 Dec 2026) and data-room Excel on request.','15 min','Not started',null,'Never attach internal tracker or strategy notes.','Anvest_Outreach_Emails.md'],
+ ['10','Day 7 after send','Follow up once in the same thread','Concise update with any new user/pilot milestone.','10 min/day','Not started',null,'Do not create duplicate portal submissions.','Investor Targets AB'],
+ ['11','Day 14 after send','Send final useful follow-up, then pause','Maximum 2 follow-ups without a reply.','10 min/day','Not started',null,'Later updates only with substantive revenue or pilot progress.','Investor Targets Y / Z'],
+ ['12','Jan 2027','Evaluate Spring/Summer 2027 accelerators separately','YC next batch and South Park Commons India (Winter 2027 deadline passed 2 Nov).','Founder decision','Not started',null,'Evaluate separately from direct $500K pre-seed close.','INV30 / INV69'],
+ ['13','Weekly','Review funnel conversion and update Dec/Jan snapshots','Track replies, meetings, diligence and live cohort metrics.','30 min','Not started',null,'Keep send dates blank until messages actually go out.','Metrics Gate']
 ];
-s=prep('DO THIS NEXT','I',actions.length+5,'ANVEST — DO THIS NEXT','Version 1 Nov 2026 | Start with suitable pre-seed funds in measured batches. This is a preparation and tracking workbook; nothing has been sent.');
+s=prep('DO THIS NEXT','I',actions.length+5,'ANVEST — DO THIS NEXT','Version 8 Dec 2026 | Start with Wave 1 pre-seed & AI/fintech leads in measured batches. This is a preparation and tracking workbook; nothing has been sent.');
 for(const row of actions){const prior=oldActions.get(String(row[0]));if(prior){row[5]=prior[0];row[6]=prior[1];row[7]=prior[2]||row[7];}}
-header(s,'I',['#','When','Do this','Why / what it unblocks','Effort','Status','Done date','Notes','Reference']);write(s,actions);widths(s,[55,150,360,420,140,135,140,420,300]);validate(s,'F6:F20',['Not started','In progress','Done','Blocked']);s.getRange('G6:G20').setNumberFormat('dd-mmm-yyyy');
+header(s,'I',['#','When','Do this','Why / what it unblocks','Effort','Status','Done date','Notes','Reference']);write(s,actions);widths(s,[55,150,360,420,140,135,140,420,300]);validate(s,`F6:F${actions.length+5}`,['Not started','In progress','Done','Blocked']);s.getRange(`G6:G${actions.length+5}`).setNumberFormat('dd-mmm-yyyy');
 
 const metrics=[
- ['Contact provenance','Primary-source dates recorded by target','Suitable email or official pitch/social route','Source links in Investor Targets / Sources','Ready for researched routes','Publication verified; inbox deliverability and form submission are untested.'],
- ['Headline round','Proposed, not raised','$500K target; $400K first close; $700K room',500000,'Ready','$3.5M post-money cap proposed; exact instrument subject to counsel.'],
- ['Registered accounts','Production aggregate, 20 Oct 12:51 IST','Disclose scope; not active users',usage.registered,'Scoped evidence',`${usage.internal} internal; ${usage.external} external under documented account filter.`],
- ['Logged research queries','Production aggregate, same snapshot','Disclose scope; not accuracy',418,'Scoped evidence','Across 16 accounts, includes founder/testing.'],
- ['Saved backtest records','Production aggregate, same snapshot','Disclose scope; not successful runs',238,'Scoped evidence','Not a count of distinct external users or completed backtests.'],
- ['Saved screens','Production aggregate, same snapshot','Disclose scope',2,'Scoped evidence','Includes founder/testing; not screen executions.'],
- ['MRR / paid customers','Documented pre-revenue position','Measure first paid demand',0,'Early stage','Zero MRR is disclosed. Paid customer count not independently queried here.'],
- ['Extraction audit','20 Oct source audit','Keep line-item scope explicit','50 / 50 filings','Scoped evidence','Revenue/PAT extraction against consolidated Q2 FY27 NSE XBRL; not 50 AI answers.'],
- ['Live answer evaluation','19 Oct spot-check','Broader independent answer evaluation','4 questions: 3 answers; 1 decline','Incomplete benchmark','Do not certify a broad answer-accuracy rate.'],
- ['External accounts with workflow','20 Oct; account filter + workflow-table union','At least one recorded workflow row',usage.activated_external,'Scoped evidence','15 of 26 external accounts have recorded workflow activity. Not all attempts/success rates are recorded.'],
- ['External activity in 2+ weeks','20 Oct; distinct IST calendar weeks','Historical repeat activity, not cohort retention',usage.retained_external_2plus_weeks,'Scoped evidence','5 external accounts active in at least 2 IST weeks. Not D7/D30 or consecutive-week retention.'],
- ['External research use','20 Oct; research log attribution','Queries / users / repeat users',`${usage.workflows.research.external_rows} / ${usage.workflows.research.external_users} / ${usage.workflows.research.external_repeat_users}`,'Scoped evidence','Repeat = at least 2 recorded research rows ever; not a retention rate.'],
- ['Cohort retention / task success','No attempt/failure denominator','Measure complete external cohorts',null,'Unknown','238 stored backtests are marked COMPLETED; failed requests are not stored, and 158 lack a strategy owner.'],
- ['Cost per answered task','No fresh production cohort supplied','Measure actual cost and helpfulness',null,'Unknown','Operating-model costs are assumptions.'],
- ['Safe live-demo route','20 Oct dated production replay','Recheck before each call','Four broker bugs replayed / closed','Recheck on call day','Backlog records current replay evidence. Cold first-run latency and cash-added tile remain; do not certify every journey.'],
- ['Corpus count in PDFs','20 Oct VM source recount','6,155,194 passages / 633,688 distinct doc_ids','Prior material figure is stale','Check before PDF send','Reconcile every attached investor PDF against latest source evidence. Contact refresh preserves concurrent deck changes.'],
- ['Company / IP / cap table','Records not inspected in this refresh','Founder provides verified documents',null,'Needs documents','Do not quote family ownership or signed IP assignment without actual documents.'],
+ ['Contact provenance','Primary-source dates recorded by target (20 Oct–8 Dec 2026)','Suitable email or official pitch/social route','Source links in Investor Targets / Sources','Ready for researched routes','Publication verified; inbox deliverability and form submission are untested.'],
+ ['Headline round','Proposed, not raised','$500K target; $400K first close; $750K room',500000,'Ready','$3.5M post-money cap proposed; exact instrument subject to counsel.'],
+ ['Registered accounts','M1 production aggregate, 8 Dec 2026','Disclose scope; 6x growth since 20 Oct (31 -> 184)',usage.registered,'Scoped evidence',`${usage.internal} internal; ${usage.external} external under documented filter.`],
+ ['Logged research queries','M1 production aggregate, 8 Dec 2026','External AI Q&A usage (68% repeat user rate)',usage.workflows.research.external_rows,'Scoped evidence',`${usage.workflows.research.external_users} external users; ${usage.workflows.research.external_repeat_users} repeat users.`],
+ ['Saved backtest records','M1 production aggregate, 8 Dec 2026','Disclose scope; not all attempts recorded',usage.backtests.rows,'Scoped evidence','Includes unattributed/historical backtests; failed attempts not logged.'],
+ ['Saved screens','M1 production aggregate, 8 Dec 2026','Disclose scope',usage.workflows.saved_screen.rows,'Scoped evidence','Includes saved queries only, not ephemeral screen executions.'],
+ ['MRR / paid customers','Documented pre-revenue position','Launch checkout & convert first 10 Desk pilots',0,'Pre-revenue','Checkout not live yet; prioritized in P0 readiness plan.'],
+ ['Extraction & parity audits','20 Oct (50 filings) + 5 Dec (30 cos) + 7 Dec (5,650 cache/MV)','Keep scope explicit alongside pending 50-Q AI benchmark','50/50 XBRL + 5,650 0-diff parity','Verified','Checks extraction & cross-surface parity; sealed AI benchmark due M6.'],
+ ['Restore & DR drill','4 Dec 2026 timed raw-only restore & rebuild','Clears operational diligence flag','6.2 min restore / 0 indicator diffs','Verified','Isolated drill against encrypted USB age dump on M5 Pro.'],
+ ['External accounts with workflow','8 Dec 2026; account filter + workflow-table union','At least one recorded workflow row',usage.activated_external,'Scoped evidence','105 of 182 external accounts (58%) completed a recorded workflow.'],
+ ['External activity in 2+ weeks','8 Dec 2026; distinct IST calendar weeks','Repeat multi-week activity',usage.retained_external_2plus_weeks,'Scoped evidence','16 external accounts active in 2+ distinct IST weeks.'],
+ ['External research use','8 Dec 2026; research log attribution','Queries / users / repeat users',`${usage.workflows.research.external_rows} / ${usage.workflows.research.external_users} / ${usage.workflows.research.external_repeat_users}`,'Scoped evidence','690 queries across 103 users; 70 repeat users (68%).'],
+ ['Cohort retention / task success','Telemetry gap closed in P0 plan','Instrument attempt/fail + D7/D30 retention',null,'In P0 plan','Backtests log COMPLETED only; attempt logging tracked in shortcomings plan.'],
+ ['Company / IP / cap table','Counsel review scheduled in P0 plan','Founder provides signed IP assignment & cap table',null,'P0 action','Prepare before Wave 1 calls / term sheet.'],
  ['Outreach started','No send actions authorized or performed','Log real sends and meetings',null,'Not started','Sending dates stay blank until user actually sends.']
 ];
-s=prep('Metrics Gate','F',metrics.length+5,'ANVEST — EVIDENCE & READINESS','Version 1 Nov 2026 | Early-stage outreach can start with honest disclosures. Evidence dates remain attached to each measure.');
+s=prep('Metrics Gate','F',metrics.length+5,'ANVEST — EVIDENCE & READINESS','Version 8 Dec 2026 | Ready for outreach with honest disclosures. Evidence dates remain attached to each measure.');
 header(s,'F',['Item','Evidence date / basis','What to communicate / measure','Verified value / current state','Readiness','Definition / limitation']);write(s,metrics);widths(s,[215,290,320,245,185,490]);
 s.getRange('D7').setNumberFormat('"$"#,##0');s.getRange('D8:D12').setNumberFormat('#,##0');
 
-s=prep('Round Model','F',39,'ANVEST — PROPOSED ROUND TERMS','Version 1 Nov 2026 | Proposed target, not committed capital. USD and INR units are explicit. See operating_model.py for the full monthly plan.');
+s=prep('Round Model','F',39,'ANVEST — PROPOSED ROUND TERMS','Version 8 Dec 2026 | Proposed target, not committed capital. USD and INR units are explicit. See operating_model.py for the full monthly plan.');
 header(s,'F',['Input / calculation','Target','First close','Maximum','Unit','Basis / limitation']);
 const round=[
  ['Raise',model.target.raise_usd_k*1000,model.first_close.raise_usd_k*1000,model.maximum.raise_usd_k*1000,'USD','Proposed amounts; no investor commitment implied.'],
@@ -167,23 +163,23 @@ s.getRange('B32').formulas=[['=B31/100000']];s.getRange('B32').setNumberFormat('
 for(const r of [16,24])s.getRange(`A${r}:F${r}`).format={fill:navy,font:{bold:true,color:'#FFFFFF'}};
 
 const timeline=[
- ['2–4 Nov','Wave 1','5 suitable funds: Eximius, All In, Titan, Inuka, Gemba','Not started',null,'Personalize each email. Batch limits are workload recommendations, not expected conversion rates.'],
- ['5–11 Nov','Wave 2','9 funds; official forms and genuinely accessible introductions','Not started',null,'Learn from first calls. Do not wait for paid pilots as a blanket condition.'],
- ['12–20 Nov','Wave 3','13 additional funds after refining explanation of buyer and source quality','Not started',null,'Keep facts consistent; selectively prioritize strong warm intros sooner.'],
- ['By 2 Nov','Optional program','Decide and prepare YC Winter 2027 application','Not started',null,'Official on-time deadline 3 Nov 09:30 IST; SF in-person program.'],
- ['Day 7 / Day 14','Follow-ups','At most 2 unanswered follow-ups, in the existing thread','Not started',null,'Set actual sent date, last touch and count. Replies/pass/commitment stop automated due dates.'],
- ['Every working day','Customer evidence','Separate professional sales block alongside fundraising','Not started',null,'Log real interviews, paid demand and usage; none assumed by this schedule.'],
- ['Weekly','Pipeline review','Review meetings, objections, diligence, terms and next owners','Not started',null,'Do not count platform profiles or repeated fund contacts as independent leads.'],
- ['After real progress','Later / parked','Update relevant later-stage funds and verify unavailable routes','Not started',null,'Use measured progress; no fabricated urgency. No blanket broadcast to all 50 entries.']
+ ['10–12 Dec','Wave 1','11 core pre-seed & AI/fintech funds (incl. Eximius, All In, Titan, Inuka, Gemba, DeVC, AJVC, Together, PointOne, PeerCapital, Cedar Hill)','Not started',null,'Personalize each email with Dec 8 figures; one route per fund.'],
+ ['16–20 Dec','Wave 2','18 specialist fintech/AI funds & global India teams (incl. Flourish, QED, Quona, Arali, Kae, Rainmatter, Better, 3one4)','Not started',null,'Save confirmation receipts on portal forms.'],
+ ['23–30 Dec','Wave 3','15 additional funds & accelerator tracks (WaterBridge, Prime, Elevation, Z47, Surge, Info Edge, Stellaris, Speciale, etc.)','Not started',null,'Refine messaging based on Wave 1–2 feedback.'],
+ ['Jan 2027','Programs & Angels','Spring/Summer 2027 YC prep, South Park Commons India, plus warm intros to fintech operator angels (INV72–INV77)','Not started',null,'Pool smaller angel cheques into one clean syndicate/SPV.'],
+ ['Day 7 / Day 14','Follow-ups','At most 2 unanswered follow-ups, in the existing thread','Not started',null,'Set actual sent date, last touch and count.'],
+ ['Every working day','Customer & checkout','Ship checkout + run 15–20 SEBI RA/IA customer interviews','Not started',null,'First paying customers remove the top seed objection.'],
+ ['Weekly','Pipeline review','Review meetings, objections, diligence, terms and next owners','Not started',null,'Keep customer evidence separate from investor pipeline.'],
+ ['After real progress','Later / parked','Update later-stage funds and CVC arms (Blume, Sparrow, Bajaj Finserv Ventures) once revenue starts','Not started',null,'Share measured retention and paid ARR updates.']
 ];
-s=prep('Timeline','F',timeline.length+5,'ANVEST — PRACTICAL OUTREACH SEQUENCE','Proposed start 2 Nov 2026 | Parallel customer learning and investor conversations. Exact dates may be edited; no messages have been sent.');
+s=prep('Timeline','F',timeline.length+5,'ANVEST — PRACTICAL OUTREACH SEQUENCE','Proposed start 10 Dec 2026 | Parallel customer/checkout execution and investor conversations. No messages have been sent.');
 for(const row of timeline){const prior=oldTimeline.get(row[2]);if(prior){row[3]=prior[0];row[4]=prior[1];row[5]=prior[2]||row[5];}}
 header(s,'F',['When','Track','Deliverable','Status','Done date','Notes']);write(s,timeline);widths(s,[160,165,500,145,140,530]);validate(s,'D6:D13',['Not started','In progress','Done','Blocked']);s.getRange('E6:E13').setNumberFormat('dd-mmm-yyyy');
 
 const sources=targets.filter(t=>t.source).map(t=>[t.id,t.name,t.source,t.url,date(t.verified_on || contacts.reviewed_on),t.email||'No suitable public email verified',t.caveat]);
-sources.push(['MODEL','Round / financial outputs','Financial_Models/operating_model.py','',date('2026-11-01'),'Internal source','Planning assumptions; rounded outputs. Proposed cap comes from the operating model.']);
-sources.push(['METRICS','Production usage snapshot','Source/product_metrics_snapshot.json','',date('2026-10-20'),'Internal evidence','Founder/testing included; registered accounts are not active external users.']);
-sources.push(['AUDIT','50-filing extraction audit','Source/filing_check.json','',date('2026-10-20'),'Internal evidence','Revenue/PAT extraction, not broad live-answer benchmark.']);
+sources.push(['MODEL','Round / financial outputs','Financial_Models/operating_model.py','',date('2026-12-08'),'Internal source','Planning assumptions; rounded outputs. Proposed cap comes from the operating model.']);
+sources.push(['METRICS','Production usage snapshot','Source/product_metrics_snapshot_20261208.json','',date('2026-12-08'),'Internal evidence','Read-only M1 production aggregates (184 registered, 105 activated, 690 external research rows).']);
+sources.push(['AUDIT','Extraction & parity audits','Source/filing_check.json + Dec 5/7 receipts','',date('2026-12-07'),'Internal evidence','50/50 Q2 FY27 XBRL extraction, 30-company Dec 5 audit, 5,650-stock 0-diff parity.']);
 s=prep('Sources','G',sources.length+5,'ANVEST — CONTACT SOURCES & LIMITS','Contact sources carry their individual verification dates. Metrics and filing evidence retain their own source dates. Publication verified; delivery and form submission are untested.');
 header(s,'G',['Record','Target / evidence','Primary source','Contact route URL','Checked on','Email / evidence type','Scope / limitation']);write(s,sources);widths(s,[95,270,440,400,140,295,550]);s.getRange(`E6:E${sources.length+5}`).setNumberFormat('dd-mmm-yyyy');
 

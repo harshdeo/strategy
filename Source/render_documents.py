@@ -18,15 +18,35 @@ mix = t["rev_lakh"]
 total = sum(mix.values())
 share = lambda v: round(v / (rt["target_raise_usd"] / 1000) * 100)
 
+snap = json.loads((HERE / "product_metrics_snapshot_20261208.json").read_text())
+us, cov = snap["users_and_usage"], snap["coverage"]
+act_pct = round(us["activated_external"] / us["external"] * 100)
+res = us["workflows"]["research"]
+rep_pct = round(res["external_repeat_users"] / res["external_users"] * 100)
+
 
 def inr(cr):
     return f"₹{round(cr * 100)} L" if cr < 1 else f"₹{cr:.2f} Cr".replace(".00 Cr", " Cr")
 
 
 tok = {
-    "VERSION": "1 Nov 2026", "TAM_USD_B": mk["tam_usd_b"], "SAM_USD_M": mk["sam_usd_m"], "SEBI_FIRMS": f"{mk['sebi_firms']:,}",
+    "VERSION": "8 Dec 2026",
+    "STOCKS_COUNT": f"{cov['dashboard_symbols']:,}",
+    "SCREENER_UNIVERSE": f"{cov['screener_universe_mv']:,}",
+    "MF_COUNT": f"{cov['mf_schemes_total']:,}",
+    "BONDS_COUNT": f"{cov['bonds_total']:,}",
+    "IPOS_COUNT": f"{cov['ipos_total']:,}",
+    "REGISTERED_ACCTS": us["registered"],
+    "EXTERNAL_ACCTS": us["external"],
+    "ACTIVATED_EXTERNAL": us["activated_external"],
+    "ACTIVATION_PCT": act_pct,
+    "RESEARCH_USERS": res["external_users"],
+    "RESEARCH_ROWS": res["external_rows"],
+    "REPEAT_PCT": f"{rep_pct}%",
+    "TAM_USD_B": mk["tam_usd_b"], "SAM_USD_M": mk["sam_usd_m"], "SEBI_FIRMS": f"{mk['sebi_firms']:,}",
     "SAM_RETAIL_CR": f"{mk['sam_retail_cr']:,}", "SAM_PRO_CR": mk["sam_pro_cr"], "SAM_PRO_SEATS": f"{mk['initial_professional_seats']:,}",
     "T_ARR": inr(t["arr_cr"]), "T_TEAMS": t["teams"], "T_SEATS": t["seats"], "T_BE": t["breakeven_month"], "X_ARR": inr(x["arr_cr"]),
+    "Y5_ARR": inr(k["scenario_arr_cr"]["Y5"]), "Y5_USD_M": k["scenario_y5_usd_m"],
     "FX": f"{k['fx']:g}", "U_TEAM": u["team"], "U_COMP": u["compliance_infra"], "U_GROW": u["growth_founder"], "U_RES": u["reserve_runway"],
     "U_TEAM_SHARE": share(u["team"]), "U_COMP_SHARE": share(u["compliance_infra"]), "U_GROW_SHARE": share(u["growth_founder"]), "U_RES_SHARE": share(u["reserve_runway"]),
     "ROUND_TARGET_K": rt["target_raise_usd"] // 1000, "ROUND_FIRST_K": rt["first_close_usd"] // 1000, "ROUND_MAX_K": rt["maximum_raise_usd"] // 1000,
@@ -41,7 +61,7 @@ build = HERE / "deck"
 filled = build / "onepager_filled.html"
 filled.write_text(html)
 
-jobs = [(filled, ROOT / "Investor_Materials/Anvest_OnePager.pdf", "Anvest investor overview, November 2026"),
+jobs = [(filled, ROOT / "Investor_Materials/Anvest_OnePager.pdf", "Anvest investor overview, December 2026"),
         (HERE / "provenance.html", ROOT / "Investor_Materials/Anvest_Data_Provenance_Memo.pdf", "Anvest data provenance and methodology")]
 for src, out, title in jobs:
     subprocess.run(["node", str(HERE / "render_pdf.mjs"), str(src), str(out)], check=True)

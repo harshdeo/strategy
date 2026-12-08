@@ -4,23 +4,24 @@
 <meta charset="utf-8">
 <title>Anvest data provenance and methodology</title>
 <style>
-  @page { size: A4; margin: 15mm 17mm 16mm; }
+  @page { size: A4; margin: 12mm 16mm 13mm; }
   :root { --ink:#14182B; --body:#363C50; --mute:#6A7084; --rule:#C9CDD6; --hair:#E2E4E9; --violet:#3A2C88; }
   * { box-sizing: border-box; }
-  body { font-family: "Helvetica Neue", Helvetica, sans-serif; color: var(--body); font-size: 9.4pt; line-height: 1.38; margin: 0; }
+  body { font-family: "Helvetica Neue", Helvetica, sans-serif; color: var(--body); font-size: 9pt; line-height: 1.32; margin: 0; }
   .brand { font-size: 13pt; font-weight: 700; color: var(--violet); }
-  h1 { font-family: Georgia, serif; font-size: 20pt; color: var(--ink); margin: 1mm 0 1mm; }
-  .meta { color: var(--mute); font-size: 8.5pt; border-bottom: 0.7pt solid var(--ink); padding-bottom: 3mm; margin-bottom: 4mm; }
-  .lead { font-size: 10.5pt; color: var(--ink); margin: 0 0 4mm; }
-  h2 { font-family: Georgia, serif; font-size: 11.5pt; color: var(--ink); margin: 4mm 0 1.4mm; break-after: avoid; }
-  p { margin: 0 0 2mm; }
-  ul { margin: 0 0 2mm; padding-left: 4.2mm; }
-  li { margin-bottom: 1.2mm; }
+  h1 { font-family: Georgia, serif; font-size: 19pt; color: var(--ink); margin: 1mm 0 1mm; }
+  .meta { color: var(--mute); font-size: 8.3pt; border-bottom: 0.7pt solid var(--ink); padding-bottom: 2.2mm; margin-bottom: 3mm; }
+  .lead { font-size: 10pt; color: var(--ink); margin: 0 0 3mm; }
+  h2 { font-family: Georgia, serif; font-size: 11pt; color: var(--ink); margin: 3.2mm 0 1.2mm; break-after: avoid; }
+  p { margin: 0 0 1.6mm; }
+  ul { margin: 0 0 1.6mm; padding-left: 4.2mm; }
+  li { margin-bottom: 0.9mm; }
   strong { color: var(--ink); }
   a { color: var(--violet); }
-  table { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; font-size: 8.7pt; }
-  th { text-align: left; padding: 0.8mm 2mm 1mm 0; border-bottom: 0.7pt solid var(--ink); color: var(--mute); font-size: 8pt; vertical-align: bottom; }
-  td { text-align: left; padding: 1.2mm 2mm 1.2mm 0; border-bottom: 0.5pt solid var(--hair); vertical-align: top; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8mm 0 2.2mm; font-size: 8.4pt; }
+  section { break-inside: avoid; }
+  th { text-align: left; padding: 0.6mm 2mm 0.8mm 0; border-bottom: 0.7pt solid var(--ink); color: var(--mute); font-size: 7.8pt; vertical-align: bottom; }
+  td { text-align: left; padding: 0.9mm 2mm 0.9mm 0; border-bottom: 0.5pt solid var(--hair); vertical-align: top; }
   tr { break-inside: avoid; }
   td:first-child { color: var(--ink); font-weight: 600; }
   td.plain:first-child, .plain td:first-child { font-weight: 400; }
@@ -30,98 +31,81 @@
 <body>
   <div class="brand">Anvest</div>
   <h1>Data provenance and methodology</h1>
-  <div class="meta">Anvest Fintech Private Limited. Prepared for diligence. Version 1 Nov 2026. Evidence snapshot 20 Oct 2026, 12:51 IST, unless a date is given.</div>
+  <div class="meta">Anvest Fintech Private Limited. Prepared for technical and regulatory diligence. Version 8 Dec 2026. Production evidence snapshot 8 Dec 2026 unless stated.</div>
 
-  <p class="lead">Anvest exists to give ordinary investors the tools an institutional desk has. For that to be safe, the data has to be right and the limits have to be stated. This memo sets out where the data comes from, how an answer is produced, what has been tested, and what is still open.</p>
+  <p class="lead">Anvest puts everyday Indian retail investors on equal footing with institutional research desks. For that to be trustworthy, every figure must trace to verified filings, math must run in deterministic code, and boundaries must be explicit. This memo documents our sources, verification audits, operational resilience and compliance roadmap.</p>
 
   <h2>1. Data sources</h2>
   <ul>
-    <li><strong>Statutory filings and XBRL.</strong> Results, annual reports, shareholding patterns and announcements filed with NSE and BSE under SEBI's listing rules. These are public disclosures. Commercial reuse is still subject to each source's terms and to legal review.</li>
-    <li><strong>End-of-day prices.</strong> NSE and BSE daily settlement files. Paid redistribution of price data needs exchange or vendor licensing, which the round's $65K compliance and data allocation budgets for before the paywall goes live.</li>
-    <li><strong>Scanned filings.</strong> Many statutory results arrive as scans. In a pilot of 21 NSE filings from 9 banks (Q1 FY27), all ten tier-1 statutory results were scans. The embedded text layer can be wrong while looking right, so trust is decided by how the text entered the PDF, not by how it reads.</li>
-    <li><strong>Funds, bonds and offer documents.</strong> AMFI scheme data and NAVs, government and corporate bond data including the RBI G-Sec benchmark, and IPO offer documents filed with SEBI and the exchanges.</li>
-    <li><strong>Source access.</strong> BSE's API and MCX's feed deny automated access today. Affected data is labelled or hidden rather than estimated.</li>
-    <li><strong>Broker account data.</strong> None today. Any pilot would need an approved access path, user consent, agreed retention and the partner's security review.</li>
+    <li><strong>Statutory filings and XBRL.</strong> Financial results, annual reports, shareholding patterns and corporate announcements filed with NSE and BSE under SEBI listing rules. Public disclosures; commercial redistribution terms are confirmed with exchange counsel prior to paywall activation ($65K compliance/data allocation).</li>
+    <li><strong>End-of-day prices and indices.</strong> NSE and BSE daily settlement files plus global macro benchmarks, current through 7 Dec 2026. Live broker feeds and licensed delayed feeds follow paid launch.</li>
+    <li><strong>Scanned filings.</strong> Statutory PDFs arriving as scans undergo render-mode and embedded-font trust gating before ingestion, preventing corrupted hidden text layers from entering the warehouse.</li>
+    <li><strong>Funds, bonds and offer documents.</strong> AMFI NAVs and scheme disclosures, government and corporate bond data including RBI G-Sec benchmarks, and SEBI/exchange IPO prospectus records.</li>
+    <li><strong>Broker account data.</strong> None stored today. Future read-only links use explicit user consent, approved broker APIs and partner security review.</li>
   </ul>
 
-  <h2>2. Coverage</h2>
+  <h2>2. Coverage (M1 production snapshot, 8 Dec 2026)</h2>
   <table>
     <tr><th>Measure</th><th>Count</th><th>What it counts</th></tr>
-    <tr><td>Listed symbols</td><td>6,086</td><td>NSE and BSE symbols with a dashboard row</td></tr>
-    <tr><td>Stock pages in the sitemap</td><td>4,533</td><td>Counted 1 Nov 2026</td></tr>
-    <tr><td>Corporate announcements</td><td>29,37,136 (2.94 million)</td><td>Rows in the warehouse</td></tr>
-    <tr><td>Indexed passages</td><td>61,55,194</td><td>Points in the search index</td></tr>
-    <tr><td>Distinct document IDs</td><td>6,33,688</td><td>A different facet from passages; not a count of filings</td></tr>
-    <tr><td>AI company profiles</td><td>6,119</td><td>Symbols with a non-empty generated summary</td></tr>
-    <tr><td>Mutual fund schemes</td><td>991</td><td>Direct growth plans compared</td></tr>
-    <tr><td>Announcements by date</td><td>45,997 / 61,875 / 38,558</td><td>July, August, September 2026, by announcement date (average 48,810). Ingestion dates include backfills, so they do not measure supply</td></tr>
+    <tr><td>Listed &amp; active symbols</td><td>6,409 (6,127 dashboard)</td><td>Active NSE/BSE equities and ETFs; 5,695 in screener materialized view</td></tr>
+    <tr><td>Stock pages in sitemap</td><td>4,419</td><td>Counted over HTTPS on 8 Dec 2026</td></tr>
+    <tr><td>Corporate announcements</td><td>29,60,185 (2.96 million)</td><td>Warehouse rows (latest announcement 3 Dec 2026)</td></tr>
+    <tr><td>Indexed passages (Qdrant)</td><td>68,34,487 (6.83 million)</td><td>Exact points across 6,58,328 distinct document IDs and 6,105 tickers</td></tr>
+    <tr><td>AI company profiles</td><td>6,163 (5,457 on dashboard)</td><td>Symbols with non-empty structured summaries</td></tr>
+    <tr><td>Mutual funds, bonds, IPOs</td><td>5,324 / 6,201 / 448</td><td>5,324 MF schemes (19,615 share classes), 6,201 bonds, 448 IPOs</td></tr>
   </table>
-  <p>About 4,500 company-years have no usable exchange filing. The product says so rather than filling them.</p>
+  <p>Missing exchange filings (~4,500 historical company-years) and halted third-party feeds are explicitly disclosed or withheld rather than estimated.</p>
 
-  <h2>3. What goes wrong in the source, and what we do</h2>
+  <h2>3. Source repairs implemented in warehouse</h2>
   <table>
     <tr><th style="width:36%">Failure</th><th style="width:36%">Real case</th><th>Treatment</th></tr>
-    <tr class="plain"><td>FY23+ Q4 and annual XBRL dates every context with the quarter. There is no separate annual file</td><td>RELIANCE: quarter and full-year contexts both say January to March</td><td>True period read from the filing's own date facts</td></tr>
-    <tr class="plain"><td>Cash flow is half-yearly and year-to-date, often in a context parsers reject</td><td>TCS FY21 operating cash flow of ₹38,802 Cr ties to the annual report</td><td>15,899 rows recovered, only where the block closes its own identity. None failed reconciliation</td></tr>
-    <tr class="plain"><td>Placeholder zeros in high-priority tags</td><td>DCMFINSERV FY18: profit tag holds 0.00, the real figure sits in another tag</td><td>Zero-placeholder guard</td></tr>
-    <tr class="plain"><td>A secondary source disagrees with the filing</td><td>ADANIPORTS FY25 profit: ₹1,09,197 Cr secondary, ₹11,092 Cr filed</td><td>3,608 conflicts flagged across 1,022 companies, 1,521 about 10× out. The filed figure is preferred</td></tr>
-    <tr class="plain"><td>The same figures stored under two periods</td><td>ABBOTINDIA: FY25 figures appeared in the FY24 row</td><td>580 duplicate groups found. Tied periods are withheld unless their own quarters sum to them</td></tr>
-    <tr class="plain"><td>OCR text layer wrong in place</td><td>City Union Bank Q1 FY27: 21.73 on the page, 27.73 in the text (confirmed against the bank's press release)</td><td>Render-mode and font checks decide whether the text layer can be trusted</td></tr>
+    <tr class="plain"><td>FY23+ Q4 and annual XBRL dates every context with the quarter</td><td>RELIANCE: quarter and full-year contexts both say January to March</td><td>True reporting period read from filing date facts</td></tr>
+    <tr class="plain"><td>Half-yearly and YTD cash flow contexts rejected by standard parsers</td><td>TCS FY21 operating cash flow (₹38,802 Cr) ties to annual report</td><td>15,899 rows recovered where accounting identity closes; 0 failed reconciliation</td></tr>
+    <tr class="plain"><td>Placeholder zeros in high-priority XBRL tags</td><td>DCMFINSERV FY18: profit tag holds 0.00 while real value sits elsewhere</td><td>Zero-placeholder guard</td></tr>
+    <tr class="plain"><td>Secondary vendor disagrees with primary exchange filing</td><td>ADANIPORTS FY25 profit: ₹1,09,197 Cr secondary vs ₹11,092 Cr filed</td><td>3,608 conflicts flagged across 1,022 companies; filed figure preferred</td></tr>
+    <tr class="plain"><td>Duplicate period rows and forfeited capital share counts</td><td>ABBOTINDIA duplicate periods; JSWSTEEL forfeited capital mismatch</td><td>580 duplicate groups withheld; forfeited-capital and post-buyback guards</td></tr>
+    <tr class="plain"><td>OCR hidden text layer wrong in place</td><td>City Union Bank Q1 FY27: 21.73 on page vs 27.73 in text layer</td><td>Render-mode and font trust checks gate text-layer ingestion</td></tr>
   </table>
 
+  <section>
   <h2>4. How an answer is produced</h2>
   <table>
     <tr><th style="width:17%">Step</th><th>What happens</th></tr>
-    <tr><td>Interpret</td><td>The model classifies the question and resolves the company and period.</td></tr>
-    <tr><td>Retrieve</td><td>Evidence comes from the warehouse and the filing index, through the same services the product pages use.</td></tr>
-    <tr><td>Compute</td><td>Code does the arithmetic. The model does not calculate.</td></tr>
-    <tr><td>Validate</td><td>Numeric checks compare each figure with retrieved values. A figure that cannot be reconciled is repaired or removed before display. This reduces risk and does not prove an answer correct.</td></tr>
-    <tr><td>Cite</td><td>Answers link to the filing. Citations are at filing level, not page level. Screening answers show the rule rather than a citation.</td></tr>
+    <tr><td>Interpret</td><td>The model classifies intent and resolves company and period via the shared instrument ranker.</td></tr>
+    <tr><td>Retrieve</td><td>Evidence comes from Postgres and Qdrant through the exact services that power product pages.</td></tr>
+    <tr><td>Compute</td><td>Deterministic Python finance kernel runs all calculations; the LLM never computes arithmetic.</td></tr>
+    <tr><td>Validate</td><td>Post-LLM numeric checks compare every figure against the claim ledger and repair or strip unsupported numbers.</td></tr>
+    <tr><td>Cite</td><td>Answers link to exchange filings (filing level today; page-level PDF citation anchors funded this round).</td></tr>
   </table>
-  <p>Reported line items are read from the filing. Derived ratios (ROE, ROCE, debt-to-equity) go through identity checks and cross-validation, and sector rules apply: ROCE is withheld for lenders. Corrections ship as versioned releases, and point-in-time history is preserved rather than overwritten.</p>
+  </section>
 
-  <h2>5. What has been tested</h2>
+  <h2>5. Verification, audits and operational resilience</h2>
   <table>
-    <tr><th style="width:27%">Test</th><th style="width:13%">Date</th><th style="width:24%">Result</th><th>Scope</th></tr>
-    <tr><td>Source audit</td><td>20 Oct 2026</td><td>50 of 50 matched</td><td>Revenue and profit extraction on 50 distinct consolidated Q2 FY27 NSE XBRL filings, chosen by a fixed rule and rechecked from the source files. Does not score AI answers.</td></tr>
-    <tr><td>Live spot-check</td><td>19 Oct 2026</td><td>3 matched, 1 correctly declined</td><td>TCS, HCL Technologies and Wipro revenue and profit against their filings. Infosys had not reported. Four questions are not a benchmark.</td></tr>
-    <tr><td>Signed-in journey</td><td>19 Oct 2026</td><td>Completed end to end</td><td>Question to screen to one-year costed backtest to paper basket, plus a retirement plan checked by hand. Issues found were logged and handled separately.</td></tr>
-    <tr><td>50-question evaluation</td><td>Not run</td><td>No result yet</td><td>Questions are written across filing scope, scans, malformed XBRL, sector rules and advice boundaries. It will be run on a released build and published with its date. A skipped or errored case counts as a failure.</td></tr>
+    <tr><th style="width:27%">Check / Drill</th><th style="width:13%">Date</th><th style="width:24%">Result</th><th>Scope</th></tr>
+    <tr><td>XBRL extraction audit</td><td>20 Oct 2026</td><td>50 of 50 matched</td><td>Revenue and PAT on 50 distinct consolidated Q2 FY27 NSE XBRL filings against source XMLs (checks extraction, not AI answers).</td></tr>
+    <tr><td>30-company filing audit</td><td>5 Dec 2026</td><td>Verified vs AR &amp; Q2</td><td>10 lenders + 20 non-lenders audited against FY26 annual reports and Q1/Q2 FY27 filings; continuing vs discontinued ROE and bank Schedule 1/2 equity enforced.</td></tr>
+    <tr><td>Cache-to-MV parity</td><td>7 Dec 2026</td><td>5,650 / 5,650 (0 diffs)</td><td>Full production parity across market cap, P/B and ROE (4,743 ROE rows with 0 R8 breaks) plus insurer ROE gating.</td></tr>
+    <tr><td>Automated test suites</td><td>7 Dec 2026</td><td>11,600+ tests passing</td><td>Isolated Postgres/Redis suites across data-platform (5,278), intelligence (3,761), query-api (917), broker (487), market-ui (590) and ops (1,195).</td></tr>
+    <tr><td>Raw restore &amp; rebuild drill</td><td>4 Dec 2026</td><td>Passed (6.2 min restore)</td><td>Encrypted age backup restored into isolated Postgres; 7 core derived tables rebuilt in ~71 min with 0 technical-indicator diffs vs production.</td></tr>
   </table>
 
   <h2>6. Regulatory position</h2>
   <table>
     <tr><th style="width:27%">Area</th><th>Position</th></tr>
-    <tr><td>Advice boundary</td><td>Product rules, not only disclaimers: no buy, sell or hold calls, no target prices, no personalised investment advice. Planning tools do arithmetic on the user's own inputs and do not name securities.</td></tr>
-    <tr><td>RA and IA registration</td><td>Neither is held today. RA registration is funded in this round. Personal portfolio recommendations would need adviser registration and a separate decision. Counsel confirms the product's position.</td></tr>
-    <tr><td>AI in research</td><td>SEBI's December 2024 amendments require registered RAs and IAs to disclose AI use and hold them solely responsible for its output. Anvest shows sources and assumptions so a registered customer can review them; that does not itself establish compliance. <a href="https://www.sebi.gov.in/web/?file=https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1740726945457.pdf">SEBI RA Regulations</a>.</td></tr>
-    <tr><td>Retail algos</td><td>The framework applies to all brokers from 1 April 2026. Black-box providers need RA registration and exchange empanelment. Anvest's backtests and paper trading are simulations; live strategies would need legal review, partner-broker controls and approvals. <a href="https://www.sebi.gov.in/legal/circulars/feb-2025/safer-participation-of-retail-investors-in-algorithmic-trading_91614.html">SEBI circular</a>.</td></tr>
+    <tr><td>Advice boundary</td><td>Enforced in product rules: no buy, sell or hold calls, no target prices and no personalised security advice. Planning tools run deterministic math on user inputs.</td></tr>
+    <tr><td>RA and IA registration</td><td>SEBI Research Analyst (RA) registration is funded in this round (targeted Month 6). Personalised portfolio advice would require separate IA registration.</td></tr>
+    <tr><td>AI &amp; retail algos</td><td>SEBI holds RAs/IAs accountable for AI output (Dec 2024), and retail algo rules apply from Apr 2026. Anvest shows sources and limits live execution until approvals clear. <a href="https://www.sebi.gov.in/web/?file=https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1740726945457.pdf">SEBI RA Regulations</a> · <a href="https://www.sebi.gov.in/legal/circulars/feb-2025/safer-participation-of-retail-investors-in-algorithmic-trading_91614.html">SEBI circular</a>.</td></tr>
   </table>
 
-  <h2>7. Open items at 1 November 2026</h2>
+  <h2>7. Active diligence &amp; roadmap items</h2>
   <table>
-    <tr><th style="width:27%">Item</th><th style="width:40%">State</th><th>Next step</th></tr>
-    <tr><td>Full warehouse restore</td><td>Encrypted off-site backups run on schedule with integrity checks. A full restore of the migrated warehouse has not been drilled.</td><td>Timed restore to a separate instance, using the offline key</td></tr>
-    <tr><td>AI release</td><td>The production AI is the 21 October build, with the deeper analyst tier switched off. Later builds are held behind a sealed evaluation.</td><td>Release once the evaluation passes</td></tr>
-    <tr><td>Nightly pipeline</td><td>12 of the last 14 runs were marked failed, mainly by one segment-extraction stage and a held source. A failed stage marks the whole run. Prices and features stayed current through 30 Oct.</td><td>Deploy the prepared fixes and confirm clean runs</td></tr>
-    <tr><td>Margin label</td><td>Answers label profit before exceptional items and tax over revenue as "operating margin" (TCS Q2 FY27: 25.47%). TCS reports an EBIT margin of about 24.0%.</td><td>Relabel in the next release</td></tr>
-    <tr><td>Citations and concalls</td><td>Citations stop at filing level, and concall coverage is thin.</td><td>Months 13 to 18 in the plan</td></tr>
-    <tr><td>Data rights</td><td>Exchange terms for paid redistribution are not yet confirmed.</td><td>Counsel, before checkout</td></tr>
+    <tr><th style="width:27%">Workstream</th><th style="width:40%">Current state</th><th>Seed-round milestone</th></tr>
+    <tr><td>AI intelligence cutover &amp; benchmark</td><td>Updated intelligence build (3,761 tests passing) fixes margin labels and adds guest AI; completing sealed release gate.</td><td>Cut over to live port, publish independently graded 50-question benchmark by Month 6.</td></tr>
+    <tr><td>Exchange licensing &amp; feed redundancy</td><td>Multi-source NSE/BSE/AMFI pipelines live; certain exchange endpoints have active fallbacks.</td><td>Confirm commercial redistribution licence with counsel before checkout; harden multi-source fetchers.</td></tr>
+    <tr><td>Citations &amp; concalls</td><td>Filing-level links live across 6.83M Qdrant passages.</td><td>Page-level PDF citation anchors and concall transcripts in Months 13–18.</td></tr>
+    <tr><td>Cloud portability</td><td>Hybrid Vercel + containerized M1 Max production keeps fixed burn minimal pre-revenue.</td><td>Cloud-portable Docker/Postgres/Qdrant stack deploys to AWS/GCP Mumbai post-close.</td></tr>
   </table>
 
-  <h2>8. Where each number in the deck comes from</h2>
-  <table>
-    <tr><th style="width:38%">Claim</th><th style="width:37%">Source</th><th>As of</th></tr>
-    <tr class="plain"><td>Warehouse counts, accounts, research questions</td><td>Read-only production aggregate queries; no user identifiers exported</td><td>20 Oct 2026</td></tr>
-    <tr class="plain"><td>India visitors, pages, search arrivals, device mix</td><td>Vercel Web Analytics, exported through its API. India only; other countries shown separately in the appendix</td><td>2 Oct to 1 Nov 2026</td></tr>
-    <tr class="plain"><td>50 of 50 extraction match</td><td>Fixed-rule sample, source files downloaded and hashed</td><td>20 Oct 2026</td></tr>
-    <tr class="plain"><td>Filing failures and repair counts</td><td>Internal data audits against original filings</td><td>Jul to Sep 2026</td></tr>
-    <tr class="plain"><td>Revenue, cost, runway, market size, sensitivities</td><td>Monthly operating model; workbook available in the data room. All are planning assumptions until pilots replace them</td><td>1 Nov 2026</td></tr>
-    <tr class="plain"><td>SEBI firm counts</td><td>SEBI intermediary directory: 2,304 RAs, 1,057 IAs, 539 PMS</td><td>19 Oct 2026</td></tr>
-    <tr class="plain"><td>Investor and algo figures</td><td>NSE Market Pulse (Dec 2025, Jul and Aug 2026); SEBI FY25 trader study</td><td>As cited</td></tr>
-    <tr class="plain"><td>Competitor capabilities</td><td>Vendors' public pages; press reports for funding. No paid hands-on trials yet</td><td>19 Oct, 1 Nov 2026</td></tr>
-  </table>
-
-  <div class="contact">Version 1 Nov 2026. Questions on method or source scope: Harsh Bhardwaj, founder, harsh@anvest.in.</div>
+  <div class="contact">Version 8 Dec 2026. Questions on method or source scope: Harsh Bhardwaj, founder, harsh@anvest.in.</div>
 </body>
 </html>

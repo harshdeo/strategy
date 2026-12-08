@@ -1,8 +1,15 @@
 # Outreach research notes and corrections
 
-**Internal · 20 Oct 2026.** Publication checks only. No SMTP test, email send, application submission, private address enrichment or contact-provider purchase was performed. Rankings reflect stage, thesis, round size and access, not guessed funding probabilities.
+**Internal · revised 8 Dec 2026 (prior refreshes 20 Oct & 1 Nov 2026).** Publication checks only. No SMTP test, email send, application submission, private address enrichment or contact-provider purchase was performed. Rankings reflect stage, thesis, round size and access, not guessed funding probabilities.
 
-## Corrected in this refresh
+## December 8, 2026 expansion (`INV51–INV77`)
+
+- Added 27 verified active 2025–2026 Indian pre-seed/seed funds, maiden AI/fintech funds, accelerator/angel networks and fintech operator angels (`INV51–INV77`), all verified against primary fund/company websites on `2026-12-08`.
+- **Direct published pitch routes verified (`INV51–INV68`):** DeVC (`hello@devc.com`), AJVC (`team@ajuniorvc.com` + portal), Together Fund (`deals@together.fund`), PointOne Capital (`mihir.jha@pointone.capital`), PeerCapital (`info@peercapital.in`), Cedar Hill Capital (`hello@cedarhill.vc` — $20M AI-fintech BFSI maiden fund), Multiply Ventures (`boostup@multiplyventures.com`), Java Capital (`hello@javacapital.co`), Riverwalk Holdings (`info@riverwalkholdings.com`), Pravega Ventures (`communications@pravegaventures.com`), Info Edge Ventures (`connect@infoedgeventures.com`), Speciale Invest (`info@specialeinvest.com`), plus official portal-only routes for Flourish Ventures, QED Investors, Quona Capital, Arali Ventures, Kae Capital, Stellaris Venture Partners and South Park Commons India.
+- **No guessed emails:** Operator angels (`INV72–INV77`: Pravin Jadhav, Vasanth Kamath, Jitendra Gupta, Amrish Rau, Harshil Mathur & Shashank Kumar, Deepak Shenoy) and Bajaj Finserv Ventures (`INV71`) carry blank email fields deliberately because pitches require warm introductions (do not use customer support or shareholder-relations addresses such as `investors@bajajfinserv.in`).
+- **YC update (`INV30`):** Winter 2027 deadline (2 Nov 2026) passed; updated to Spring/Summer 2027 preparation track.
+
+## Corrected in earlier refresh (20 Oct 2026)
 
 - The old workbook was a September plan under an October filename. It used a $400K headline, unsupported user/traction assumptions, grouped several unrelated funds into one row, had no contact columns and ranked by guessed probability. It now uses the $500K target and individual records with provenance.
 - `Round Model` mislabeled USD amounts as rupees, computed monthly burn in USD under an INR label and implied founder ownership as one minus dilution. It now labels currencies explicitly, reconciles target allocations and requires a verified cap table rather than inferring one.

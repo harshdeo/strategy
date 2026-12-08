@@ -9,6 +9,7 @@ The flow screenshots are read from img_flow/ byte for byte, with the crops and g
 import datetime as dt
 import io
 import json
+import math
 import re
 import shutil
 import sys
@@ -94,8 +95,8 @@ def scenario_chart(slide, model):
     fmt = lambda v: f"₹{round(v * 100)} L" if v < 1 else f"₹{v:.1f} Cr"
     cd = CategoryChartData(number_format="0.0")
     cd.categories = [f"{l}\n{fmt(eng[k]['total'])}" for l, k in zip(labels, keys)]
-    series = [("Desk", "desk", "3A2C88", "FFFFFF"), ("Individuals", "retail", "8A80BF", "FFFFFF"),
-              ("Partners (conditional)", "partners", "C9CDD6", INK), ("Baskets (conditional)", "strategies", "E9D9BC", INK)]
+    series = [("Individuals (Plus & Pro)", "retail", "3A2C88", "FFFFFF"), ("Anvest Desk", "desk", "6D63A8", "FFFFFF"),
+              ("Partner API (conditional)", "partners", "C9CDD6", INK), ("Baskets (conditional)", "strategies", "E9D9BC", INK)]
     for name, key, _, _ in series:
         cd.add_series(name, [eng[k][key] for k in keys])
     gf = slide.shapes.add_chart(XL_CHART_TYPE.COLUMN_STACKED, Inches(0.6), Inches(1.8), Inches(6.4), Inches(4.7), cd)
@@ -115,7 +116,7 @@ def scenario_chart(slide, model):
         s.format.line.fill.background()
         dl = s.data_labels
         dl.show_value = True
-        dl.number_format = '[<1]"";0.0'  # Keynote drops all labels in a series if single ones are deleted
+        dl.number_format = '[<4]"";0.0'  # Keynote drops all labels in a series if single ones are deleted
         dl.number_format_is_linked = False
         dl.position = XL_LABEL_POSITION.CENTER
         dl.font.size = Pt(9.5)
@@ -123,7 +124,7 @@ def scenario_chart(slide, model):
     va = ch.value_axis
     hide_value_axis(va)
     va.minimum_scale = 0
-    va.maximum_scale = 28
+    va.maximum_scale = max(30, math.ceil(eng["Y5"]["total"] * 1.18 / 10) * 10)
     ca = ch.category_axis
     style_axis_text(ca, 10.5, INK)
     ca.format.line.color.rgb = rgb("C9CDD6")
@@ -152,7 +153,7 @@ def main(path, title, subject):
         slides = list(prs.slides)
         has = lambda s, t: any(sh.has_text_frame and sh.text_frame.text.startswith(t) for sh in s.shapes)
         flow = next(s for s in slides if has(s, "From a question to a tested strategy"))
-        traction = next(s for s in slides if has(s, "With no marketing spend"))
+        traction = next(s for s in slides if has(s, "With zero marketing spend"))
         scen = next(s for s in slides if has(s, "Appendix. Long-term scenario"))
         flow_images(flow)
         traction_chart(traction, an)
@@ -182,6 +183,6 @@ def main(path, title, subject):
 if __name__ == "__main__":
     p = sys.argv[1]
     if "seed" in Path(p).name:
-        main(p, "Anvest seed deck, November 2026", "Seed round")
+        main(p, "Anvest seed deck, December 2026", "Seed round")
     else:
         main(p, "Anvest: proposed partner pilot", "Partner discussion")

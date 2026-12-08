@@ -1,0 +1,167 @@
+{
+  "host": "anvest-m1",
+  "users_and_usage": {
+    "as_of": "2026-12-07T19:33:55.446115+00:00",
+    "registered": 184,
+    "ids_ever_issued": 1973,
+    "ids_without_a_row_now": 1789,
+    "by_provider": {
+      "google": 126,
+      "local": 58
+    },
+    "email_verified": 141,
+    "internal": 2,
+    "external": 182,
+    "created_by_ist_month": {
+      "2026-04": 13,
+      "2026-05": 1,
+      "2026-07": 3,
+      "2026-08": 4,
+      "2026-09": 3,
+      "2026-10": 105,
+      "2026-11": 48,
+      "2026-12": 7
+    },
+    "activated_external": 105,
+    "retained_external_2plus_weeks": 16,
+    "activated_internal": 0,
+    "external_with_no_workflow_row": 77,
+    "workflows": {
+      "backtest": {
+        "rows": 5,
+        "users": 3,
+        "external_rows": 5,
+        "external_users": 3,
+        "external_repeat_users": 1
+      },
+      "hypothesis": {
+        "rows": 80,
+        "users": 13,
+        "external_rows": 80,
+        "external_users": 13,
+        "external_repeat_users": 6
+      },
+      "paper_order": {
+        "rows": 57,
+        "users": 6,
+        "external_rows": 57,
+        "external_users": 6,
+        "external_repeat_users": 4
+      },
+      "planning": {
+        "rows": 8,
+        "users": 3,
+        "external_rows": 8,
+        "external_users": 3,
+        "external_repeat_users": 2
+      },
+      "research": {
+        "rows": 690,
+        "users": 103,
+        "external_rows": 690,
+        "external_users": 103,
+        "external_repeat_users": 70
+      },
+      "saved_screen": {
+        "rows": 2,
+        "users": 2,
+        "external_rows": 2,
+        "external_users": 2,
+        "external_repeat_users": 0
+      },
+      "simulator": {
+        "rows": 5,
+        "users": 2,
+        "external_rows": 5,
+        "external_users": 2,
+        "external_repeat_users": 1
+      }
+    },
+    "backtests": {
+      "rows": 249,
+      "statuses": {
+        "COMPLETED": 249
+      },
+      "with_trades": 217,
+      "zero_trades": 32,
+      "no_strategy_owner": 169,
+      "linked_to_a_hypothesis": 93,
+      "by_created_month": {
+        "2026-04": 97,
+        "2026-05": 1,
+        "2026-07": 50,
+        "2026-08": 80,
+        "2026-09": 4,
+        "2026-10": 14,
+        "2026-11": 2,
+        "2026-12": 1
+      }
+    },
+    "research_log_rows_with_response": 690
+  },
+  "activity": {
+    "as_of": "2026-12-07T19:33:55.850097+00:00",
+    "external_active_last_30d": 37,
+    "external_active_last_7d": 6,
+    "external_research_rows_last_30d": 114,
+    "external_research_users_last_30d": 37,
+    "new_external_last_30d": 40,
+    "external_research_rows_by_ist_month": {
+      "2026-05": 1,
+      "2026-06": 11,
+      "2026-07": 248,
+      "2026-08": 57,
+      "2026-09": 53,
+      "2026-10": 173,
+      "2026-11": 128,
+      "2026-12": 19
+    },
+    "external_research_users_by_ist_month": {
+      "2026-05": 1,
+      "2026-06": 2,
+      "2026-07": 5,
+      "2026-08": 9,
+      "2026-09": 8,
+      "2026-10": 55,
+      "2026-11": 45,
+      "2026-12": 5
+    }
+  },
+  "coverage": {
+    "as_of": "2026-12-07T19:33:56.185195+00:00",
+    "active_symbols": 6409,
+    "dashboard_symbols": 6127,
+    "profile_symbols": 6163,
+    "dashboard_and_profile": 5457,
+    "screener_universe_mv": 5695,
+    "mf_schemes_total": 5324,
+    "mf_share_classes_total": 19615,
+    "bonds_total": 6201,
+    "ipos_total": 448
+  },
+  "announcements": {
+    "as_of": "2026-12-07T19:33:56.647806+00:00",
+    "total_rows": 2960185,
+    "by_announcement_date_ist": {
+      "2026-07": 45997,
+      "2026-08": 61875,
+      "2026-09": 38558,
+      "2026-10": 14023,
+      "2026-11": 15669
+    },
+    "latest_announcement_ist": "2026-12-03 16:30"
+  },
+  "freshness": {
+    "as_of": "2026-12-07T19:33:57.364236+00:00",
+    "latest_price_date": "2026-12-07",
+    "latest_q2fy27_results_filing": "2026-12-02",
+    "q2fy27_consolidated_or_standalone_rows": 4112,
+    "q2fy27_distinct_symbols": 2340
+  },
+  "public_pages_in_sitemap": 4419,
+  "qdrant_corporate_announcements": {
+    "passages_exact": 6834487,
+    "distinct_doc_id": 658328,
+    "distinct_ticker": 6105
+  }
+}

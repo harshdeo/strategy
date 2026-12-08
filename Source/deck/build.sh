@@ -9,5 +9,11 @@ cd "$(dirname "$0")"
 export NODE_PATH=$NODE_MODULES_DIR
 node seed.js seed.pptx
 [ -f partner.js ] && node partner.js partner.pptx
-PYTHONPATH=$PY_LIBS /opt/homebrew/bin/python3 finish_deck.py seed.pptx
-[ -f partner.pptx ] && PYTHONPATH=$PY_LIBS /opt/homebrew/bin/python3 finish_deck.py partner.pptx
+PY312="/Users/harsh/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+if [ -x "$PY312" ]; then
+  "$PY312" finish_deck.py seed.pptx
+  [ -f partner.pptx ] && "$PY312" finish_deck.py partner.pptx
+else
+  PYTHONPATH=$PY_LIBS /opt/homebrew/bin/python3 finish_deck.py seed.pptx
+  [ -f partner.pptx ] && PYTHONPATH=$PY_LIBS /opt/homebrew/bin/python3 finish_deck.py partner.pptx
+fi

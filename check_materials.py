@@ -32,12 +32,13 @@ STALE = ["₹8.3 L", "₹8.29", "₹51.8", "₹52 Cr", "₹50 Cr+", "₹14.5", "
          "₹83 L", "₹29.9", "$247M", "₹95.69", "$330K", "investing co-pilot", "9 in 10", "F&O traders lost",
          "100% exact", "100% match", "100% source", "outreach underway", "pilots underway", "unmetered",
          "ILLUSTRATIVE", "Illustrative example", "~17K", "~17,000", "17,300", "15,718", "~100", "5,405",
-         "6,137 stock pages with AI profiles", "2.89M", "Only Anvest", "zero-CAC", "Zero-CAC", "6.16M", "team workspaces planned", "Product capability (live today)", "₹13 Cr"]
+         "6,137 stock pages with AI profiles", "2.89M", "Only Anvest", "zero-CAC", "Zero-CAC", "6.16M", "team workspaces planned", "Product capability (live today)", "₹13 Cr",
+         "Version 1 Nov 2026", "Six reasons to pass", "₹23.1 Cr", "₹23 crore", "$700K"]
 STALE.append("Anvest · Confidential · 20 Oct 2026")
 # Speaker notes travel with every .pptx: nothing internal may sit in them.
 NOTES_FORBIDDEN = re.compile(r"\.py\b|\.md\b|Internal_Strategy|Financial_Models|VERIFY|[Vv]erify before|TODO|"
                              r"data check pending|returned an error|bug\b", re.I)
-VERSION_RX = re.compile(r"Version 1 Nov 2026")
+VERSION_RX = re.compile(r"Version 8 Dec 2026")
 
 
 def squash(t):
@@ -116,7 +117,7 @@ def check_outreach(k, failures):
                 failures.append(f"Outreach round {c}{row}: does not match operating model")
     if round_sheet["B22"].value != 0 or round_sheet["B21"].value != k["target"]["raise_usd_k"] * 1000:
         failures.append("Outreach target use-of-funds allocation does not reconcile")
-    usage = json.loads((HERE / "Source/product_metrics_snapshot.json").read_text())["users_and_usage"]
+    usage = json.loads((HERE / "Source/product_metrics_snapshot_20261208.json").read_text())["users_and_usage"]
     metrics = {row[0]: row[3] for row in book["Metrics Gate"].iter_rows(min_row=6, max_col=6, values_only=True) if row[0]}
     for label, expected in (("Registered accounts", usage["registered"]),
                             ("External accounts with workflow", usage["activated_external"]),
@@ -137,7 +138,7 @@ def main():
     expected = {
         "$500K month-15 ARR": inr(t["arr_cr"]),
         "$400K month-15 ARR": inr(f["arr_cr"]),
-        "$700K month-15 ARR": inr(x["arr_cr"]),
+        "$750K month-15 ARR": inr(x["arr_cr"]),
         "$500K Desk teams": str(t["teams"]),
         "$500K break-even": f"month {t['breakeven_month']}",
         "TAM": f"${mk['tam_usd_b']}B",
@@ -158,9 +159,9 @@ def main():
     }
     needs = {
         "seed deck .pptx": list(expected), "seed deck .pdf": list(expected),
-        "one-pager": ["$500K month-15 ARR", "$700K month-15 ARR", "$500K Desk teams", "$500K break-even", "TAM", "SAM"],
-        "FUNDING_PLAN.md": ["$500K month-15 ARR", "$400K month-15 ARR", "$700K month-15 ARR", "$500K Desk teams"],
-        "INVESTOR_TARGETING_PLAN.md": ["$500K month-15 ARR", "$400K month-15 ARR", "$700K month-15 ARR", "SAM"],
+        "one-pager": ["$500K month-15 ARR", "$750K month-15 ARR", "$500K Desk teams", "$500K break-even", "TAM", "SAM"],
+        "FUNDING_PLAN.md": ["$500K month-15 ARR", "$400K month-15 ARR", "$750K month-15 ARR", "$500K Desk teams"],
+        "INVESTOR_TARGETING_PLAN.md": ["$500K month-15 ARR", "$400K month-15 ARR", "$750K month-15 ARR", "SAM"],
     }
     for doc, keys in needs.items():
         for key in keys:
@@ -174,18 +175,22 @@ def main():
         for m in sorted(set(NOTES_FORBIDDEN.findall(notes_text(pptx)))):
             failures.append(f"{doc}: internal or unsupported text '{m}'")
     # Dated production evidence and source-audit scope must survive every export.
-    for doc in ("seed deck .pptx", "seed deck .pdf", "one-pager"):
-        for claim in ("50 of 50", "268", "418", "internal testing", "676" if doc != "one-pager" else "5.7 pages", "crawler"):
+    for doc in ("seed deck .pptx", "seed deck .pdf"):
+        for claim in ("50 of 50", "184", "690", "5,650", "crawler"):
             if claim not in texts[doc]:
                 failures.append(f"{doc}: missing scoped traction evidence {claim!r}")
+    for claim in ("50/50", "184", "690", "5,650", "crawler"):
+        if claim not in texts["one-pager"]:
+            failures.append(f"one-pager: missing scoped traction evidence {claim!r}")
     for doc in ("seed deck .pptx", "seed deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo"):
         if re.search(r"\br[1-9]\d*\b", texts[doc]):
             failures.append(f"{doc}: internal draft label leaked")
     for doc in ("seed deck .pptx", "seed deck .pdf"):
-        for claim in ("₹13.4 crore", "₹9.7 crore", "₹23", "Team workspace", "33 months", "Cash to month 29"):
+        y5_cr = f"₹{k['scenario_arr_cr']['Y5']}"
+        for claim in (f"₹{k['scenario_y5_core_cr']}", f"₹{k['scenario_y5_conditional_cr']}", y5_cr, "33 months", "29"):
             if claim not in texts[doc]: failures.append(f"{doc}: missing reconciliation {claim!r}")
     for doc in ("seed deck .pptx", "seed deck .pdf", "memo"):
-        for claim in ("61,55,194", "6,33,688"):
+        for claim in ("68,34,487", "6,58,328"):
             if claim not in texts[doc]: failures.append(f"{doc}: missing dated corpus count {claim!r}")
     for doc in ("seed deck .pptx", "seed deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo", "outreach emails"):
         unsupported = ["1.35M", "1,734", "5,591", "198%", "76% desktop", "34% login", "276 /login", "Ex-Senior", "sub-3s", "Sub-3s", "zero-PII", "Zero-PII",
@@ -245,7 +250,7 @@ def main():
     label = next(iter(labels)) if len(labels) == 1 else "?"
     print(f"Materials version: {label}")
     print("Model month-15 ARR: $400K " + expected["$400K month-15 ARR"] + ", $500K " + expected["$500K month-15 ARR"]
-          + ", $700K " + expected["$700K month-15 ARR"] + f", $500K break-even {expected['$500K break-even']}"
+          + ", $750K " + expected["$750K month-15 ARR"] + f", $500K break-even {expected['$500K break-even']}"
           + f", year-5 scenario {inr(k['scenario_arr_cr']['Y5'])}, TAM {expected['TAM']}, SAM {expected['SAM']}")
     print(f"Style audit covered {len(style_doc_set)} texts.")
     if failures:

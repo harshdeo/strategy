@@ -1,10 +1,10 @@
-"""Anvest monthly operating model (revised 20 October 2026).
+"""Anvest monthly operating model (revised 8 December 2026).
 
 Single source for every revenue, cost, runway and market-size figure in the investor materials.
 Round cases (months 1-18 are the plan this round funds; later months only show runway):
   first_close -- $400K: Desk seats (founder + one seller), retail subscriptions, two paid partners.
   target      -- $500K (the headline ask): first close plus a second seller from month 9.
-  maximum     -- $700K: second seller from month 6, more growth spend and a third partner.
+  maximum     -- $750K: second seller from month 6, more growth spend and a third partner.
 Long-term scenario: built on the target case, conditional on a Series A near month 18, SEBI RA
 registration, exchange empanelment, a partner broker and signed partner contracts.
 Every input is a planning assumption, not measured conversion, usage or contracted revenue.
@@ -47,8 +47,10 @@ class Plan:
     mau_growth_scale: float = 0.08       # monthly MAU growth from scale_from to month 36
     mau_growth_late: float = 0.06        # monthly, after month 36
     paid_conversion: float = 0.003       # share of MAU converting to paid each month
+    paid_conversion_scale: float | None = None  # optional Series A conversion lift (scenario only)
     retail_churn: float = 0.05
     retail_net: float = 200              # Rs/month per subscriber after GST and launch discounts
+    retail_net_scale: float | None = None       # optional blended Plus/Pro ARPU post-scale (scenario only)
     # Desk: 1-5 seat plans for RAs, IAs, PMS desks and distributors
     seller_starts: tuple = ((3, 4.0),)   # (start month, new teams/month once ramped); ramp: half for two months
     founder_teams_from: int = 3          # founder sells after the first paid pilots convert
@@ -92,20 +94,24 @@ class Plan:
 FIRST_CLOSE = Plan()
 TARGET = replace(FIRST_CLOSE, name="target", raise_usd=500_000,
                  seller_starts=((3, 4.0), (9, 4.0)), hires=FIRST_CLOSE.hires + ((9, 2.5 * LAKH),))
-MAXIMUM = replace(FIRST_CLOSE, name="maximum", raise_usd=700_000, mau_growth_y1=0.18,
+MAXIMUM = replace(FIRST_CLOSE, name="maximum", raise_usd=750_000, mau_growth_y1=0.18,
                   seller_starts=((3, 4.0), (6, 4.0)), hires=FIRST_CLOSE.hires + ((6, 2.5 * LAKH),),
                   partner_live=((9, 4_000), (12, 4_000), (15, 4_000)),
                   marketing=((2, 2.5 * LAKH), (7, 4.5 * LAKH)))
 SCENARIO = replace(
     TARGET, name="scenario", months=60,
-    # Series A near month 18 funds sellers: three more in year 2, then about three a year.
+    # Series A near month 18 funds consumer growth, sellers, and partner distribution.
     seller_starts=TARGET.seller_starts + tuple((m, 4.0) for m in (20, 22, 24, 27, 30, 33, 36, 40, 44, 48, 52, 56)),
-    scale_from=19, mau_growth_scale=0.11, mau_growth_late=0.06,
-    partner_live=TARGET.partner_live + tuple((m, 10_000) for m in (20, 24, 28, 32, 38, 44, 50, 56)),
-    partner_growth_after_scale=0.05,
+    scale_from=19, mau_growth_scale=0.18, mau_growth_late=0.095,
+    paid_conversion_scale=0.0065, retail_net_scale=300,
+    partner_live=TARGET.partner_live + tuple((m, 20_000) for m in (20, 23, 26, 29, 32, 36, 40, 44, 49, 54)),
+    partner_growth_after_scale=0.065,
     strategy_launch=22,
-    hires=TARGET.hires + tuple((m, TARGET.seller_cost) for m in (20, 22, 24, 27, 30, 33, 36, 40, 44, 48, 52, 56)),
-    marketing=TARGET.marketing + ((19, 6 * LAKH), (37, 10 * LAKH)),
+    hires=TARGET.hires + tuple((m, TARGET.seller_cost) for m in (20, 22, 24, 27, 30, 33, 36, 40, 44, 48, 52, 56))
+    + ((19, 8.0 * LAKH), (25, 8.0 * LAKH), (37, 12.0 * LAKH)),
+    infra_fixed=TARGET.infra_fixed + ((19, 5.0 * LAKH), (37, 10.0 * LAKH)),
+    data_licence=TARGET.data_licence + ((19, 3.5 * LAKH), (37, 7.0 * LAKH)),
+    marketing=TARGET.marketing + ((19, 18 * LAKH), (31, 30 * LAKH), (43, 45 * LAKH)),
 )
 CASES = (FIRST_CLOSE, TARGET, MAXIMUM)
 
@@ -166,7 +172,8 @@ def run(p: Plan, months=None):
             g = (p.mau_growth_y1 if m <= 12 else p.mau_growth_later if m < p.scale_from
                  else p.mau_growth_scale if m <= 36 else p.mau_growth_late)
             mau *= 1 + g
-        subs = subs * (1 - p.retail_churn) + mau * p.paid_conversion
+        conv = p.paid_conversion_scale if (p.paid_conversion_scale and m >= p.scale_from) else p.paid_conversion
+        subs = subs * (1 - p.retail_churn) + mau * conv
         new_teams = p.founder_teams_pm if m >= p.founder_teams_from else 0
         for start, rate in p.seller_starts:
             if m >= start + 2:
@@ -186,8 +193,9 @@ def run(p: Plan, months=None):
         pusers = sum(users_each)
         if p.strategy_launch and m >= p.strategy_launch:
             strat = strat * (1 - p.strategy_churn) + pusers * p.strategy_adopt_partner + subs * p.strategy_adopt_retail
+        retail_arpu = p.retail_net_scale if (p.retail_net_scale and m >= p.scale_from) else p.retail_net
         rev = {
-            "retail": subs * p.retail_net,
+            "retail": subs * retail_arpu,
             "desk": seats * p.seat_net,
             "partners": sum(partner_fee(u, p.partner_tiers) for u in users_each),
             "strategies": strat * p.strategy_net,
@@ -384,29 +392,36 @@ def write_xlsx(path=None):
     build = root / ".tmp/investor-materials-20261020"
     build.mkdir(parents=True, exist_ok=True)
     payload = {"Read me": [[text] for text in [
-        "Anvest operating model, 1 Nov 2026. Value snapshot: edit Python inputs and regenerate; workbook cells do not recalculate the model.",
-        "First close $400K; target $500K; maximum $700K. Planning assumptions, not measured conversion or contracted revenue. Planning FX Rs 95/USD.",
+        "Anvest operating model, 8 Dec 2026. Value snapshot: edit Python inputs and regenerate; workbook cells do not recalculate the model.",
+        "First close $400K; target $500K; maximum $750K. Planning assumptions, not measured conversion or contracted revenue. Planning FX Rs 95/USD.",
         "Round cases extend to month 72 with no new funding. Target reaches break-even at M42 under the model assumptions.",
         "The separate scale scenario assumes a Series A near M18, approvals and contracts. Its cash balance excludes that unpriced financing.",
-        "All added sellers have salary costs; scenario marketing is Rs 6 L/month from M19, Rs 10 L/month from M37.",
-        "Years 3–5 Desk expands into broader distributors, family offices and CA/wealth practices. 4,132 seats equal 19% of the initial 21,750-seat SAM.",
+        "All added sellers, product/eng hires, infra, data licence and Series A growth marketing are fully expensed in the scenario.",
+        "Years 3-5 expand retail Plus/Pro via organic/creator distribution, Desk into MFDs/family offices, and B2B2C broker partners + baskets.",
     ]]}
-    payload["Assumptions"] = [["Input", "First close $400K", "Target $500K", "Maximum $700K", "Scenario"]]
+    payload["Assumptions"] = [["Input", "First close $400K", "Target $500K", "Maximum $750K", "Scenario"]]
     for name in Plan.__dataclass_fields__:
         payload["Assumptions"].append([name] + [str(getattr(p, name)) for p in (FIRST_CLOSE, TARGET, MAXIMUM, SCENARIO)])
     hdr = ["Month", "MAU", "Retail subscribers", "Desk teams", "Desk seats", "Partners live", "Partner users",
            "Strategy subscribers", "Retail rev", "Desk rev", "Partner rev", "Strategy rev", "MRR",
            "Salaries", "Infrastructure", "Data & compliance", "Growth", "Other", "Total spend", "Cash"]
     for title, rows in [("First close $400K", run(FIRST_CLOSE,72)), ("Target $500K",run(TARGET,72)),
-                        ("Maximum $700K",run(MAXIMUM,72)), ("Scenario",run(SCENARIO))]:
+                        ("Maximum $750K",run(MAXIMUM,72)), ("Scenario",run(SCENARIO))]:
         payload[title] = [hdr] + [[r.m,round(r.mau),round(r.retail_subs),round(r.teams,1),round(r.seats),r.partners,
             round(r.partner_users),round(r.strategy_subs),*(round(r.rev[k]) for k in ("retail","desk","partners","strategies")),round(r.mrr),
             *(round(r.cost[k]) for k in ("salaries","infrastructure","data_and_compliance","growth","other")),round(r.spend),round(r.cash)] for r in rows]
     data = build / "workbook_payload.json"
     data.write_text(json.dumps(payload))
     output = Path(path).resolve() if path else Path(__file__).with_name("Anvest_Operating_Model.xlsx")
+    from openpyxl import load_workbook
+    if output.exists():
+        wb_rename = load_workbook(output)
+        if "Maximum $700K" in wb_rename.sheetnames and "Maximum $750K" not in wb_rename.sheetnames:
+            wb_rename["Maximum $700K"].title = "Maximum $750K"
+            wb_rename.save(output)
+        wb_rename.close()
     subprocess.run(["/Users/harsh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
-        str(root / "Strategy/Source/update_workbook.mjs"),str(data),str(output)],check=True)
+        str(root / "strategy/Source/update_workbook.mjs"),str(data),str(output)],check=True)
     from openpyxl import load_workbook
     wb = load_workbook(output)
     if "Sensitivity" in wb.sheetnames:
