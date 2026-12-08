@@ -2,7 +2,7 @@
 
 **Internal · revised 8 Dec 2026. Nothing sent.** Contacts, sources and priority are in the investor tracker and [playbook](OUTREACH_PLAYBOOK.md). Send from harsh@anvest.in. Use one person or official application per fund, and fill every bracketed placeholder before sending.
 
-**Before attaching PDFs:** use the 8 Dec 2026 materials. Attach `../Investor_Materials/Anvest_Seed_Deck.pdf`; the one-pager is optional. Send PDFs, never editable masters, the tracker or internal plans. Edit each note into your own words before sending.
+**Before attaching PDFs:** use the 8 Dec 2026 materials. Attach `../Investor_Materials/Anvest_OnePager.pdf` on first cold email or link/attach `../Investor_Materials/Anvest_PreSeed_Deck.pdf`. Send PDFs, never editable masters, the tracker or internal plans. Edit each note into your own words before sending.
 
 Proposed round terms are **$500K target, $400K first close, room to $750K, $3.5M post-money cap**. Exact instrument and final terms require counsel and agreement.
 
@@ -266,7 +266,7 @@ Do you know [INVESTOR / ANGEL] well enough to introduce us? I'm building Anvest 
 
 If you are comfortable, feel free to forward this blurb:
 
-"Harsh (IIT Guwahati, 7.5 yrs systems/AI at New Relic, Shiprocket, Weave, JLR) built [anvest.in](https://anvest.in) solo: verified filing Q&A, screening, costed Indian backtests and planning across 6,127 stocks, 5,324 MFs and 6,201 bonds. With ₹0 ad spend, accounts grew 6x since October to 184 (68% repeat AI users), and Dec audits confirmed 5,650-stock 0-diff parity. He is raising $500K at a $3.5M cap and would love 20 minutes for a live demo. [Pre-seed PDF attached/linked.]"
+"Harsh (IIT Guwahati, 7.5 yrs systems/AI at New Relic, Shiprocket, Weave, JLR) built [anvest.in](https://anvest.in) solo: verified filing Q&A, screening, costed Indian backtests and planning across 6,127 stocks, 5,324 MFs and 6,201 bonds. With ₹0 ad spend, accounts grew 6x since October to 184 (68% repeat AI users), and Dec audits confirmed 5,650-stock 0-diff parity. He is raising $500K at a $3.5M cap and would love 20 minutes for a live demo. [Pre-Seed PDF attached/linked.]"
 
 No problem at all if you don't know them closely enough.
 
@@ -328,5 +328,84 @@ Would you be comfortable introducing me to [Blume investor], if you know them we
 We're pre-revenue raising $500K ($3.5M cap) with 6x organic account growth to 184 users, which is likely earlier than Blume's typical entry cheque. If the Indian wealthtech/AI space is relevant, I'd value a brief intro and permission to share updates once checkout and initial Desk revenue are live.
 
 Totally fine if you don't know them closely enough.
+
+Harsh
+
+## Master Pre-Seed VC & Angel Cold Email (Send With 1-Pager Attached)
+
+Best used right after locking in your first 5–10 Founding Desk Partner replies so commercial intent sits in the note.
+
+**Subject:** `Anvest ($500K Pre-Seed): Document-grounded AI research & wealth OS for India`
+
+Hi [First Name],
+
+I'm Harsh (IIT Guwahati; 7.5 years distributed systems and multi-agent AI at New Relic, Shiprocket, Weave and JLR). Over the past 12 months, I bootstrapped **Anvest** (`anvest.in`) with ₹0 outside capital: a document-grounded AI financial intelligence and wealth operating system built on repaired Indian exchange filings, mutual fund disclosures and bond data.
+
+Wrapping generic LLMs around raw Indian filings fails silently (Reliance Q4 XBRL tags full-year figures with quarter dates; secondary feeds reported Adani Ports FY25 profit 10x off at ₹1,09,197 Cr vs ₹11,092 Cr filed; tier-1 bank PDFs hide corrupted OCR numbers). We built the deterministic data and Python math engine underneath, spanning 6,127 stocks, 5,324 mutual funds, 6,201 bonds, AI screening, 5-year Indian-cost backtesting and multi-asset wealth planning in one non-advisory workflow.
+
+- **Organic pull (₹0 ad spend):** 184 accounts (6x since Oct), 690 external AI queries and 68% repeat usage.
+- **Immediate wedge:** SEBI's Dec 2024 AI liability rules hold 3,900 RA/IA/PMS firms liable for AI output; we monetize first via **Anvest Desk** (₹2,999/seat/mo) while public asset pages compound organic retail acquisition.
+- **Commercial status:** Paywall is gated strictly on commercial NSE/BSE redistribution licensing funded in this round; [X SEBI RAs/IAs already signed as founding Desk design partners].
+
+Raising **$500K Pre-Seed ($3.5M post-money cap)** to secure exchange licensing, file SEBI RA registration and scale to 75–100 paid Desk teams over 18 months. Attached is our 1-pager; open to 20 minutes next week for a live product demo?
+
+Harsh Bhardwaj  
+Founder & CEO, Anvest · harsh@anvest.in · [anvest.in](https://anvest.in)
+
+## Rainmatter / Zerodha Direct Builder Outreach (Pilot Proposal)
+
+Send alongside the 6-slide `Anvest_Strategic_Integration_Deck.pdf` (no hype, engineering-first).
+
+**Subject:** `Kite MCP x Anvest: Verified Indian filings & deterministic math layer (pilot proposal)`
+
+Hi [First Name / Kailash / Nithin / Rainmatter Team],
+
+I'm Harsh (ex-New Relic, Shiprocket, JLR), founder of **Anvest** (`anvest.in`). Over the past year, I solo-built a repaired Indian statutory filings warehouse and deterministic Python finance kernel spanning 6,127 stocks, 2.96M announcements, 6.83M indexed passages, plus 5,324 mutual funds and 6,201 bonds.
+
+With Kite MCP live, users connecting AI assistants to their holdings still run straight into raw Indian exchange data bugs (wrong FY23+ XBRL period tags on Reliance, 10x secondary feed mismatches on Adani Ports and corrupted OCR text layers on scanned bank results). Attached is a concise 6-slide proposal for a small, read-only, opted-in **Kite MCP pilot** designed to complement Tijori's structured widgets and Streak's technical workflows with weekly filing-cited holding digests and verified Q&A (zero credential storage, explicit accuracy/latency/cost SLAs).
+
+Would anyone on the Kite/MCP engineering team be open to a 30-minute technical walkthrough of our XBRL repair pipeline and live product? (Separately, we are raising a $500K Pre-Seed round, decoupled from the pilot, and happy to share our 1-pager if Rainmatter would like to evaluate independently.)
+
+Harsh Bhardwaj  
+harsh@anvest.in · [anvest.in](https://anvest.in)
+
+## SEBI RA / IA / PMS Design-Partner Outreach (Lock In 5–10 LOIs)
+
+Run this sprint first before Wave 1 VC emails so live Desk partner replies back up the pitch.
+
+### Option A: WhatsApp / LinkedIn DM
+
+Hi [Name], saw your work at [Firm Name]. Under SEBI's Dec 2024 AI disclosure and liability rules, we built **Anvest** (`anvest.in`): an AI research terminal grounded in repaired NSE/BSE filings where deterministic code runs every calculation and links straight back to exchange filings (we flagged 3,608 vendor conflicts like Adani Ports FY25 PAT and corrupted bank scans). We are onboarding 10 SEBI RAs/IAs as **Founding Desk Partners** (free access while our commercial exchange licence closes, plus locked-in founding pricing after). Open to a 10-minute live demo on 2 stocks you cover?
+
+### Option B: Short Cold Email
+
+**Subject:** `SEBI AI compliance & filing-cited research for [Firm Name]`
+
+Hi [Name],
+
+Under SEBI's Dec 2024 amendments, RAs and IAs remain personally accountable for AI-assisted output, making raw feeds and unverified LLMs risky on client research.
+
+Over the past year, I built **Anvest** (`anvest.in`) to fix the underlying Indian filing layer first: repaired FY23+ XBRL period dates, OCR trust gates for scanned bank results, deterministic Python math and unified coverage across 6,127 stocks, 5,324 mutual funds and 6,201 bonds.
+
+Before activating paid checkout for **Anvest Desk** (₹2,999/seat/mo), I'm onboarding **10 SEBI firms as Founding Design Partners**: complimentary team access for 60 days plus a 50% founding discount post-launch in return for feedback. Can I send a 2-minute video on a company you cover, or grab 15 minutes this week?
+
+Harsh Bhardwaj  
+Founder, Anvest · harsh@anvest.in · [anvest.in](https://anvest.in)
+
+## Zero-Friction Email LOI Template (Send Right After Demo)
+
+Send immediately after a positive 15-minute demo; save `"Confirmed"` email replies into your investor data room folder (`Design_Partner_LOIs`).
+
+**Subject:** `Anvest Desk: Founding Partner Confirmation ([Firm Name])`
+
+Hi [Name],
+
+Thanks for taking time to walk through Anvest today. Here is a quick summary of our non-binding Founding Design Partner setup for **[Firm Name]**:
+
+- **Access today:** Complimentary access to Anvest Desk (filing-cited AI Q&A, editable screeners, costed backtesting and multi-asset data) for up to `[X]` seats during pre-licensing beta.
+- **Commercial intent:** Once Anvest completes commercial NSE/BSE redistribution licensing and ships `[agreed key feature, e.g., team workspace / weekly holding digests]`, **[Firm Name]** intends to convert `[X]` seats to a paid Anvest Desk subscription at the founding rate of **₹1,999/seat/month** (33% off ₹2,999 list) for 12 months, subject to data accuracy meeting your team's bar.
+- **No upfront obligation:** Zero payment due today; either side can opt out if the workflow does not save research hours.
+
+Reply **"Confirmed"** (and let me know if we may list [Firm Name] privately in our investor data room as a beta partner) and I will activate your accounts today.
 
 Harsh

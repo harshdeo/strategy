@@ -27,7 +27,7 @@ def style_axis_text(ax, size=10, color=MUTE, bold=False):
     ax.tick_labels.font.size = Pt(size)
     ax.tick_labels.font.bold = bold
     ax.tick_labels.font.color.rgb = rgb(color)
-    ax.tick_labels.font.name = "Helvetica Neue"
+    ax.tick_labels.font.name = "Noto Sans"
 
 
 def hide_value_axis(va):
@@ -53,7 +53,7 @@ def traction_chart(slide, snap):
     ch.legend.include_in_layout = False
     ch.legend.font.size = Pt(10.5)
     ch.has_title = False
-    ch.font.name = "Helvetica Neue"
+    ch.font.name = "Noto Sans"
     plot = ch.plots[0]
     plot.gap_width = 55
     colors = [VIOLET, "A49CE0"]
@@ -90,7 +90,7 @@ def scenario_chart(slide, model):
     gf = slide.shapes.add_chart(XL_CHART_TYPE.COLUMN_STACKED, Inches(0.6), Inches(1.8), Inches(6.4), Inches(4.7), cd)
     gf.name = "Exit ARR by revenue line"
     ch = gf.chart
-    ch.font.name = "Helvetica Neue"
+    ch.font.name = "Noto Sans"
     ch.has_legend = True
     ch.legend.position = XL_LEGEND_POSITION.TOP
     ch.legend.include_in_layout = False

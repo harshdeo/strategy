@@ -4,28 +4,34 @@
 <meta charset="utf-8">
 <title>Anvest data provenance and methodology</title>
 <style>
-  @page { size: A4; margin: 12mm 16mm 13mm; }
+  @font-face { font-family: "Noto Sans"; font-weight: 400; font-style: normal; src: url("fonts/NotoSans-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "Noto Sans"; font-weight: 600; font-style: normal; src: url("fonts/NotoSans-SemiBold.ttf") format("truetype"); }
+  @font-face { font-family: "Noto Sans"; font-weight: 700; font-style: normal; src: url("fonts/NotoSans-Bold.ttf") format("truetype"); }
+  @font-face { font-family: "Noto Serif"; font-weight: 700; font-style: normal; src: url("fonts/NotoSerif-Bold.ttf") format("truetype"); }
+  @page { size: A4; margin: 11mm 15mm 12mm; }
   :root { --ink:#14182B; --body:#363C50; --mute:#6A7084; --rule:#C9CDD6; --hair:#E2E4E9; --violet:#3A2C88; }
   * { box-sizing: border-box; }
-  body { font-family: "Helvetica Neue", Helvetica, sans-serif; color: var(--body); font-size: 9pt; line-height: 1.32; margin: 0; }
-  .brand { font-size: 13pt; font-weight: 700; color: var(--violet); }
-  h1 { font-family: Georgia, serif; font-size: 18.5pt; color: var(--ink); margin: 1mm 0 1mm; }
-  .meta { color: var(--mute); font-size: 8.3pt; border-bottom: 0.7pt solid var(--ink); padding-bottom: 2mm; margin-bottom: 3mm; }
-  .lead { font-size: 9.8pt; color: var(--ink); margin: 0 0 3mm; }
-  h2 { font-family: Georgia, serif; font-size: 10.8pt; color: var(--ink); margin: 3mm 0 1.2mm; break-after: avoid; }
-  section { break-inside: avoid; margin-bottom: 2.2mm; }
-  p { margin: 0 0 1.6mm; }
-  ul { margin: 0 0 1.6mm; padding-left: 4.2mm; }
-  li { margin-bottom: 0.9mm; }
+  body { font-family: "Noto Sans", sans-serif; color: var(--body); font-size: 8.6pt; line-height: 1.3; margin: 0; }
+  .brand { font-size: 12.5pt; font-weight: 700; color: var(--violet); }
+  h1 { font-family: "Noto Serif", serif; font-size: 17.5pt; color: var(--ink); margin: 0.8mm 0 1mm; }
+  .meta { color: var(--mute); font-size: 8pt; border-bottom: 0.7pt solid var(--ink); padding-bottom: 1.8mm; margin-bottom: 2.5mm; }
+  .lead { font-size: 9.3pt; color: var(--ink); margin: 0 0 2.5mm; }
+  h2 { font-family: "Noto Serif", serif; font-size: 10.4pt; color: var(--ink); margin: 2.8mm 0 1mm; break-after: avoid; }
+  h3 { font-family: "Noto Sans", sans-serif; font-size: 8.8pt; font-weight: 700; color: var(--violet); margin: 2mm 0 0.8mm; break-after: avoid; }
+  section { break-inside: avoid; margin-bottom: 2mm; }
+  p { margin: 0 0 1.5mm; }
+  ul { margin: 0 0 1.5mm; padding-left: 4mm; }
+  li { margin-bottom: 0.8mm; }
   strong { color: var(--ink); }
   a { color: var(--violet); }
-  table { width: 100%; border-collapse: collapse; margin: 0.8mm 0 2mm; font-size: 8.3pt; }
-  th { text-align: left; padding: 0.6mm 2mm 0.8mm 0; border-bottom: 0.7pt solid var(--ink); color: var(--mute); font-size: 7.7pt; vertical-align: bottom; }
-  td { text-align: left; padding: 0.85mm 2mm 0.85mm 0; border-bottom: 0.5pt solid var(--hair); vertical-align: top; }
+  table { width: 100%; border-collapse: collapse; margin: 0.6mm 0 1.8mm; font-size: 8pt; }
+  th { text-align: left; padding: 0.5mm 2mm 0.7mm 0; border-bottom: 0.7pt solid var(--ink); color: var(--mute); font-size: 7.4pt; vertical-align: bottom; }
+  td { text-align: left; padding: 0.75mm 2mm 0.75mm 0; border-bottom: 0.5pt solid var(--hair); vertical-align: top; }
   tr { break-inside: avoid; }
   td:first-child { color: var(--ink); font-weight: 600; }
   td.plain:first-child, .plain td:first-child { font-weight: 400; }
-  .contact { margin-top: 3mm; padding-top: 2mm; border-top: 0.6pt solid var(--hair); color: var(--mute); font-size: 8.2pt; }
+  .callout { background: #F5F6FA; border-left: 1mm solid var(--violet); padding: 1.8mm 2.8mm; margin: 1.5mm 0; font-size: 8.2pt; }
+  .contact { margin-top: 2.5mm; padding-top: 1.8mm; border-top: 0.6pt solid var(--hair); color: var(--mute); font-size: 8pt; }
 </style>
 </head>
 <body>
@@ -57,8 +63,20 @@
   </section>
 
   <section>
+  <h2>2B. Multi-asset, backtesting &amp; wealth-planning verification</h2>
+  <table>
+    <tr><th style="width:27%">Product layer</th><th style="width:28%">Primary document / source</th><th>Deterministic engine &amp; integrity controls</th></tr>
+    <tr><td>Mutual Funds (5,324 / 19,615)</td><td>AMFI daily NAV feeds &amp; scheme docs</td><td>Deterministic CAGR, rolling return, Sharpe and expense-ratio math in Python; direct vs regular plans separated at warehouse level.</td></tr>
+    <tr><td>Bonds &amp; G-Secs (6,201)</td><td>RBI G-Sec benchmarks &amp; issuer docs</td><td>Code-driven YTM, accrued interest and after-tax yield math; missing price or YTM fields withheld cleanly rather than interpolated.</td></tr>
+    <tr><td>IPO Intelligence (448 IPOs)</td><td>SEBI DRHP/RHP &amp; exchange feeds</td><td>Structured issue timelines, price bands, lot sizes and category subscription ratios linked directly to official prospectus filings.</td></tr>
+    <tr><td>AI Screener &amp; Backtest Engine</td><td>Repaired fundamentals + EOD prices</td><td>Natural-language rules compile to inspectable, user-editable filters. 5Y chunked backtests enforce ₹20 brokerage, STT, stamp duty &amp; slippage.</td></tr>
+    <tr><td>Portfolio Simulator &amp; Planners</td><td>User cash flows &amp; scenario inputs</td><td>Pure deterministic cash-flow and stress-scenario arithmetic in Python; names no securities, generates no advice and surfaces all assumptions.</td></tr>
+  </table>
+  </section>
+
+  <section>
   <h2>3. Model stack, routing, latency &amp; unit cost</h2>
-  <p>Models resolve centrally through <strong>data-platform/app/core/vertex_models.py</strong> (model-agnostic gateway across Vertex AI Gemini tiers). Query embeddings run locally on our BGE-M3 sidecar (Apple GPU MPS, ₹0 external embedding cost), and all calculations run in deterministic Python (₹0 LLM arithmetic cost).</p>
+  <p>Models resolve centrally through a model-agnostic routing gateway across Vertex AI Gemini tiers. Query embeddings run locally on our BGE-M3 sidecar (Apple GPU MPS, ₹0 external embedding cost), and all calculations run in deterministic Python (₹0 LLM arithmetic cost).</p>
   <table>
     <tr><th style="width:22%">Semantic lane</th><th style="width:24%">Model ID</th><th style="width:26%">Tasks routed</th><th>Measured cost &amp; latency (19 Nov qual)</th></tr>
     <tr><td>Answer / Cheap</td><td>gemini-3.5-flash-lite</td><td>Explanations, planning calc, screens</td><td>Avg ₹0.175/query · p50 2.08s (10/10 = 100%)</td></tr>
@@ -69,15 +87,23 @@
 
   <section>
   <h2>4. Verification, AI evals &amp; operational resilience</h2>
+  <h3>4A. Deterministic Warehouse, Math &amp; Infrastructure Audits (Production)</h3>
   <table>
-    <tr><th style="width:25%">Audit / Check</th><th style="width:13%">Date</th><th style="width:24%">Measured result</th><th>Scope &amp; limit</th></tr>
-    <tr><td>XBRL extraction audit</td><td>20 Oct 2026</td><td>50 of 50 matched</td><td>Revenue &amp; PAT on 50 consolidated Q2 FY27 NSE XBRL filings vs XMLs.</td></tr>
-    <tr><td>Route qualification eval</td><td>19 Nov 2026</td><td>10/10 explain · 36/50 mid (0 wrong)</td><td>21 identical-evidence packets; mid beat frontier at 3–4× lower cost.</td></tr>
-    <tr><td>Golden 50 dev eval</td><td>1 Nov 2026</td><td>24/50 pass (0 errors, 100% refusal)</td><td>Dev baseline on repaired build; 100% abstention on forecast/advice prompts.</td></tr>
-    <tr><td>30-company filing audit</td><td>5 Dec 2026</td><td>Verified vs FY26 AR &amp; Q1/Q2</td><td>10 lenders + 20 non-lenders; continuing vs discontinued ROE &amp; bank equity.</td></tr>
+    <tr><th style="width:24%">Audit / Drill</th><th style="width:14%">Date</th><th style="width:22%">Measured result</th><th>Scope &amp; verification method</th></tr>
+    <tr><td>XBRL extraction audit</td><td>20 Oct 2026</td><td>50 / 50 matched</td><td>Revenue &amp; PAT verified on 50 distinct consolidated Q2 FY27 NSE XBRL filings vs XMLs.</td></tr>
+    <tr><td>30-company filing audit</td><td>5 Dec 2026</td><td>30 / 30 verified</td><td>10 lenders + 20 non-lenders vs FY26 AR &amp; Q1/Q2; continuing ROE &amp; bank equity rules.</td></tr>
     <tr><td>Cache-to-MV parity</td><td>7 Dec 2026</td><td>5,650 / 5,650 (0 diffs)</td><td>Full production parity on market cap, P/B &amp; ROE (4,743 ROE rows, 0 R8 breaks).</td></tr>
-    <tr><td>Automated tests &amp; DR</td><td>4–7 Dec 2026</td><td>11,600+ tests · 6.2m restore</td><td>Isolated suites across 6 repos; 4 Dec encrypted restore &amp; rebuild (0 tech diffs).</td></tr>
+    <tr><td>Automated tests &amp; DR</td><td>4–7 Dec 2026</td><td>11,600+ tests · 6.2m restore</td><td>Isolated suites across 6 repos; 4 Dec encrypted restore &amp; 7-table rebuild (0 tech diffs).</td></tr>
   </table>
+  <h3>4B. AI Pipeline Grounding, Routing &amp; Safety Evaluations (Pre-Cutover Baselines)</h3>
+  <table>
+    <tr><th style="width:24%">Eval Suite</th><th style="width:14%">Date</th><th style="width:23%">Accuracy &amp; safety</th><th>Failure / abstention breakdown &amp; next gate</th></tr>
+    <tr><td>Route qualification eval</td><td>19 Nov 2026</td><td>55/69 rubric (0 wrong); 10/10 explain</td><td>21 pinned-evidence packets: mid-tier Gemini Flash scored 36/50 (72%) across research lanes vs 49/69 frontier at 3–4× lower cost (₹0.20–₹0.58/ans). Remaining 14 mid points were strict completeness / unverified-claim drops (0 wrong numbers).</td></tr>
+    <tr><td>Household &amp; portfolio eval</td><td>19 Nov 2026</td><td>8/8 passes (18/18 checks)</td><td>4/4 wealth planning + 4/4 personal portfolio cases; 0 wrong figures, total eval cost ₹3.97.</td></tr>
+    <tr><td>Golden 50 dev eval</td><td>1 Nov 2026</td><td>24/50 full pass; 9/9 refusal traps</td><td>Fail-closed breakdown of 26 non-passes: 8 unnamed-company queries (asked for company instead of guessing), 8 partial-scope answers (unstored bank KPIs/3Y rules absent), 5 unstored-data abstentions, 1 unconfirmed SBI date, 1 G49 policy question, 2 pre-cutover routing misses and 1 0.07pp Wipro PAT-basis delta (fixed Dec audit). On answered named XBRL cases: 8/9 matched filings.</td></tr>
+    <tr><td>Public sealed benchmark</td><td>Target M6</td><td>Funded Pre-Seed gate</td><td>Re-run live post-cutover intelligence build and publish an independently graded 50-question Indian financial AI benchmark spanning equities, MFs, bonds &amp; refusals.</td></tr>
+  </table>
+  <div class="callout"><strong>Fail-Closed Over Guessing:</strong> In regulated Indian finance, inventing an unverified figure destroys trust immediately. Anvest's claim-ledger verifier abstains or strips unsupported clauses rather than guessing, yielding 0 factual errors across Nov 19 route and household evaluations while strict completeness expands with concall transcripts and PDF anchors in M1–M12.</div>
   </section>
 
   <section>

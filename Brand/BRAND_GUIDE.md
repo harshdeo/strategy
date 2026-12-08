@@ -2,7 +2,7 @@
 
 **Reusable assets, organised 14 October 2026.**
 
-Use the current seed deck (`../Investor_Materials/Anvest_Seed_Deck.pptx`) as the visual reference for layouts and pitch content. The earlier `Anvest_Brand_Template.pptx` is in `../Archive/2026-10-19_superseded/`; its sample figures are not current business facts.
+Use the current Pre-Seed deck (`../Investor_Materials/Anvest_PreSeed_Deck.pptx`) as the visual reference for layouts and pitch content. The earlier `Anvest_Brand_Template.pptx` is in `../Archive/2026-10-19_superseded/`; its sample figures are not current business facts.
 
 ## Assets in this folder
 

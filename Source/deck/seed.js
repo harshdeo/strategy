@@ -1,5 +1,5 @@
-// Redesigned 16-slide Pre-Seed deck (12 Core + 4 Appendix).
-// Crisp high-whitespace visual cards, large body text, zero dense paragraphs, light mode throughout.
+// Redesigned 17-slide Pre-Seed deck (13 Core + 4 Appendix).
+// Compound AI research & wealth operating system, light mode throughout.
 const { C, SERIF, SANS, W, MX, CW, VERSION, newDeck, T, lead, cap, src, rule, card, pill, bar, table, pic } = require("./lib");
 const M = require("./model.json");
 const SNAP = require("../product_metrics_snapshot_20261208.json");
@@ -27,14 +27,14 @@ const head = (s, t) => s.addText(t, { placeholder: "title" });
 // ---------------------------------------------------------------- 1 Cover
 let s = pres.addSlide({ masterName: "Opening page" });
 T(s, "Anvest", MX, 0.55, 4.0, 0.6, { fontSize: 32, bold: true, color: C.violet, name: "Brand" });
-T(s, "The verified AI research terminal built on repaired Indian exchange filings.", MX, 1.55, 5.95, 2.25, { fontFace: SERIF, fontSize: 31, bold: true, color: C.ink, lineSpacingMultiple: 1.08, name: "Tagline" });
-T(s, "Plain-English filing Q&A, editable screens and costed backtests for SEBI analysts and everyday Indian investors.", MX, 4.05, 5.75, 0.95, { fontSize: 16, color: C.body, lineSpacingMultiple: 1.18, name: "Subline" });
+T(s, "India's document-grounded AI research & wealth operating system.", MX, 1.5, 5.95, 2.35, { fontFace: SERIF, fontSize: 30, bold: true, color: C.ink, lineSpacingMultiple: 1.08, name: "Tagline" });
+T(s, "Verified filing intelligence, AI screening, costed backtesting and multi-asset planning: audit-grade for SEBI advisors, plain language for everyday investors.", MX, 3.95, 5.75, 1.12, { fontSize: 15.5, color: C.body, lineSpacingMultiple: 1.18, name: "Subline" });
 pic(s, "cover_home.jpg", 6.85, 1.35, 5.88, 3.68, "Anvest home page, light mode, 8 December 2026");
 T(s, "anvest.in (live, light mode, 8 Dec 2026)", 6.85, 5.1, 5.88, 0.25, { fontSize: 10, color: C.mute, name: "Hero caption" });
-pill(s, `${n(COV.dashboard_symbols)}+ Indian Stocks`, MX, 5.55, 2.7, 0.44);
-pill(s, "6.83M Filing Passages", MX + 2.9, 5.55, 2.85, 0.44);
-pill(s, "5,650/5,650 Parity", MX + 5.95, 5.55, 2.6, 0.44);
-pill(s, "$500K Pre-Seed", MX + 8.75, 5.55, 3.38, 0.44, { fill: C.violet, color: C.white });
+pill(s, `${n(COV.dashboard_symbols)} Stocks · ${n(COV.mf_schemes_total)} MFs · ${n(COV.bonds_total)} Bonds`, MX, 5.55, 4.15, 0.44);
+pill(s, "6.83M Filing Passages", MX + 4.35, 5.55, 2.55, 0.44);
+pill(s, "AI Screener + 5Y Backtester", MX + 7.1, 5.55, 2.95, 0.44);
+pill(s, "$500K Pre-Seed", MX + 10.25, 5.55, 1.88, 0.44, { fill: C.violet, color: C.white });
 rule(s, MX, 6.45, CW, C.hair, 0.75);
 T(s, `Raising $500K Pre-Seed ($3.5M post-money cap)  |  Harsh Bhardwaj, Founder & CEO  |  harsh@anvest.in  |  anvest.in  |  ${VERSION}`, MX, 6.62, CW, 0.35, { fontSize: 11, color: C.mute, name: "Cover footer" });
 s.addNotes("Anvest puts verified filing intelligence and costed strategy testing in plain language for SEBI research analysts and retail investors across India. Raising $500K Pre-Seed at a $3.5M post-money cap.");
@@ -44,7 +44,7 @@ s = page();
 head(s, "Institutions have analysts, terminals and quant desks. Everyone else has a PDF and a tip.");
 const probs = [
   ["61,875 filings/mo", "Unreadable Disclosures", "NSE and BSE publish tens of thousands of announcements monthly, mostly raw or scanned PDFs read by hand."],
-  ["Zero costed testing", "Fragmented Tools & Tips", "Investors bounce between rigid ratio screeners, manual Excel sheets and unverified messaging-group stock tips."],
+  ["5 Disconnected Tools", "Fragmented Multi-Asset Tools", "Investors and advisors juggle separate portals for filings, equity screeners, backtest spreadsheets, MF/bond tools and wealth planners."],
   ["3,900 liable firms", "New SEBI AI Liability", "Dec 2024 rules make SEBI RAs and IAs personally liable for AI output, banning unverified wrappers."],
 ];
 probs.forEach(([kicker, title, body], i) => {
@@ -83,30 +83,57 @@ diffs.forEach(([company, tag, bad, good], i) => {
   T(s, "ANVEST VERIFIED", x + 0.32, 3.88, 3.24, 0.22, { fontSize: 9.5, bold: true, color: C.greenText });
   T(s, good, x + 0.32, 4.12, 3.24, 0.84, { fontSize: 13, color: C.ink, lineSpacingMultiple: 1.15 });
 });
-card(s, MX, 5.42, CW, 0.96, { fill: C.violetSoft, border: C.violet, name: "Proof bar" });
-T(s, "50/50 Q2 FY27 XBRL match  ·  15,899 cash-flow rows recovered (0 errors)  ·  5,650/5,650 screener parity (7 Dec)", MX + 0.25, 5.54, CW - 0.5, 0.32, { fontSize: 14, bold: true, color: C.violet, align: "center" });
-T(s, "Deterministic Python runs every calculation; AI only interprets and explains verified numbers.", MX + 0.25, 5.9, CW - 0.5, 0.34, { fontFace: SERIF, fontSize: 16, bold: true, color: C.ink, align: "center" });
+card(s, MX, 5.38, CW, 1.1, { fill: C.violetSoft, border: C.violet, name: "Proof bar" });
+T(s, "50/50 Q2 FY27 XBRL match  ·  15,899 cash-flow rows recovered (0 errors)  ·  5,650/5,650 screener parity (7 Dec)", MX + 0.25, 5.47, CW - 0.5, 0.3, { fontSize: 13.5, bold: true, color: C.violet, align: "center" });
+T(s, "This same audited data graph and deterministic Python kernel powers every stock, MF, bond, backtest and wealth calculation on Anvest.", MX + 0.25, 5.82, CW - 0.5, 0.58, { fontFace: SERIF, fontSize: 13.8, bold: true, color: C.ink, align: "center", lineSpacingMultiple: 1.1 });
 src(s, "Anvest data audits (Jul–Sep 2026), 50-filing source check (20 Oct 2026), 30-company audit (5 Dec 2026) and full cache-to-MV parity check (7 Dec 2026).");
 s.addNotes("This data-repair layer is our core engineering barrier. Standard RAG pipelines break silently on Indian XBRL dates, vendor errors and scanned bank PDFs. We check every number deterministically in Python before an answer is displayed.");
 
-// ---------------------------------------------------------------- 4 Product (Live Today)
+// ---------------------------------------------------------------- 4 Product Part 1 (Workflow Depth)
 s = page();
-head(s, "From plain-English question to costed strategy in one live workflow");
-pic(s, "prod_research.jpg", MX, 1.48, 5.88, 3.68, "TCS verified financials and filings page on anvest.in");
-pic(s, "prod_screener.jpg", 6.85, 1.48, 5.88, 3.68, "Natural-language screener and backtest trigger on anvest.in");
+head(s, "Workflow depth: plain-English filing question -> AI screen -> 5-year costed backtest");
+pic(s, "prod_ai.jpg", MX, 1.56, 3.88, 2.26, "Live filing-backed AI company profile on anvest.in");
+pic(s, "prod_screener.jpg", 4.72, 1.48, 3.88, 2.425, "Natural-language screener over 5,695+ stocks on anvest.in");
+pic(s, "prod_backtest.jpg", 8.84, 1.48, 3.88, 2.425, "5-year Indian-cost backtester and paper trading on anvest.in");
 [
-  ["1. Ask", "Query 6.83M filing passages with direct source links"],
-  ["2. Screen", `Editable filters across ${n(COV.screener_universe_mv)}+ stocks`],
-  ["3. Backtest", "5Y history with STT, brokerage, stamp duty & slippage"],
-  ["4. Practise & Plan", `Paper trade + ${n(COV.mf_schemes_total)} MFs, ${n(COV.bonds_total)} bonds & simulators`],
-].forEach(([step, detail], i) => {
-  const x = MX + i * 3.08;
-  card(s, x, 5.34, 2.9, 1.08, { fill: C.tint, border: C.hair, name: `Step ${i + 1}` });
-  T(s, step, x + 0.16, 5.44, 2.58, 0.3, { fontSize: 13.5, bold: true, color: C.violet });
-  T(s, detail, x + 0.16, 5.76, 2.58, 0.6, { fontSize: 11.5, color: C.body, lineSpacingMultiple: 1.12 });
+  ["1. Ask · Filing-Cited AI", "Document-Grounded Q&A", "Ask across 6.83M passages and 2.96M announcements; every ratio and claim ties back to statutory filings."],
+  ["2. Screen · Editable Rules", "Natural-Language Screener", `Plain-English prompts compile into transparent, editable rules across ${n(COV.screener_universe_mv)}+ listed stocks.`],
+  ["3. Validate · 5Y Indian Costs", "Costed Backtest & Paper Trade", "5Y daily history with ₹20 brokerage, STT, stamp duty & 0.10% slippage, flowing into paper trading."],
+].forEach(([badge, title, detail], i) => {
+  const x = MX + i * 4.12;
+  card(s, x, 4.1, 3.88, 2.25, { fill: C.tint, border: C.hair, name: `Workflow step ${i + 1}` });
+  pill(s, badge, x + 0.2, 4.28, 2.35, 0.32, { fill: C.violetSoft, color: C.violet, fontSize: 10.5 });
+  T(s, title, x + 0.2, 4.7, 3.48, 0.38, { fontFace: SERIF, fontSize: 16.5, bold: true, color: C.ink });
+  T(s, detail, x + 0.2, 5.14, 3.48, 1.05, { fontSize: 13, color: C.body, lineSpacingMultiple: 1.18 });
 });
 src(s, "Live at anvest.in (light mode captures, 8 Dec 2026). Strict product guardrail: zero buy, sell or hold calls and zero target prices.");
-s.addNotes("Live today at anvest.in: one connected flow from verified company financials and filing Q&A to editable screens, Indian costed backtesting, paper trading and multi-asset comparison.");
+s.addNotes("Slide 4 shows end-to-end equity and strategy depth live today: filing-backed AI profiles and Q&A flow straight into editable screens and 5-year costed Indian backtests.");
+
+// ---------------------------------------------------------------- 5 Product Part 2 (Compound Multi-Asset & Wealth Platform)
+s = page();
+head(s, "One document-grounded AI brain across every Indian asset and wealth decision");
+T(s, "One audited Indian document and Python math engine powering four connected workflows in a single account.", MX, 1.36, CW, 0.32, { fontSize: 14, bold: true, color: C.violet, name: "Compound thesis" });
+card(s, MX, 1.74, 6.85, 0.84, { fill: C.violet, border: C.violet, name: "Anvest Core Engine" });
+T(s, "ANVEST CORE ENGINE", MX + 0.2, 1.81, 6.45, 0.24, { fontSize: 10.5, bold: true, color: C.violetSoft });
+T(s, "Repaired statutory filings + AMFI/RBI data + Deterministic Python math (zero LLM arithmetic)", MX + 0.2, 2.06, 6.45, 0.46, { fontSize: 11.2, bold: true, color: C.white, lineSpacingMultiple: 1.1 });
+[
+  ["1. Document-Grounded Research", `Plain-English Q&A across ${n(COV.dashboard_symbols)} stocks, 2.96M announcements and 6.83M passages with filing links.`],
+  ["2. AI Screener & Strategy Lab", `Natural-language rules over ${n(COV.screener_universe_mv)}+ stocks, 5Y costed backtests and paper-trading journals.`],
+  ["3. Multi-Asset Discovery", `Unified screening across ${n(COV.mf_schemes_total)} MFs (19,615 share classes), ${n(COV.bonds_total)} bonds and ${n(COV.ipos_total)} IPOs.`],
+  ["4. Deterministic Wealth Planning", "Retirement, goal-gap and portfolio stress simulations across equity, debt and gold with open assumptions."],
+].forEach(([spokeTitle, spokeDesc], i) => {
+  const col = i % 2, row = Math.floor(i / 2);
+  const x = MX + col * 3.51, y = 2.7 + row * 1.48;
+  card(s, x, y, 3.34, 1.38, { fill: C.tint, border: C.hair, name: `Spoke ${i + 1}` });
+  T(s, spokeTitle, x + 0.18, y + 0.1, 2.98, 0.56, { fontFace: SERIF, fontSize: 13.6, bold: true, color: C.ink, lineSpacingMultiple: 1.08 });
+  T(s, spokeDesc, x + 0.18, y + 0.7, 2.98, 0.62, { fontSize: 11.2, color: C.body, lineSpacingMultiple: 1.12 });
+});
+pic(s, "prod_simulator.jpg", 7.7, 1.78, 5.03, 3.12, "Live Portfolio Stress Simulator on anvest.in");
+T(s, "Live Portfolio Stress Simulator (anvest.in, no sign-in): deterministic inflation, rate and drawdown tests across equity, debt and gold.", 7.7, 5.0, 5.03, 0.58, { fontSize: 11.5, color: C.body, lineSpacingMultiple: 1.15 });
+card(s, MX, 5.76, CW, 0.74, { fill: C.violetSoft, border: C.violet, name: "Compound retention strip" });
+T(s, lead("Compound retention advantage: ", "Point tools lose users between stocks, funds, bonds and retirement goals. Anvest keeps the entire investor and SEBI-advisor workflow in one verified account, with strict non-advisory guardrails (zero buy/sell/hold calls)."), MX + 0.22, 5.88, CW - 0.44, 0.54, { fontSize: 12, lineSpacingMultiple: 1.16 });
+src(s, "Unified coverage verified in Anvest production warehouse (8 Dec 2026): 6,127 stocks, 5,324 mutual funds, 6,201 bonds and 448 IPOs.");
+s.addNotes("We did not build five disconnected tools. One audited multi-asset document warehouse and Python math kernel powers stocks, mutual funds, bonds, costed backtesting and wealth planning in a single account.");
 
 // ---------------------------------------------------------------- 5 Why Now
 s = page();
@@ -123,9 +150,9 @@ catalysts.forEach(([when, title, desc], i) => {
   T(s, title, x + 0.24, 2.32, 3.4, 0.72, { fontFace: SERIF, fontSize: 18, bold: true, color: C.ink, lineSpacingMultiple: 1.12 });
   T(s, desc, x + 0.24, 3.14, 3.4, 1.56, { fontSize: 13.8, color: C.body, lineSpacingMultiple: 1.18 });
 });
-card(s, MX, 5.15, CW, 1.1, { fill: C.white, border: C.violet, pt: 1.0, name: "Global proof" });
-T(s, "Global Category Proof: AlphaSense reached $600M+ ARR at a $7.5B valuation (Jun 2026)", MX + 0.3, 5.28, CW - 0.6, 0.38, { fontFace: SERIF, fontSize: 18, bold: true, color: C.violet });
-T(s, "Source-cited AI research is proven at institutional scale globally. India's 13.4 Cr investors and 3,900+ firms have no verified native equivalent.", MX + 0.3, 5.72, CW - 0.6, 0.42, { fontSize: 14, color: C.body });
+card(s, MX, 5.1, CW, 1.24, { fill: C.white, border: C.violet, pt: 1.0, name: "Global proof" });
+T(s, "Global Category Proof: AlphaSense reached $600M+ ARR at a $7.5B valuation (Jun 2026)", MX + 0.3, 5.22, CW - 0.6, 0.36, { fontFace: SERIF, fontSize: 17.5, bold: true, color: C.violet });
+T(s, "Source-cited AI research is proven at institutional scale globally. India's 13.4 Cr investors and 3,900+ firms have no verified native equivalent.", MX + 0.3, 5.64, CW - 0.6, 0.58, { fontSize: 13.5, color: C.body, lineSpacingMultiple: 1.16 });
 src(s, "SEBI RA/IA Amendments (Dec 2024); SEBI Retail Algo Circulars (Feb/Sep 2025); fintech.global (Jun 2026); Anvest measured inference cost (Nov 2026).");
 s.addNotes("Four forces converged: regulatory liability on advisers, cheap inference below ₹1 per query, clear retail algo rules, and global category validation via AlphaSense.");
 
@@ -137,15 +164,15 @@ cap(s, "Continuous weekly growth through 7 Dec 2026: cumulative accounts & AI qu
 [
   [`${n(US.registered)} accounts`, `up 6× from 31 on 20 Oct (${n(US.external)} external). ${n(US.activated_external)} activated (${activationPct}%).`],
   [`${repeatResearchPct}% repeat AI`, `${n(R.external_rows)} external AI queries by ${n(R.external_users)} users (${n(R.external_repeat_users)} repeat).`],
-  ["Gated solely on license", "Paywall waits on commercial NSE/BSE data licence funded in this round."],
+  ["Gated solely on license", "Year 1 built multi-asset foundation on ₹0 raised; checkout waits on NSE/BSE licence."],
 ].forEach(([kpi, detail], i) => {
   const y = 1.6 + i * 1.32;
   card(s, 8.2, y, 4.53, 1.15, { fill: i === 2 ? C.violetSoft : C.tint, border: i === 2 ? C.violet : C.hair, name: `Traction KPI ${i + 1}` });
   T(s, kpi, 8.42, y + 0.12, 4.1, 0.42, { fontFace: SERIF, fontSize: 22, bold: true, color: C.violet });
   T(s, detail, 8.42, y + 0.56, 4.1, 0.5, { fontSize: 12.5, color: C.body, lineSpacingMultiple: 1.1 });
 });
-card(s, MX, 5.62, CW, 0.8, { fill: C.white, border: C.rule, name: "Traction bottom note" });
-T(s, lead("Sustained multi-week retention: ", `${n(US.retained_external_2plus_weeks)} external accounts returned across 2+ calendar weeks; ${n(US.backtests.rows)} stored backtests & ${n(US.workflows.hypothesis.rows)} hypotheses. Immediate priority: locking initial SEBI RA design partners alongside checkout launch.`), MX + 0.22, 5.76, CW - 0.44, 0.55, { fontSize: 13, lineSpacingMultiple: 1.15 });
+card(s, MX, 5.58, CW, 0.88, { fill: C.white, border: C.rule, name: "Traction bottom note" });
+T(s, lead("Year 1 bootstrapped base & retention: ", `${n(US.retained_external_2plus_weeks)} external accounts returned across 2+ weeks (${n(US.backtests.rows)} backtests, ${n(US.workflows.hypothesis.rows)} hypotheses). After Oct 19's +79 organic surge, adds settled at ~11–12/wk on ₹0 ads; immediate focus is locking 5–10 SEBI RA/IA design-partner LOIs pre-checkout.`), MX + 0.22, 5.7, CW - 0.44, 0.66, { fontSize: 12.5, lineSpacingMultiple: 1.15 });
 src(s, "Read-only M1 production Postgres snapshot (8 Dec 2026). Continuous 10-week series from 28 Sep to 7 Dec 2026; marketing spend ₹0.");
 s.addNotes("Unlike a one-week traffic spike, cumulative accounts and external AI queries compounded continuously through December 7 with zero marketing spend. Paywall activation awaits commercial exchange redistribution licensing funded in this round.");
 
@@ -172,22 +199,22 @@ table(s, [
   ["All Professionals", "3.55L seats", "₹35,988", `₹${n(MK.tam_pro_cr)} Cr`],
   [{ text: "Initial Pro Wedge" }, "21,750 seats*", "₹35,988", `₹${MK.sam_pro_cr} Cr`],
 ], { x: 6.75, y: 2.0, w: 5.98, colW: [1.85, 1.45, 1.15, 1.53], rowH: [0.36, 0.56, 0.56, 0.56, 0.58], fontSize: 12, align: ["left", "right", "right", "right"], emphasise: [4], name: "Market table" });
-T(s, "Excludes AIFs, family offices and CA wealth practices, expanding long-term upside beyond $50M+ ARR potential.", 6.75, 5.15, 5.98, 0.85, { fontSize: 13.5, color: C.body, lineSpacingMultiple: 1.18 });
+T(s, "Because Anvest unifies stocks, MFs, bonds and wealth planning, all 3,350 top MFDs and SEBI IAs are immediate Desk buyers alongside equity RAs.", 6.75, 5.15, 5.98, 0.85, { fontSize: 13.5, color: C.body, lineSpacingMultiple: 1.18 });
 src(s, "NSE Market Pulse (Aug 2026); SEBI FY25 study & directory (Oct 2026); Cafemutual ARN/EUIN counts (Jun 2026). *3,900 SEBI firms + 3,350 top MFDs x 3 seats. FX ₹93/$.");
 s.addNotes("India's $1.3B research market spans 4.6 Cr active retail clients and 3.55 lakh registered financial professionals. Capturing just 3.4% of reachable SAM reaches ₹80+ Cr ARR by Year 5.");
 
 // ---------------------------------------------------------------- 8 Go-To-Market
 s = page();
-head(s, "Monetize early through SEBI desks; compound organic reach via public asset pages");
+head(s, "Land via SEBI desks; compound organic reach and retain across the full wallet");
 card(s, MX, 1.62, 5.88, 3.45, { fill: C.violetSoft, border: C.violet, pt: 1.0, name: "GTM Engine 1" });
-T(s, "ENGINE 1 · IMMEDIATE REVENUE WEDGE (M1–M18)", MX + 0.25, 1.82, 5.38, 0.28, { fontSize: 11.5, bold: true, color: C.violet });
-T(s, "Anvest Desk (SEBI RAs, IAs & PMS)", MX + 0.25, 2.15, 5.38, 0.42, { fontFace: SERIF, fontSize: 20, bold: true, color: C.ink });
-T(s, "• 3,900 publicly listed SEBI firms facing Dec 2024 AI liability\n• 90-day sprint: 200 firms contacted -> 40 demos -> 10+ pilots\n• Converts to ₹2,999/seat/mo (75% of Month-15 revenue)", MX + 0.25, 2.7, 5.38, 2.15, { fontSize: 14, color: C.body, lineSpacingMultiple: 1.35 });
+T(s, "ENGINE 1 · LAND VIA ANVEST DESK (M1–M18)", MX + 0.25, 1.82, 5.38, 0.28, { fontSize: 11.5, bold: true, color: C.violet });
+T(s, "Anvest Desk (SEBI RAs, IAs & MFDs)", MX + 0.25, 2.14, 5.38, 0.68, { fontFace: SERIF, fontSize: 18, bold: true, color: C.ink, lineSpacingMultiple: 1.1 });
+T(s, "• 3,900 SEBI firms & 3,350 top MFDs facing Dec 2024 AI liability\n• 90-day sprint: 200 firms contacted -> 40 demos -> 10+ pilots\n• Converts to ₹2,999/seat/mo (75% of Month-15 revenue)", MX + 0.25, 2.94, 5.38, 2.0, { fontSize: 13.8, color: C.body, lineSpacingMultiple: 1.32 });
 
 card(s, 6.85, 1.62, 5.88, 3.45, { fill: C.tint, border: C.hair, name: "GTM Engine 2" });
-T(s, "ENGINE 2 · ZERO-CAC INBOUND FUNNEL", 7.1, 1.82, 5.38, 0.28, { fontSize: 11.5, bold: true, color: C.violet });
-T(s, "Public Asset Pages & Free Tools", 7.1, 2.15, 5.38, 0.42, { fontFace: SERIF, fontSize: 20, bold: true, color: C.ink });
-T(s, `• ${n(COV.dashboard_symbols)} stock pages (${n(SNAP.public_pages_in_sitemap)} in sitemap), ${n(COV.mf_schemes_total)} MFs, ${n(COV.bonds_total)} bonds\n• No-login calculators & simulator pull organic search\n• Converts retail to Plus/Pro and feeds inbound Desk leads`, 7.1, 2.7, 5.38, 2.15, { fontSize: 14, color: C.body, lineSpacingMultiple: 1.35 });
+T(s, "ENGINE 2 · ORGANIC INBOUND & EXPAND", 7.1, 1.82, 5.38, 0.28, { fontSize: 11.5, bold: true, color: C.violet });
+T(s, "Public Asset Pages & Compound Workflow", 7.1, 2.14, 5.38, 0.68, { fontFace: SERIF, fontSize: 18, bold: true, color: C.ink, lineSpacingMultiple: 1.1 });
+T(s, `• ${n(COV.dashboard_symbols)} stocks (${n(SNAP.public_pages_in_sitemap)} in sitemap), ${n(COV.mf_schemes_total)} MFs, ${n(COV.bonds_total)} bonds\n• No-login calculators & simulator pull organic search\n• Expands retention across screening, backtesting & wealth`, 7.1, 2.94, 5.38, 2.0, { fontSize: 13.8, color: C.body, lineSpacingMultiple: 1.32 });
 
 card(s, MX, 5.32, CW, 0.98, { fill: C.white, border: C.rule, name: "Phase 2 GTM" });
 T(s, lead("Phase 2 Expansion (Months 10+ / Post-RA): ", "B2B2C Broker & Wealth-App Partner APIs (Kite MCP compatible, ₹6–₹15/active user) and SEBI-compliant Rule-Based Strategy Baskets."), MX + 0.25, 5.5, CW - 0.5, 0.65, { fontSize: 14, lineSpacingMultiple: 1.2 });
@@ -214,7 +241,7 @@ plans.forEach(([name, price, desc, role, bg, fg], i) => {
 [
   [`${P.incremental_desk_gm_pct}% Incremental GM`, "Per Desk seat (~₹0.75/query). M15 blended 36% reflects fixed data licence amortized early; 78% at Y5."],
   ["₹6,735 Net MRR / Team", "Average 3 seats per Desk team at ₹2,245 net/seat after GST & launch discounts."],
-  [`${Math.round(P.desk_payback_months_gm)} mo GM Payback`, `Desk CAC ₹${P.desk_cac_lakh.toFixed(2)} L via founder-led & inbound PLG motion (<12 mo payback).`],
+  [`${Math.round(P.desk_payback_months_gm)} mo Inc. GM Payback`, `Payback on 87% incremental Desk GM (Desk CAC ₹${P.desk_cac_lakh.toFixed(2)} L via founder-led & inbound PLG; <12 mo).`],
 ].forEach(([kpi, note], i) => {
   const x = MX + i * 4.12;
   card(s, x, 4.18, 3.88, 2.1, { fill: C.white, border: C.rule, name: `Econ card ${i + 1}` });
@@ -239,28 +266,29 @@ T(s, "STATIC SCREENER / POINT TOOL", qx, qy + qh + 0.06, qw, 0.24, { fontSize: 1
 T(s, "Raw Feeds /\nPrice-Only", qx + 0.12, qy + qh / 2 - 0.45, 1.6, 0.42, { fontSize: 10, bold: true, color: C.mute });
 T(s, "Audited Filing\nWarehouse", qx + qw - 1.72, qy + qh / 2 - 0.45, 1.6, 0.42, { fontSize: 10, bold: true, color: C.violet, align: "right" });
 
-const plotNode = (label, nx, ny, highlight = false) => {
-  const px = qx + nx * qw - (highlight ? 0.9 : 0.72);
+const plotNode = (label, nx, ny, highlight = false, pw = null) => {
+  const w = pw || (highlight ? 1.8 : 1.44);
+  const px = Math.max(qx + 0.14, Math.min(qx + qw - w - 0.14, qx + nx * qw - w / 2));
   const py = qy + (1 - ny) * qh - 0.2;
-  pill(s, label, px, py, highlight ? 1.8 : 1.44, 0.38, {
+  pill(s, label, px, py, w, 0.38, {
     fill: highlight ? C.violet : C.white,
     color: highlight ? C.white : C.ink,
     border: highlight ? C.violet : C.rule,
-    fontSize: highlight ? 13 : 11,
+    fontSize: highlight ? 13 : 10.8,
   });
 };
 plotNode("Anvest", 0.78, 0.78, true);
-plotNode("Perplexity / ChatGPT", 0.24, 0.68);
-plotNode("Streak (Technical)", 0.18, 0.35);
-plotNode("Multibagg", 0.48, 0.56);
-plotNode("Trendlyne", 0.58, 0.42);
-plotNode("Tijori", 0.66, 0.24);
-plotNode("Screener.in", 0.74, 0.14);
+plotNode("Perplexity / ChatGPT", 0.26, 0.68, false, 2.05);
+plotNode("Streak (Technical)", 0.22, 0.35, false, 1.82);
+plotNode("Multibagg", 0.49, 0.56);
+plotNode("Trendlyne", 0.59, 0.42);
+plotNode("Tijori", 0.68, 0.24);
+plotNode("Screener.in", 0.76, 0.14);
 
 [
-  ["Legacy Screeners", "Screener, Tijori & Trendlyne offer ratio data and timelines, but lack costed backtests, paper trading & conversational planning."],
+  ["Legacy Screeners", "Screener, Tijori & Trendlyne offer equity ratios and timelines, but lack MFs/bonds, costed backtests and conversational planning."],
   ["Price & Chat Wrappers", "Streak lacks fundamental filings; Perplexity & ChatGPT lack repaired Indian XBRL/OCR data and deterministic Python math."],
-  ["Anvest Advantage", "Single verified warehouse running filing Q&A -> editable screens -> costed 5Y backtests -> paper trading."],
+  ["Anvest Advantage", "Single audited multi-asset warehouse connecting filing Q&A, AI screening, 5Y costed backtests, MFs/bonds and wealth simulation."],
 ].forEach(([h1, desc], i) => {
   const y = 1.62 + i * 1.6;
   card(s, 8.65, y, 4.08, 1.4, { fill: i === 2 ? C.violetSoft : C.tint, border: i === 2 ? C.violet : C.hair, name: `Comp note ${i + 1}` });
@@ -281,29 +309,30 @@ T(s, "Founder & CEO  ·  7.5 Years AI & Backend Engineering", MX + 0.28, 2.36, 5
   pill(s, org, bx, 2.84, bw, 0.36, { fill: C.white, color: C.ink, border: C.rule, fontSize: 11 });
 });
 pill(s, "Jaguar Land Rover", MX + 0.28, 3.28, 2.05, 0.36, { fill: C.white, color: C.ink, border: C.rule, fontSize: 11 });
-T(s, "• Senior engineering lead on production multi-agent AI & distributed backends\n• Solo-built XBRL repair, OCR gates, 93-route app, backtester & 11,600+ tests\n• Transitioning full-time on round close (clean IP provenance prepared)", MX + 0.28, 3.82, 5.64, 2.2, { fontSize: 13.5, color: C.body, lineSpacingMultiple: 1.3 });
+T(s, "• Senior engineering lead on production multi-agent AI & distributed backends\n• 12 months, ₹0 raised: built multi-asset data engine, XBRL/OCR gates, AI screener, 5Y backtester, wealth suite & 11,600+ tests\n• Transitioning full-time on round close (clean IP provenance prepared)", MX + 0.28, 3.82, 5.64, 2.25, { fontSize: 13.2, color: C.body, lineSpacingMultiple: 1.28 });
 
-cap(s, "Core Pre-Seed Hires (Months 2–6)", 7.15, 1.62, 5.58);
+cap(s, "Core Pre-Seed Hires (Months 2–9, matched to model)", 7.15, 1.62, 5.58);
 [
-  ["Month 2", "Growth & Partnerships Lead", "Converts SEBI Desk pilots, runs retail PLG & broker API partnerships"],
-  ["Month 3", "Data Engineer", "Owns NSE/BSE ingestion SLAs, OCR quality & multi-source redundancy"],
-  ["Month 6", "Full-Stack / Quant Engineer", "Ships Desk team workspaces, alerts & page-level PDF citation anchors"],
+  ["Month 2", "Growth & Partnerships Lead", "Converts SEBI Desk pilots, runs retail PLG & partner APIs"],
+  ["Month 3", "Data Engineer", "Owns NSE/BSE ingestion SLAs, OCR & multi-source parity"],
+  ["Month 6", "Full-Stack / Quant Engineer", "Ships Desk workspaces, alerts & page-level PDF anchors"],
+  ["M9 (Gated)", "Second Desk Seller", "Hired on M2–M8 pilot proof; scales to 75–100 Desk teams"],
 ].forEach(([when, role, job], i) => {
-  const y = 2.0 + i * 1.15;
-  card(s, 7.15, y, 5.58, 1.0, { fill: C.white, border: C.rule, name: `Hire ${i + 1}` });
-  pill(s, when, 7.32, y + 0.16, 1.05, 0.32, { fill: C.violetSoft, color: C.violet, fontSize: 10.5 });
-  T(s, role, 8.48, y + 0.14, 4.1, 0.34, { fontFace: SERIF, fontSize: 16, bold: true, color: C.ink });
-  T(s, job, 7.32, y + 0.56, 5.24, 0.36, { fontSize: 12, color: C.body });
+  const y = 1.98 + i * 0.92;
+  card(s, 7.15, y, 5.58, 0.84, { fill: C.white, border: C.rule, name: `Hire ${i + 1}` });
+  pill(s, when, 7.3, y + 0.12, 1.12, 0.28, { fill: C.violetSoft, color: C.violet, fontSize: 10 });
+  T(s, role, 8.52, y + 0.1, 4.08, 0.3, { fontFace: SERIF, fontSize: 15, bold: true, color: C.ink });
+  T(s, job, 7.3, y + 0.46, 5.26, 0.32, { fontSize: 11.5, color: C.body });
 });
-card(s, 7.15, 5.5, 5.58, 0.77, { fill: C.violetSoft, border: C.violet, name: "Advisory note" });
-T(s, "SEBI-compliance & capital-markets advisors onboarding alongside round close.", 7.32, 5.66, 5.24, 0.45, { fontSize: 12.5, bold: true, color: C.violet });
+card(s, 7.15, 5.68, 5.58, 0.66, { fill: C.violetSoft, border: C.violet, name: "Advisory note" });
+T(s, "Onboarding 1–2 SEBI-compliance & capital-markets advisors ahead of close.", 7.3, 5.75, 5.28, 0.52, { fontSize: 11.5, bold: true, color: C.violet, valign: "middle" });
 src(s, "Hiring schedule and salaries are reconciled in operating_model.py.");
 s.addNotes("Harsh brings 7.5 years of distributed backend and multi-agent AI engineering experience across New Relic, Shiprocket, Weave and JLR, and built the entire live platform solo with zero outside capital. Transitioning full-time upon close with clean IP documentation.");
 
 // ---------------------------------------------------------------- 12 The Ask & 18-Month Plan
 s = page();
 head(s, "Raising $500K Pre-Seed to start licensed revenue and reach Institutional Seed");
-T(s, "$3.5M post-money cap · CCD / CCPS / iSAFE (settled with counsel) · $400K first close, room to $750K", MX, 1.42, CW, 0.34, { fontSize: 14, bold: true, color: C.violet, name: "Round terms" });
+T(s, "$500K Pre-Seed · $3.5M post-money cap · CCD / CCPS / iSAFE (settled with counsel)", MX, 1.42, CW, 0.34, { fontSize: 14, bold: true, color: C.violet, name: "Round terms" });
 cap(s, "Use of funds ($500K · 18–24 months runway)", MX, 1.85, CW);
 bar(s, [
   [U.team / 500, C.violet, `Team ${pct(U.team)}% ($${U.team}K)`],
@@ -378,7 +407,7 @@ table(s, [
 ], { y: 1.8, colW: [2.2, 5.2, 4.73], rowH: [0.34, 0.56, 0.56, 0.56], fontSize: 11.5, boldFirst: true, name: "Pipeline summary" });
 cap(s, "SEBI Compliance & Data Rights", MX, 4.05, CW);
 table(s, [
-  ["Area", "Current Product Rule", "Funded Seed Action"],
+  ["Area", "Current Product Rule", "Funded Pre-Seed Action"],
   ["Advice Boundary", "Zero buy/sell/hold calls, zero target prices, deterministic planners only.", "Counsel review before each planning feature release."],
   ["SEBI RA / Retail Algos", "Backtests & paper trading are educational simulations; no live execution.", "SEBI RA registration filed M6; live baskets wait on approvals."],
   ["Exchange Data", "Statutory filings indexed; paywall stays gated pre-licence.", "$100K licensing/RA/cloud bucket covers NSE/BSE terms pre-checkout."],

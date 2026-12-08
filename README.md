@@ -19,8 +19,8 @@
 
 | File | Use |
 |---|---|
-| [Seed deck](Investor_Materials/Anvest_Seed_Deck.pptx) ([PDF](Investor_Materials/Anvest_Seed_Deck.pdf)) | Seed pitch: opening page, 12 core slides and 9 appendix slides, with speaker notes. |
-| [Strategic integration deck](Investor_Materials/Anvest_Strategic_Integration_Deck.pptx) ([PDF](Investor_Materials/Anvest_Strategic_Integration_Deck.pdf)) | Five-page proposal for a small, approved, read-only pilot, written for Zerodha. No integration exists. Rewrite the ecosystem page for any other broker. |
+| [Pre-Seed deck](Investor_Materials/Anvest_PreSeed_Deck.pptx) ([PDF](Investor_Materials/Anvest_PreSeed_Deck.pdf)) | Pre-Seed pitch: opening page, 13 core slides and 4 appendix slides, with speaker notes. |
+| [Strategic integration deck](Investor_Materials/Anvest_Strategic_Integration_Deck.pptx) ([PDF](Investor_Materials/Anvest_Strategic_Integration_Deck.pdf)) | Six-slide proposal for a small, approved, read-only Kite MCP pilot, written for Zerodha. No integration exists. Rewrite the ecosystem page for any other broker. |
 | [One-pager](Investor_Materials/Anvest_OnePager.pdf) | Investor overview to attach to the first email |
 | [Data provenance memo](Investor_Materials/Anvest_Data_Provenance_Memo.pdf) | Diligence memo, on request |
 

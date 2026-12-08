@@ -19,7 +19,7 @@ sys.path.insert(0, str(HERE / "Financial_Models"))
 from operating_model import key_figures  # noqa: E402
 
 IM = HERE / "Investor_Materials"
-SEED_PPTX, SEED_PDF = IM / "Anvest_Seed_Deck.pptx", IM / "Anvest_Seed_Deck.pdf"
+SEED_PPTX, SEED_PDF = IM / "Anvest_PreSeed_Deck.pptx", IM / "Anvest_PreSeed_Deck.pdf"
 PARTNER_PPTX, PARTNER_PDF = IM / "Anvest_Strategic_Integration_Deck.pptx", IM / "Anvest_Strategic_Integration_Deck.pdf"
 ONEPAGER, MEMO = IM / "Anvest_OnePager.pdf", IM / "Anvest_Data_Provenance_Memo.pdf"
 EMAILS = HERE / "Outreach" / "Anvest_Outreach_Emails.md"
@@ -209,7 +209,7 @@ def main():
             pct = round(uses[key] / target_k * 100)
             if f"${uses[key]}K" not in texts[doc] or f"{pct}%" not in texts[doc]:
                 failures.append(f"{doc}: use-of-funds {key} amount/share does not reconcile with operating model")
-    for label, pdf, expected_pages in (("seed deck", SEED_PDF, 16), ("partner deck", PARTNER_PDF, 6),
+    for label, pdf, expected_pages in (("seed deck", SEED_PDF, 17), ("partner deck", PARTNER_PDF, 6),
                                        ("one-pager", ONEPAGER, 1)):
         pages = len(fitz.open(pdf))
         if pages != expected_pages:
@@ -223,7 +223,8 @@ def main():
         if "Headless" in (meta.get("creator") or "") or not (meta.get("author") or "").startswith("Harsh") or meta.get("title") in ("", "seed", "partner"):
             failures.append(f"{label}: PDF properties not set ({meta.get('title')!r}, {meta.get('author')!r}, {meta.get('creator')!r})")
         fonts = {f[3].split("+")[-1] for page in fitz.open(pdf) for f in page.get_fonts()}
-        if not fonts <= {"Georgia-Bold", "Georgia", "HelveticaNeue", "HelveticaNeue-Bold", "HelveticaNeue-Italic"}:
+        allowed_font = lambda fn: fn.startswith("NotoSans") or fn.startswith("NotoSerif") or fn in {"Georgia-Bold", "Georgia", "HelveticaNeue", "HelveticaNeue-Bold", "HelveticaNeue-Italic"}
+        if not all(allowed_font(fn) for fn in fonts):
             failures.append(f"{label}: unexpected fallback fonts {sorted(fonts)}")
     audit=json.loads((HERE/"Source/filing_check.json").read_text())
     if audit.get("passed") != 50 or audit.get("total") != 50 or any(r.get("status") != "pass" for r in audit.get("results",[])):

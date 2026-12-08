@@ -8,7 +8,7 @@ const C = {
   redBg: "FDF2F2", redText: "B91C1C", greenBg: "ECFDF5", greenText: "047857",
   white: "FFFFFF",
 };
-const SERIF = "Georgia", SANS = "Helvetica Neue";
+const SERIF = "Noto Serif", SANS = "Noto Sans";
 const W = 13.333, H = 7.5, MX = 0.6, CW = W - 2 * MX;
 const VERSION = "Version 8 Dec 2026";
 const IMG = path.join(__dirname, "img");

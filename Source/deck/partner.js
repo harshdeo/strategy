@@ -31,26 +31,26 @@ table(s, [
   ["Strategies", "Streak: technical & price-rule backtesting and live execution.", "Fundamental + technical screens backtested with STT, stamp duty, brokerage and slippage.", "Anvest never executes trades; read-only research only."],
   ["AI access", "Kite MCP lets users connect an AI assistant to their portfolio.", "Verified Indian filing retrieval and deterministic Python math that assistant can call safely.", "Opted-in, read-only pilot; no live Kite integration exists today."],
 ], { y: 1.55, colW: [1.4, 3.75, 3.6, 3.38], rowH: [0.34, 0.85, 0.85, 0.85], fontSize: 12.5, boldFirst: true, name: "Ecosystem table" });
-T(s, lead("Core user question for the pilot: ", "“What did the companies in my Kite portfolio disclose this week, and did margins or debt change?” In Q2 FY27, NSE and BSE averaged 48,810 announcements per month."), MX, 5.05, CW, 0.9, { fontSize: 14, lineSpacingMultiple: 1.12, name: "Pilot question" });
+T(s, lead("Core user question for the pilot: ", "“What did the companies in my Kite portfolio disclose this week, and did margins or debt change?” In Q2 FY27, NSE and BSE averaged 48,810 announcements per month. Phase-2 optionality: verified coverage also spans 5,324 MF schemes and 6,201 bonds for Zerodha Coin."), MX, 5.0, CW, 1.0, { fontSize: 13.5, lineSpacingMultiple: 1.15, name: "Pilot question" });
 src(s, "Zerodha Z-Connect on Tijori & Kite MCP; Streak. Announcement counts: Anvest warehouse (8 Dec 2026).");
 s.addNotes("Tijori handles structured fundamentals and timelines; Streak handles technical execution. Anvest plugs cleanly into Kite MCP as a verified filing-Q&A and holdings-digest engine.");
 
 // ---------------------------------------------------------------- 3 Concrete Pilot Output Visual
 s = page();
 head(s, "What a Kite user sees: weekly filing digest with exact source citations");
-cap(s, "Illustrative 5-stock Kite holding digest (built on live Anvest warehouse filings)", MX, 1.48, 7.6);
+cap(s, "Illustrative 5-stock Kite holding digest (built on live Anvest warehouse filings)", MX, 1.48, 7.45);
 table(s, [
   ["Holding", "Key filing signal (verified)", "Source link"],
   ["TCS", "Q2 FY27 PAT ₹13,934 Cr (+14.9% YoY); EBIT margin 23.98% (-120 bps YoY).", "NSE XBRL (8 Oct)"],
   ["RELIANCE", "Q4/FY period context verified; EBITDA margin 17.01% (+177 bps QoQ).", "NSE Filing"],
-  ["HDFCBANK", "NII ₹30,336 Cr; provisions ₹895 Cr; PAT ₹17,312 Cr (bank-format kernel).", "NSE Bank XBRL"],
+  ["HDFCBANK", "Q2 FY27 consol NII ₹44,464 Cr; provisions ₹4,209 Cr; PAT ₹20,700 Cr.", "NSE Bank XBRL"],
   ["ADANIPORTS", "FY25 PAT verified at ₹11,092 Cr (blocked 10x secondary feed error).", "BSE/NSE AR"],
-  ["ICICIBANK", "NII ₹20,000+ Cr tier; ROCE withheld automatically under lender rules.", "Lender Policy"],
-], { y: 1.82, w: 7.75, colW: [1.45, 4.7, 1.6], rowH: [0.34, 0.62, 0.62, 0.62, 0.62, 0.62], fontSize: 11.5, boldFirst: true, name: "Digest mockup" });
+  ["ICICIBANK", "Q2 FY27 consol NII ₹30,336 Cr; provisions ₹895 Cr; PAT ₹17,312 Cr; ROCE withheld.", "NSE Bank XBRL"],
+], { y: 1.82, w: 7.45, colW: [1.35, 4.6, 1.5], rowH: [0.34, 0.62, 0.62, 0.62, 0.62, 0.66], fontSize: 11.2, boldFirst: true, name: "Digest mockup" });
 
-card(s, 8.65, 1.48, 4.08, 4.15, { fill: C.tint, border: C.rule, name: "MCP payload box" });
-T(s, "KITE MCP TOOL RESPONSE (READ-ONLY)", 8.85, 1.66, 3.68, 0.28, { fontSize: 10.5, bold: true, color: C.violet });
-T(s, "{\n  \"tool\": \"anvest_holding_digest\",\n  \"symbol\": \"TCS\",\n  \"period\": \"Q2_FY27_CONSOL\",\n  \"metrics\": {\n    \"revenue_cr\": 73188,\n    \"pat_cr\": 13934,\n    \"ebit_margin_pct\": 23.98\n  },\n  \"claim_ledger_verified\": true,\n  \"filing_ref\": \"NSE_XBRL_20261008\"\n}", 8.85, 2.02, 3.68, 3.4, { fontFace: "Helvetica Neue", fontSize: 10.5, color: C.ink, lineSpacingMultiple: 1.15 });
+card(s, 8.4, 1.48, 4.33, 4.15, { fill: C.tint, border: C.rule, name: "MCP payload box" });
+T(s, "KITE MCP TOOL RESPONSE (READ-ONLY)", 8.6, 1.66, 3.93, 0.28, { fontSize: 10.5, bold: true, color: C.violet });
+T(s, "{\n  \"tool\": \"anvest_holding_digest\",\n  \"symbol\": \"TCS\",\n  \"period\": \"Q2_FY27_CONSOL\",\n  \"metrics\": {\n    \"revenue_cr\": 73188,\n    \"pat_cr\": 13934,\n    \"ebit_margin_pct\": 23.98\n  },\n  \"claim_ledger_verified\": true,\n  \"filing_ref\": \"NSE_XBRL_20261008\"\n}", 8.6, 2.02, 3.93, 3.4, { fontFace: "Noto Sans", fontSize: 10.2, color: C.ink, lineSpacingMultiple: 1.15 });
 src(s, "Illustrative pilot output showing verified Q2 FY27 / audited figures from Anvest's production warehouse. No live Kite connection exists.");
 s.addNotes("Here is the exact output a Kite user or Kite MCP client receives: deterministic metrics checked against the claim ledger and linked directly to the statutory exchange filing.");
 
@@ -76,14 +76,14 @@ T(s, "Opted-in user cohort · Approved read-only MCP / OAuth path · Zero creden
 table(s, [
   ["Metric", "Measurement method", "Proposed SLA target"],
   ["Numeric accuracy", "Sampled answers on real holdings checked against filings by your reviewers", ">=99.5% filing match; 0 unsupported numbers"],
-  ["Query latency", "p95 retrieval + synthesis latency logged per request", "<2.5s p95 (retrieval + answer)"],
+  ["Query latency", "p95 retrieval + synthesis latency logged per request (tiered by workflow)", "<1.5s p95 cached digests; <5.0s p95 live synthesis"],
   ["Unit cost", "Measured inference + embedding cost per query at pilot & scale", "<₹1.00 / query (₹0.18–₹0.58 measured today)"],
   ["Security & privacy", "Zero user credential storage; least-privilege OAuth / MCP token scope", "Pass / fail per your security review"],
   ["User retention", "Weekly repeat usage of opted-in cohort vs control group", ">=30% W4 repeat engagement"],
 ], { y: 1.8, colW: [2.3, 5.7, 4.13], rowH: [0.36, 0.62, 0.54, 0.54, 0.62, 0.54], fontSize: 12.5, boldFirst: true, name: "Pilot SLA table" });
 T(s, lead("Commercial path if SLAs pass: ", "tiered per-active-user licence (₹15 -> ₹10 -> ₹6/user/mo) or usage pricing. If not, we conclude cleanly with shared learnings."), MX, 5.45, CW, 0.55, { fontSize: 13.5, name: "After pilot" });
 src(s, "Proposed pilot targets. No live Kite agreement or commercial contract exists today.");
-s.addNotes("Instead of vague placeholders, we propose concrete engineering SLAs: >=99.5% numeric accuracy, <2.5s p95 latency, <₹1.00/query and zero credential storage.");
+s.addNotes("Instead of vague placeholders, we propose tiered engineering SLAs matched to measured telemetry: >=99.5% numeric accuracy, <1.5s p95 cached holding digests, <5.0s p95 live synthesis, <₹1.00/query and zero credential storage.");
 
 // ---------------------------------------------------------------- 6 Next Step
 s = page();
