@@ -33,13 +33,13 @@ STALE = ["₹8.3 L", "₹8.29", "₹51.8", "₹52 Cr", "₹50 Cr+", "₹14.5", "
          "100% exact", "100% match", "100% source", "outreach underway", "pilots underway", "unmetered",
          "ILLUSTRATIVE", "Illustrative example", "~17K", "~17,000", "17,300", "15,718", "~100", "5,405",
          "6,137 stock pages with AI profiles", "2.89M", "Only Anvest", "zero-CAC", "Zero-CAC", "6.16M", "team workspaces planned", "Product capability (live today)", "₹13 Cr",
-         "Version 1 Nov 2026", "Six reasons to pass", "₹23.1 Cr", "₹23 crore", "$700K",
+         "Version 1 Nov 2026", "Version 8 Dec 2026", "Key v3 Summary", "Six reasons to pass", "₹23.1 Cr", "₹23 crore", "$700K",
          "Full-time from first close", "M42 break-even", "Runway reserve"]
 STALE.append("Anvest · Confidential · 20 Oct 2026")
 # Speaker notes travel with every .pptx: nothing internal may sit in them.
 NOTES_FORBIDDEN = re.compile(r"\.py\b|\.md\b|Internal_Strategy|Financial_Models|VERIFY|[Vv]erify before|TODO|"
                              r"data check pending|returned an error|bug\b", re.I)
-VERSION_RX = re.compile(r"Version 8 Dec 2026")
+VERSION_RX = re.compile(r"8 Dec 2026")
 
 
 def squash(t):
@@ -246,12 +246,12 @@ def main():
                 ("seed deck .pptx", "seed deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo")}
     labels = set().union(*versions.values())
     if len(labels) != 1 or any(len(v) != 1 for v in versions.values()):
-        failures.append(f"version labels disagree or are missing: {versions}")
+        failures.append(f"date labels disagree or are missing: {versions}")
     for pptx, pdf in ((SEED_PPTX, SEED_PDF), (PARTNER_PPTX, PARTNER_PDF)):
         if pdf.stat().st_mtime + 1 < pptx.stat().st_mtime:
             failures.append(f"{pdf.name} is older than {pptx.name}: re-export the PDF")
     label = next(iter(labels)) if len(labels) == 1 else "?"
-    print(f"Materials version: {label}")
+    print(f"Materials date: {label}")
     print("Model month-15 ARR: $400K " + expected["$400K month-15 ARR"] + ", $500K " + expected["$500K month-15 ARR"]
           + ", $750K " + expected["$750K month-15 ARR"] + f", $500K break-even {expected['$500K break-even']}"
           + f", year-5 scenario {inr(k['scenario_arr_cr']['Y5'])}, TAM {expected['TAM']}, SAM {expected['SAM']}")
@@ -261,7 +261,7 @@ def main():
         for f in failures:
             print("  -", f)
         sys.exit(1)
-    print("PASS: decks, PDFs, one-pager, memo, emails and plans agree with the operating model, carry one version label, "
+    print("PASS: decks, PDFs, one-pager, memo, emails and plans agree with the operating model, carry one date label, "
           "and the speaker notes hold nothing internal. Source-audit scope and scenario workbook costs match.")
 
 

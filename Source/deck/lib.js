@@ -10,7 +10,7 @@ const C = {
 };
 const SERIF = "Noto Serif", SANS = "Noto Sans";
 const W = 13.333, H = 7.5, MX = 0.6, CW = W - 2 * MX;
-const VERSION = "Version 8 Dec 2026";
+const VERSION = "8 Dec 2026";
 const IMG = path.join(__dirname, "img");
 
 function newDeck({ title, footer }) {

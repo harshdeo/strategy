@@ -1,4 +1,4 @@
-"""Anvest monthly operating model (revised 8 December 2026).
+"""Anvest monthly operating model (8 December 2026).
 
 Single source for every revenue, cost, runway and market-size figure in the investor materials.
 Round cases (months 1-18 are the plan this round funds; later months only show runway):
@@ -434,12 +434,14 @@ def write_xlsx(path=None):
     from openpyxl import load_workbook
     wb = load_workbook(output)
     ws_readme = wb["Read me"]
+    if ws_readme.max_row > 6:
+        ws_readme.delete_rows(7, ws_readme.max_row - 6)
     k = key_figures()
     kt, km, kr = k["target"], k["market"], k["round_terms"]
     ku = kt["use_of_funds_usd_k"]
     summary_rows = [
         [],
-        ["Key v3 Summary (Target $500K)", "Value", "Notes"],
+        ["Key Summary (Target $500K)", "Value", "Notes"],
         ["Planning FX", f"₹{k['fx']:g}/$", "Spot USD/INR on 8 Dec 2026 (~92.69)"],
         ["Headline Ask / Post-Money Cap", f"${kt['raise_usd_k']}K Pre-Seed / ${kr['post_money_cap_usd'] / 1e6:g}M", "First close $400K / room to $750K in separate sheets"],
         ["UoF: Team (45%)", f"${ku['team']}K", "Founder + Growth Lead, Data Eng, Full-Stack/Quant & Gated M9 Seller"],

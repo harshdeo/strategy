@@ -1,6 +1,6 @@
 # Outreach research notes and corrections
 
-**Internal · revised 8 Dec 2026 (prior refreshes 20 Oct & 1 Nov 2026).** Publication checks only. No SMTP test, email send, application submission, private address enrichment or contact-provider purchase was performed. Rankings reflect stage, thesis, round size and access, not guessed funding probabilities.
+**Internal · 8 Dec 2026.** Publication checks only. No SMTP test, email send, application submission, private address enrichment or contact-provider purchase was performed. Rankings reflect stage, thesis, round size and access, not guessed funding probabilities.
 
 ## December 8, 2026 expansion (`INV51–INV77`)
 

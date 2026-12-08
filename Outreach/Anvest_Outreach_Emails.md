@@ -1,6 +1,6 @@
 # Anvest outreach drafts
 
-**Internal · revised 8 Dec 2026. Nothing sent.** Contacts, sources and priority are in the investor tracker and [playbook](OUTREACH_PLAYBOOK.md). Send from harsh@anvest.in. Use one person or official application per fund, and fill every bracketed placeholder before sending.
+**Internal · 8 Dec 2026. Nothing sent.** Contacts, sources and priority are in the investor tracker and [playbook](OUTREACH_PLAYBOOK.md). Send from harsh@anvest.in. Use one person or official application per fund, and fill every bracketed placeholder before sending.
 
 **Before attaching PDFs:** use the 8 Dec 2026 materials. **Send PDFs or DocSend links only (never email `.pptx` files)**: standalone Noto Sans and Noto Serif fonts are embedded in the PDFs to lock `₹` glyphs and spacing, whereas `.pptx` files fall back to system fonts on devices without Noto installed. Attach `../Investor_Materials/Anvest_OnePager.pdf` on first cold email or link/attach `../Investor_Materials/Anvest_PreSeed_Deck.pdf`. Never send editable masters, the tracker or internal plans. Edit each note into your own words before sending.
 

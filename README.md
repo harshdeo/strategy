@@ -13,7 +13,7 @@
 | [Source](Source/) | Rebuilding and auditing materials | Deck generators in `Source/deck`, document templates, read-only metric queries, frozen evidence and the style audit |
 | [Brand](Brand/) | Reusing Anvest's visual identity | Brand guide and three backgrounds |
 | [Archive](Archive/) | Superseded files, never sent | 14 October originals, external review files, superseded calculators, the old brand template and a Keynote duplicate |
-| [check_materials.py](check_materials.py) | Consistency check | Confirms every material matches the operating model and carries one version label |
+| [check_materials.py](check_materials.py) | Consistency check | Confirms every material matches the operating model and carries one date label |
 
 ## Investor and partner materials
 
@@ -24,7 +24,7 @@
 | [One-pager](Investor_Materials/Anvest_OnePager.pdf) | Investor overview to attach to the first email |
 | [Data provenance memo](Investor_Materials/Anvest_Data_Provenance_Memo.pdf) | Diligence memo, on request |
 
-The `.pptx` files are the editable masters, with speaker notes. The `.pdf` files are the copies to send: they render the same everywhere and leave out the notes. Each PDF carries the same version label as its master.
+The `.pptx` files are the editable masters, with speaker notes. The `.pdf` files are the copies to send: they render the same everywhere and leave out the notes. Each PDF carries the same date label as its master.
 
 The story in one line: **the research tools institutions use, in plain language, for every Indian investor.** Putting retail investors on equal footing with institutional desks across stocks, mutual funds, bonds and IPOs, with Plus/Pro retail subscriptions, Anvest Desk for SEBI professionals and partner APIs. The $500K target, $400K first close and $750K room are proposed terms. ITR is deliberately left out while it is in progress.
 
@@ -42,7 +42,7 @@ The story in one line: **the research tools institutions use, in plain language,
 
 ## After any change
 
-1. Update the model inputs or the `.pptx` master. Keep the version label consistent in every material; evidence snapshot dates stay attached to the evidence.
+1. Update the model inputs or the `.pptx` master. Keep the date label consistent in every material; evidence snapshot dates stay attached to the evidence.
 2. Rebuild with `Source/deck/build.sh`, export with `Source/deck/render.sh`, install with `Source/deck/install.py`, and render the documents with `Source/render_documents.py`.
 3. Run the check; it must print PASS:
 

@@ -1,6 +1,6 @@
 # Anvest — Who to Target First, and How to Sequence the Round
 
-**INTERNAL — not for sharing.** Contacts, sequencing and current evidence revised 8 December 2026. The researched [outreach playbook](../Outreach/OUTREACH_PLAYBOOK.md) and [tracker](../Outreach/Anvest_Investor_Tracker.xlsx) are the authoritative contact references (77 targets total: `INV01–INV77`). Companion to [FUNDING_PLAN.md](FUNDING_PLAN.md), [GTM_PLAN.md](GTM_PLAN.md), and [investor-readiness-shortcomings-plan-2026-12-08.md](../../docs/investor-readiness-shortcomings-plan-2026-12-08.md).
+**INTERNAL — not for sharing.** Contacts, sequencing and current evidence as of 8 December 2026. The researched [outreach playbook](../Outreach/OUTREACH_PLAYBOOK.md) and [tracker](../Outreach/Anvest_Investor_Tracker.xlsx) are the authoritative contact references (77 targets total: `INV01–INV77`). Companion to [FUNDING_PLAN.md](FUNDING_PLAN.md), [GTM_PLAN.md](GTM_PLAN.md), and [investor-readiness-shortcomings-plan-2026-12-08.md](../../docs/investor-readiness-shortcomings-plan-2026-12-08.md).
 
 ## 1. The financing arithmetic comes first
 
@@ -13,7 +13,7 @@ The headline ask is **$500K Pre-Seed**, with a first close at **$400K** and room
 
 | Sequence | Count | Priority Targets | Approach |
 |---|---:|---|---|
-| Wave 1 (`10–12 Dec`) | 11 | Eximius, All In, Titan, Inuka, Gemba, **DeVC**, **AJVC**, **Together Fund**, **PointOne Capital**, **PeerCapital**, **Cedar Hill Capital** | Direct published pitch emails/portals with `Anvest_PreSeed_Deck.pdf` (`Version 8 Dec 2026`). |
+| Wave 1 (`10–12 Dec`) | 11 | Eximius, All In, Titan, Inuka, Gemba, **DeVC**, **AJVC**, **Together Fund**, **PointOne Capital**, **PeerCapital**, **Cedar Hill Capital** | Direct published pitch emails/portals with `Anvest_PreSeed_Deck.pdf` (`8 Dec 2026`). |
 | Wave 2 (`16–20 Dec`) | 18 | India Quotient, Zeropearl, Whiteboard, z21, First Cheque, Rainmatter, SenseAI, Better, 3one4, **Flourish**, **QED Investors**, **Quona**, **Arali**, **Kae**, **Multiply**, **Java**, **Riverwalk**, **Pravega** | Official pitch portals/emails + mutual intros; save submission confirmations. |
 | Wave 3 (`23–30 Dec`) | 15 | WaterBridge, Prime, Elevation, Z47, Surge, Grayscale, Antler Direct, Neon, FortyTwo, 100X, OTP, Huddle, **Info Edge**, **Stellaris**, **Speciale Invest** | Refined messaging incorporating Wave 1–2 feedback. |
 | Operator Angels (`Warm Intro`) | 12 | **Pravin Jadhav (Dhan)**, **Vasanth Kamath (smallcase)**, **Jitendra Gupta (Jupiter)**, **Amrish Rau (Pine Labs)**, **Harshil Mathur & Shashank Kumar (Razorpay)**, **Deepak Shenoy (Capitalmind)** + prior targets | Warm introductions only (zero guessed emails). |

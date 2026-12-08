@@ -48,7 +48,7 @@ function validate(s,range,list){s.getRange(range).dataValidation={allowBlank:tru
 
 const targets=contacts.targets;
 const lastRow=targets.length+5;
-let s=prep('Investor Targets','AC',lastRow,'ANVEST — VERIFIED CONTACTS & OUTREACH PIPELINE','Version 8 Dec 2026 | $500K target; $400K first close; room $750K | Source dates are recorded per row. Planned dates are proposed; nothing has been sent.');
+let s=prep('Investor Targets','AC',lastRow,'ANVEST — VERIFIED CONTACTS & OUTREACH PIPELINE','8 Dec 2026 | $500K target; $400K first close; room $750K | Source dates are recorded per row. Planned dates are proposed; nothing has been sent.');
 header(s,'AC',['Wave','Name','Type','Published cheque / terms','Lead role','Fit assessment','Why this target','Constraint / verification note','Introduction path','Priority','Status','Owner','Next action','Planned action date','Notes','Contact person','Published email','Best route','Contact / form URL','Primary source URL','Checked on','Suggested personal opener','First sent','Last touch','Follow-ups sent','Reply / outcome','Intro owner','Next follow-up','Record ID']);
 const rows=targets.map(t=>{
  const active=['1','2','3'].includes(t.wave), verified=!!t.source;
@@ -76,7 +76,7 @@ s.getRange(`K6:O${lastRow}`).format.font.color='#1D4ED8';s.getRange(`W6:AA${last
 
 const actions=[
  ['1','10 Dec','Prepare Wave 1 personalized pitches (11 funds)','Eximius, All In, Titan, Inuka, Gemba, DeVC, AJVC, Together, PointOne, PeerCapital, Cedar Hill.','60 min','Not started',null,'One recipient/route per fund. No bulk BCC.','OUTREACH_PLAYBOOK.md'],
- ['2','10–12 Dec','Send Wave 1 pitches in two small batches','Attach updated Version 8 Dec 2026 Seed PDF; include live anvest.in link.','60 min','Not started',null,'Highlight 184 accounts (6x since Oct) and Dec 5–7 verification audits.','Investor Targets'],
+ ['2','10–12 Dec','Send Wave 1 pitches in two small batches','Attach Anvest_PreSeed_Deck.pdf (8 Dec 2026); include live anvest.in link.','60 min','Not started',null,'Highlight 184 accounts (6x since Oct) and Dec 5–7 verification audits.','Investor Targets'],
  ['3','This week','Ask genuine mutual contacts for warm intros (Better, Prime, Operator Angels)','Record introducer name in AA; wait up to 48h before official route.','30 min','Not started',null,'Includes Pravin Jadhav, Vasanth Kamath, Jitendra Gupta, Amrish Rau, Razorpay founders, Deepak Shenoy.','INV72–INV77'],
  ['4','Before first call','Verify live production routes and record 3-minute walkthrough','Test anvest.in signed-out mobile screen and AI research answer before every call.','45 min','Not started',null,'Deploy market-ui@df8e0b9 and P6-intel :8002 cutover per shortcomings plan.','investor-readiness-shortcomings-plan-2026-12-08.md'],
  ['5','This week','Prepare legal & diligence packet','Cap table, signed founder IP assignment, employment notice timeline, counsel-confirmed CCD/CCPS or iSAFE.','1–2 hours','Not started',null,'Close P0 legal hygiene items before first term sheet.','Round Model'],
@@ -89,7 +89,7 @@ const actions=[
  ['12','Jan 2027','Evaluate Spring/Summer 2027 accelerators separately','YC next batch and South Park Commons India (Winter 2027 deadline passed 2 Nov).','Founder decision','Not started',null,'Evaluate separately from direct $500K pre-seed close.','INV30 / INV69'],
  ['13','Weekly','Review funnel conversion and update Dec/Jan snapshots','Track replies, meetings, diligence and live cohort metrics.','30 min','Not started',null,'Keep send dates blank until messages actually go out.','Metrics Gate']
 ];
-s=prep('DO THIS NEXT','I',actions.length+5,'ANVEST — DO THIS NEXT','Version 8 Dec 2026 | Start with Wave 1 pre-seed & AI/fintech leads in measured batches. This is a preparation and tracking workbook; nothing has been sent.');
+s=prep('DO THIS NEXT','I',actions.length+5,'ANVEST — DO THIS NEXT','8 Dec 2026 | Start with Wave 1 pre-seed & AI/fintech leads in measured batches. This is a preparation and tracking workbook; nothing has been sent.');
 for(const row of actions){const prior=oldActions.get(String(row[0]));if(prior){row[5]=prior[0];row[6]=prior[1];row[7]=prior[2]||row[7];}}
 header(s,'I',['#','When','Do this','Why / what it unblocks','Effort','Status','Done date','Notes','Reference']);write(s,actions);widths(s,[55,150,360,420,140,135,140,420,300]);validate(s,`F6:F${actions.length+5}`,['Not started','In progress','Done','Blocked']);s.getRange(`G6:G${actions.length+5}`).setNumberFormat('dd-mmm-yyyy');
 
@@ -110,11 +110,11 @@ const metrics=[
  ['Company / IP / cap table','Counsel review scheduled in P0 plan','Founder provides signed IP assignment & cap table',null,'P0 action','Prepare before Wave 1 calls / term sheet.'],
  ['Outreach started','No send actions authorized or performed','Log real sends and meetings',null,'Not started','Sending dates stay blank until user actually sends.']
 ];
-s=prep('Metrics Gate','F',metrics.length+5,'ANVEST — EVIDENCE & READINESS','Version 8 Dec 2026 | Ready for outreach with honest disclosures. Evidence dates remain attached to each measure.');
+s=prep('Metrics Gate','F',metrics.length+5,'ANVEST — EVIDENCE & READINESS','8 Dec 2026 | Ready for outreach with honest disclosures. Evidence dates remain attached to each measure.');
 header(s,'F',['Item','Evidence date / basis','What to communicate / measure','Verified value / current state','Readiness','Definition / limitation']);write(s,metrics);widths(s,[215,290,320,245,185,490]);
 s.getRange('D7').setNumberFormat('"$"#,##0');s.getRange('D8:D12').setNumberFormat('#,##0');
 
-s=prep('Round Model','F',39,'ANVEST — PROPOSED ROUND TERMS','Version 8 Dec 2026 | Proposed Pre-Seed target, not committed capital. USD and INR units are explicit. See operating_model.py for the full monthly plan.');
+s=prep('Round Model','F',39,'ANVEST — PROPOSED ROUND TERMS','8 Dec 2026 | Proposed Pre-Seed target, not committed capital. USD and INR units are explicit. See operating_model.py for the full monthly plan.');
 header(s,'F',['Input / calculation','Target','First close','Maximum','Unit','Basis / limitation']);
 const round=[
  ['Raise',model.target.raise_usd_k*1000,model.first_close.raise_usd_k*1000,model.maximum.raise_usd_k*1000,'USD','Proposed Pre-Seed amounts; no investor commitment implied.'],

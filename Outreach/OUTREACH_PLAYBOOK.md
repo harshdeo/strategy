@@ -1,6 +1,6 @@
 # Anvest investor outreach — practical playbook
 
-**Internal · revised 8 Dec 2026. No emails sent or applications submitted.**
+**Internal · 8 Dec 2026. No emails sent or applications submitted.**
 
 **Distribution rule (PDF-only):** Send `.pdf` files (`Anvest_PreSeed_Deck.pdf`, `Anvest_OnePager.pdf`, `Anvest_Data_Provenance_Memo.pdf`, `Anvest_Strategic_Integration_Deck.pdf`) or DocSend links only; never email `.pptx` masters, because external devices without `Noto Sans` / `Noto Serif` installed substitute system fonts and alter box padding or `₹` spacing.
 
@@ -9,7 +9,7 @@ Start with high-conviction pre-seed and AI/fintech funds in measured batches so 
 ## Execution sequence (December 2026 – January 2027)
 
 1. **Pre-flight (Days 1–3 before Wave 1):** Execute the P0 demo-stability and legal-hygiene items in [investor-readiness-shortcomings-plan-2026-12-08.md](../../docs/investor-readiness-shortcomings-plan-2026-12-08.md) — deploy `market-ui@df8e0b9` + WAF, complete `P6-intel` `:8002` cutover, prepare IP assignment & cap-table pack, and record a crisp 3-minute walkthrough backup video.
-2. **10–12 December — Wave 1 (11 priority pre-seed & AI/fintech leads):** Eximius, All In, Titan, Inuka, Gemba, DeVC, AJVC, Together Fund, PointOne Capital, PeerCapital, Cedar Hill Capital. Attach `Investor_Materials/Anvest_PreSeed_Deck.pdf` (`Version 8 Dec 2026`) and use the personalized Wave 1 drafts in `Anvest_Outreach_Emails.md`.
+2. **10–12 December — Wave 1 (11 priority pre-seed & AI/fintech leads):** Eximius, All In, Titan, Inuka, Gemba, DeVC, AJVC, Together Fund, PointOne Capital, PeerCapital, Cedar Hill Capital. Attach `Investor_Materials/Anvest_PreSeed_Deck.pdf` (`8 Dec 2026`) and use the personalized Wave 1 drafts in `Anvest_Outreach_Emails.md`.
 3. **16–20 December — Wave 2 (18 specialist fintech/AI funds & global India teams):** India Quotient, Zeropearl, Whiteboard, z21, First Cheque, Rainmatter, SenseAI, Better, 3one4, Flourish Ventures, QED Investors India, Quona Capital, Arali Ventures, Kae Capital, Multiply Ventures, Java Capital, Riverwalk Holdings, Pravega Ventures. Use official forms where published and save confirmation receipts.
 4. **23–30 December — Wave 3 (15 additional funds & tracks):** WaterBridge, Prime, Elevation, Z47, Surge, Grayscale, Antler Direct, Neon, FortyTwo, 100X, OTP, Huddle, Info Edge Ventures, Stellaris, Speciale Invest. Adjust messaging based on Wave 1–2 objections without altering facts.
 5. **Parallel daily — Customer interviews & checkout launch:** Run 15–20 structured discovery calls with SEBI RAs/IAs and retail investors while shipping self-serve Plus/Pro/Desk checkout. Moving from pre-revenue to even 3–5 paying users or signed LOIs dramatically improves Wave 2–3 close rates.
