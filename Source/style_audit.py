@@ -32,5 +32,8 @@ def audit(text):
 if __name__ == "__main__":
     import sys
     from pathlib import Path
+    if len(sys.argv) < 2:
+        sys.stderr.write("usage: style_audit.py <file> [...]\n")
+        sys.exit(2)
     for f in sys.argv[1:]:
         print(f, audit(Path(f).read_text()) or "clean")

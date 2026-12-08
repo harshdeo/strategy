@@ -36,6 +36,14 @@ def sql_json(sql):
     return json.loads(out)
 
 
+DISPOSABLE_EMAIL_DOMAINS = ("mail.tm", "maxxspace.com")
+
+
+def disposable_clause():
+    listed = ",".join("'" + d + "'" for d in DISPOSABLE_EMAIL_DOMAINS)
+    return f"lower(split_part(email, '@', 2)) = any(array[{listed}]::text[])"
+
+
 def internal_clause():
     raw = [e.strip().lower() for e in os.environ.get("ANVEST_INTERNAL_EMAILS", "").split(",") if e.strip()]
     for e in raw:
@@ -48,8 +56,10 @@ def internal_clause():
 
 def users_sql():
     internal = internal_clause()
+    disposable = disposable_clause()
     return f"""
-with u as (select id, {internal} as internal, auth_provider, email_verified, created_at from users),
+with all_u as (select id, {internal} as internal, {disposable} as disposable, auth_provider, email_verified, created_at from users),
+u as (select * from all_u where not disposable),
 act as (
   select user_id, created_at as ts, 'research' as w from research_copilot_logs
   union all select s.user_id, b.created_at at time zone 'UTC', 'backtest' from backtests b join strategies s on s.id = b.strategy_id
@@ -79,6 +89,7 @@ select json_build_object(
   'email_verified', (select count(*) from u where email_verified),
   'internal', (select count(*) from u where internal),
   'external', (select count(*) from u where not internal),
+  'disposable_excluded', (select count(*) from all_u where disposable),
   'created_by_ist_month', (select json_object_agg(m, n) from (select to_char(created_at at time zone 'Asia/Kolkata','YYYY-MM') m, count(*) n from u group by 1 order by 1) t),
   'activated_external', (select count(*) from per_user p join u on u.id = p.user_id where not u.internal),
   'retained_external_2plus_weeks', (select count(*) from per_user p join u on u.id = p.user_id where not u.internal and p.weeks >= 2),
@@ -104,8 +115,9 @@ select json_build_object(
 
 def activity_sql():
     internal = internal_clause()
+    disposable = disposable_clause()
     return f"""
-with u as (select id, {internal} as internal, created_at from users),
+with u as (select id, {internal} as internal, created_at from users where not ({disposable})),
 act as (
   select user_id, created_at as ts, 'research' as w from research_copilot_logs
   union all select user_id, created_at, 'saved_screen' from screener_queries
@@ -170,14 +182,16 @@ select json_build_object(
 
 def weekly_growth_sql():
     internal = internal_clause()
+    disposable = disposable_clause()
     return f"""
 with weeks as (
   select generate_series('2026-09-28'::date, date_trunc('week', now() at time zone 'Asia/Kolkata')::date, '7 days'::interval)::date as wk
 ),
-u as (select id, (created_at at time zone 'Asia/Kolkata')::date as d, {internal} as internal from users),
+u as (select id, (created_at at time zone 'Asia/Kolkata')::date as d, {internal} as internal from users where not ({disposable})),
 r as (select l.id, (l.created_at at time zone 'Asia/Kolkata')::date as d from research_copilot_logs l join u on u.id = l.user_id where not u.internal)
 select json_agg(json_build_object(
   'week_start', to_char(w.wk, 'YYYY-MM-DD'),
+  'label', case when w.wk = '2026-11-30'::date then '30 Nov–7 Dec' else to_char(w.wk, 'FMDD Mon') end,
   'cum_accounts', (select count(*) from u where d <= w.wk + 6),
   'cum_external', (select count(*) from u where not internal and d <= w.wk + 6),
   'new_accounts_wk', (select count(*) from u where d >= w.wk and d <= w.wk + 6),

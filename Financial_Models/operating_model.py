@@ -98,6 +98,16 @@ MAXIMUM = replace(FIRST_CLOSE, name="maximum", raise_usd=750_000, mau_growth_y1=
                   seller_starts=((3, 4.0), (6, 4.0)), hires=FIRST_CLOSE.hires + ((6, 2.5 * LAKH),),
                   partner_live=((9, 4_000), (12, 4_000), (15, 4_000)),
                   marketing=((2, 3.0 * LAKH), (7, 5.0 * LAKH)))
+SEED_TRACK_B = replace(
+    MAXIMUM,
+    name="seed_track_b",
+    raise_usd=1_500_000,
+    mau_growth_y1=0.22,
+    seller_starts=((3, 4.0), (6, 4.0), (10, 4.0)),
+    hires=FIRST_CLOSE.hires + ((4, 3.25 * LAKH), (6, 2.5 * LAKH), (10, 2.5 * LAKH)),
+    partner_live=((8, 4_000), (11, 5_000), (14, 6_000), (17, 6_000)),
+    marketing=((2, 4.0 * LAKH), (7, 7.5 * LAKH)),
+)
 SCENARIO = replace(
     TARGET, name="scenario", months=60,
     # Series A near month 18 funds consumer growth, sellers, and partner distribution.
@@ -113,7 +123,7 @@ SCENARIO = replace(
     data_licence=TARGET.data_licence + ((19, 3.5 * LAKH), (37, 7.0 * LAKH)),
     marketing=TARGET.marketing + ((19, 18 * LAKH), (31, 30 * LAKH), (43, 45 * LAKH)),
 )
-CASES = (FIRST_CLOSE, TARGET, MAXIMUM)
+CASES = (FIRST_CLOSE, TARGET, MAXIMUM, SEED_TRACK_B)
 
 
 def at(schedule, m):
@@ -220,18 +230,48 @@ def run(p: Plan, months=None):
 
 def unit_economics(p: Plan, rows, m=15):
     """Blended gross margin at month m, incremental Desk seat GM, and Desk CAC payback."""
+    d = unit_economics_detail(p, rows, m)
+    return d["gm"], d["inc_desk_gm"], d["cac"], d["pay_rev"], d["pay_gm"]
+
+
+def unit_economics_detail(p: Plan, rows, m=15):
+    """Attributed plus fully loaded Desk CAC, payback, and incremental vs blended LTV/CAC."""
     r = rows[m - 1]
     cogs = r.cost["infrastructure"] + (r.cost["other"] - p.tools_misc) + at(p.data_licence, m)
     gm = 1 - cogs / r.mrr if r.mrr else 0
     # Incremental software gross margin per Desk seat (excluding fixed amortized data licence)
     seat_var_cost = p.answers_seat * p.cost_per_answer + (p.seat_net * 1.18 * p.payment_fee)
     inc_desk_gm = 1 - seat_var_cost / p.seat_net
-    # Early CAC reflects 50% founder/PLG-weighted GTM effort across Desk & retail
+    # Attributed Desk CAC (65% of seller payroll + Desk commissions); plus 100% seller and 50% founder views.
     sm = sum((x.sellers * p.seller_cost * (1 + p.overhead) * 0.65) + x.rev["desk"] * p.commission for x in rows[:m])
+    sm_full_seller = sum((x.sellers * p.seller_cost * (1 + p.overhead)) + x.rev["desk"] * p.commission for x in rows[:m])
+    sm_fully_loaded = sum(
+        (x.sellers * p.seller_cost * (1 + p.overhead))
+        + (0.5 * p.founder_salary * (1 + p.overhead) if x.m >= p.founder_teams_from else 0)
+        + x.rev["desk"] * p.commission
+        for x in rows[:m]
+    )
     won = sum(x.new_teams for x in rows[:m])
     cac = sm / won if won else 0
+    cac_full_seller = sm_full_seller / won if won else 0
+    cac_fully_loaded = sm_fully_loaded / won if won else 0
     team_monthly = p.seats_per_team * p.seat_net
-    return gm, inc_desk_gm, cac, cac / team_monthly, cac / (team_monthly * max(inc_desk_gm, 0.0001))
+    ltv_inc = (team_monthly * inc_desk_gm) / max(p.team_churn, 0.0001)
+    ltv_blended = (team_monthly * max(gm, 0.0001)) / max(p.team_churn, 0.0001)
+    return {
+        "gm": gm,
+        "inc_desk_gm": inc_desk_gm,
+        "cac": cac,
+        "cac_full_seller": cac_full_seller,
+        "cac_fully_loaded": cac_fully_loaded,
+        "pay_rev": cac / team_monthly,
+        "pay_gm": cac / (team_monthly * max(inc_desk_gm, 0.0001)),
+        "pay_blended_gm": cac / (team_monthly * max(gm, 0.0001)),
+        "pay_full_seller_rev": cac_full_seller / team_monthly,
+        "pay_fully_loaded_rev": cac_fully_loaded / team_monthly,
+        "ltv_cac_inc": ltv_inc / cac if cac else 0,
+        "ltv_cac_blended": ltv_blended / cac if cac else 0,
+    }
 
 
 def runway(p: Plan, horizon=72):
@@ -302,20 +342,16 @@ def key_figures():
     for p in CASES:
         rows = run(p)
         r15 = rows[14]
-        gm, inc_desk_gm, cac, pay_rev, pay_gm = unit_economics(p, rows)
+        ue = unit_economics_detail(p, rows)
+        gm, inc_desk_gm, cac, pay_rev, pay_gm = ue["gm"], ue["inc_desk_gm"], ue["cac"], ue["pay_rev"], ue["pay_gm"]
         cash_out, breakeven, long_rows = runway(p)
         low = min(long_rows, key=lambda r: r.cash)
-        founder18 = p.founder_salary * (1 + p.overhead) * 18
         cat = {k: sum(r.cost[k] for r in rows) for k in rows[0].cost}
         uses = {"team": cat["salaries"],
                 "compliance_infra": cat["infrastructure"] + cat["data_and_compliance"],
                 "growth_founder": cat["growth"] + cat["other"]}
         uses = {k: round(v / FX / 5e3) * 5 for k, v in uses.items()}
-        if p.name == "target":
-            # Exact $500K 18-24m Pre-Seed allocation: 45% team, 20% licensing/SEBI/cloud, 20% launch/GTM, 15% buffer
-            uses = {"team": 225, "compliance_infra": 100, "growth_founder": 100, "reserve_runway": 75}
-        else:
-            uses["reserve_runway"] = round(p.raise_usd / 1e3) - sum(uses.values())
+        uses["reserve_runway"] = round(p.raise_usd / 1e3) - sum(uses.values())
         spend18 = sum(r.spend for r in rows)
         rev18 = sum(r.mrr for r in rows)
         out[p.name] = {
@@ -334,7 +370,14 @@ def key_figures():
             "cash_out_month": cash_out, "breakeven_month": breakeven,
             "gross_margin_pct": round(gm * 100), "incremental_desk_gm_pct": round(inc_desk_gm * 100),
             "desk_cac_lakh": round(cac / LAKH, 2),
+            "desk_cac_full_seller_lakh": round(ue["cac_full_seller"] / LAKH, 2),
+            "desk_cac_fully_loaded_lakh": round(ue["cac_fully_loaded"] / LAKH, 2),
             "desk_payback_months_revenue": round(pay_rev, 1), "desk_payback_months_gm": round(pay_gm, 1),
+            "desk_payback_months_blended_gm": round(ue["pay_blended_gm"], 1),
+            "desk_payback_full_seller_rev": round(ue["pay_full_seller_rev"], 1),
+            "desk_payback_fully_loaded_rev": round(ue["pay_fully_loaded_rev"], 1),
+            "ltv_cac_incremental": round(ue["ltv_cac_inc"], 1),
+            "ltv_cac_blended": round(ue["ltv_cac_blended"], 1),
             "spend_by_category_usd_k": {k: round(sum(r.cost[k] for r in rows) / FX / 1e3) for k in rows[0].cost},
             "cash_low_cr": round(low.cash / CR, 2), "cash_low_month": low.m,
             "use_of_funds_usd_k": uses,
@@ -371,7 +414,7 @@ def key_figures():
 def print_summary():
     k = key_figures()
     print(f"FX Rs {k['fx']}/USD")
-    for name in ("first_close", "target", "maximum"):
+    for name in ("first_close", "target", "maximum", "seed_track_b"):
         c = k[name]
         print(f"{name.upper():12s} ${c['raise_usd_k']}K | M15 MRR Rs {c['mrr_lakh']} L (ARR Rs {c['arr_cr']} Cr, ${c['arr_usd_k']}K) | "
               f"teams M6/M12/M15 {c['teams_m6']}/{c['teams_m12']}/{c['teams']} ({c['seats']} seats) | partners {c['partners']} | "
@@ -403,19 +446,19 @@ def write_xlsx(path=None):
     payload = {"Read me": [[text] for text in [
         "Anvest operating model, 8 Dec 2026. Value snapshot: edit Python inputs and regenerate; workbook cells do not recalculate the model.",
         "First close $400K; target $500K; maximum $750K. Planning assumptions, not measured conversion or contracted revenue. Planning FX Rs 93/USD.",
-        "Round cases extend to month 72. Target $500K reaches 24+ months runway with an 18-month Institutional Seed milestone plan.",
+        "Round cases extend to month 72. On fixed planned spend, $500K cash lasts to month 36 (18-month Institutional Seed milestone plan); reaching monthly BE at M44 needs ~₹20 L (~$22K) more, or the $750K case (M41 BE without cash-out).",
         "The separate scale scenario assumes an Institutional Seed/Series A near M18, approvals and contracts. Its cash balance excludes unpriced financing.",
         "All added sellers, product/eng hires, infra, data licence and post-seed growth marketing are fully expensed in the scenario.",
         "Years 3-5 expand retail Plus/Pro via organic/creator distribution, Desk into MFDs/family offices, and B2B2C broker partners + baskets.",
     ]]}
-    payload["Assumptions"] = [["Input", "First close $400K", "Target $500K", "Maximum $750K", "Scenario"]]
+    payload["Assumptions"] = [["Input", "First close $400K", "Target $500K", "Maximum $750K", "Seed Track B $1.5M", "Scenario"]]
     for name in Plan.__dataclass_fields__:
-        payload["Assumptions"].append([name] + [str(getattr(p, name)) for p in (FIRST_CLOSE, TARGET, MAXIMUM, SCENARIO)])
+        payload["Assumptions"].append([name] + [str(getattr(p, name)) for p in (FIRST_CLOSE, TARGET, MAXIMUM, SEED_TRACK_B, SCENARIO)])
     hdr = ["Month", "MAU", "Retail subscribers", "Desk teams", "Desk seats", "Partners live", "Partner users",
            "Strategy subscribers", "Retail rev", "Desk rev", "Partner rev", "Strategy rev", "MRR",
            "Salaries", "Infrastructure", "Data & compliance", "Growth", "Other", "Total spend", "Cash"]
     for title, rows in [("First close $400K", run(FIRST_CLOSE,72)), ("Target $500K",run(TARGET,72)),
-                        ("Maximum $750K",run(MAXIMUM,72)), ("Scenario",run(SCENARIO))]:
+                        ("Maximum $750K",run(MAXIMUM,72)), ("Seed Track B $1.5M",run(SEED_TRACK_B,72)), ("Scenario",run(SCENARIO))]:
         payload[title] = [hdr] + [[r.m,round(r.mau),round(r.retail_subs),round(r.teams,1),round(r.seats),r.partners,
             round(r.partner_users),round(r.strategy_subs),*(round(r.rev[k]) for k in ("retail","desk","partners","strategies")),round(r.mrr),
             *(round(r.cost[k]) for k in ("salaries","infrastructure","data_and_compliance","growth","other")),round(r.spend),round(r.cash)] for r in rows]
@@ -425,8 +468,15 @@ def write_xlsx(path=None):
     from openpyxl import load_workbook
     if output.exists():
         wb_rename = load_workbook(output)
+        changed = False
         if "Maximum $700K" in wb_rename.sheetnames and "Maximum $750K" not in wb_rename.sheetnames:
             wb_rename["Maximum $700K"].title = "Maximum $750K"
+            changed = True
+        if "Seed Track B $1.5M" not in wb_rename.sheetnames and "Maximum $750K" in wb_rename.sheetnames:
+            ws_sb = wb_rename.copy_worksheet(wb_rename["Maximum $750K"])
+            ws_sb.title = "Seed Track B $1.5M"
+            changed = True
+        if changed:
             wb_rename.save(output)
         wb_rename.close()
     subprocess.run(["/Users/harsh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
@@ -437,24 +487,26 @@ def write_xlsx(path=None):
     if ws_readme.max_row > 6:
         ws_readme.delete_rows(7, ws_readme.max_row - 6)
     k = key_figures()
-    kt, km, kr = k["target"], k["market"], k["round_terms"]
+    kt, ks, km, kr = k["target"], k["seed_track_b"], k["market"], k["round_terms"]
     ku = kt["use_of_funds_usd_k"]
+    pct_u = lambda val: round(val / kt["raise_usd_k"] * 100)
     summary_rows = [
         [],
-        ["Key Summary (Target $500K)", "Value", "Notes"],
+        ["Key Summary (Target $500K derived from M1–18 spend)", "Value", "Notes"],
         ["Planning FX", f"₹{k['fx']:g}/$", "Spot USD/INR on 8 Dec 2026 (~92.69)"],
-        ["Headline Ask / Post-Money Cap", f"${kt['raise_usd_k']}K Pre-Seed / ${kr['post_money_cap_usd'] / 1e6:g}M", "First close $400K / room to $750K in separate sheets"],
-        ["UoF: Team (45%)", f"${ku['team']}K", "Founder + Growth Lead, Data Eng, Full-Stack/Quant & Gated M9 Seller"],
-        ["UoF: Licensing, SEBI RA & Cloud (20%)", f"${ku['compliance_infra']}K", "$40K NSE/BSE data, $25K SEBI RA/counsel, $35K AWS/GCP Mumbai"],
-        ["UoF: Launch & GTM (20%)", f"${ku['growth_founder']}K", "Checkout launch, Desk pilots & organic conversion"],
-        ["UoF: Operating Buffer (15%)", f"${ku['reserve_runway']}K", "Extends runway past 24+ months without break-even label"],
+        ["Headline Ask / Post-Money Cap", f"${kt['raise_usd_k']}K Pre-Seed / ${kr['post_money_cap_usd'] / 1e6:g}M", "First close $400K / room $750K; Track B $1.5M Seed in separate sheet"],
+        [f"UoF: Team ({pct_u(ku['team'])}%)", f"${ku['team']}K", "Derived M1–18 salaries ($231K modeled): Founder + Growth, Data, Quant & M9 Seller"],
+        [f"UoF: Licensing, SEBI & Cloud ({pct_u(ku['compliance_infra'])}%)", f"${ku['compliance_infra']}K", "Derived M1–18 infra + data & SEBI compliance ($85K modeled)"],
+        [f"UoF: Launch, GTM & Misc ({pct_u(ku['growth_founder'])}%)", f"${ku['growth_founder']}K", "Derived M1–18 marketing, commissions & payment/tools fees ($70K modeled)"],
+        [f"UoF: M19–M36 Runway Buffer ({pct_u(ku['reserve_runway'])}%)", f"${ku['reserve_runway']}K", "Post-M18 buffer giving 36-month cash horizon on fixed spend"],
         ["Desk Net MRR / Team", "₹6,735", "3 seats/team x ₹2,245 net/seat after GST & launch discounts"],
-        ["Desk Incremental Software GM", f"{kt['incremental_desk_gm_pct']}%", "Per Desk seat (~₹0.75/query planned; ₹0.18–₹0.58 measured)"],
-        ["Blended Gross Margin (M15 / Y5)", f"{kt['gross_margin_pct']}% / {k['scenario_y5_gross_margin_pct']}%", "M15 includes fixed exchange data licence amortized early"],
-        ["Desk CAC / Payback", f"₹{kt['desk_cac_lakh']:.2f} L", f"{kt['desk_payback_months_revenue']} mo revenue / {kt['desk_payback_months_gm']} mo incremental GM (on 87% GM)"],
+        ["Gross Margin (Inc. Desk / M15 / Y5)", f"{kt['incremental_desk_gm_pct']}% / {kt['gross_margin_pct']}% / {k['scenario_y5_gross_margin_pct']}%", "87% incremental software GM; M15 36% includes fixed exchange data licence"],
+        ["Desk CAC (65% seller / 100% / +50% founder)", f"₹{kt['desk_cac_lakh']:.2f} L / ₹{kt['desk_cac_full_seller_lakh']:.2f} L / ₹{kt['desk_cac_fully_loaded_lakh']:.2f} L", f"Payback: {kt['desk_payback_months_revenue']}/{kt['desk_payback_full_seller_rev']}/{kt['desk_payback_fully_loaded_rev']} mo rev; {kt['desk_payback_months_gm']} mo inc GM; {kt['desk_payback_months_blended_gm']} mo blended GM"],
+        ["LTV / CAC (Inc. 87% GM / M15 Blended 36% GM)", f"{kt['ltv_cac_incremental']}x / {kt['ltv_cac_blended']}x", "At 2% monthly team churn on 65%-attributed Desk CAC"],
         ["TAM / SAM (List Prices)", f"${km['tam_usd_b']}B / ${km['sam_usd_m']}M", f"₹{km['tam_cr']:,} Cr TAM / ₹{km['sam_cr']:,} Cr SAM"],
-        ["M15 Target ARR / Desk Teams", f"₹{round(kt['arr_cr'] * 100)} L / {kt['teams']} teams", f"{kt['seats']} Desk seats, {kt['partners']} partners; M{kt['cash_out_month']} cash horizon on fixed spend (operating BE M{kt['breakeven_month']} if unraised)"],
+        ["M15 Target ARR / Cash Horizon", f"₹{round(kt['arr_cr'] * 100)} L / {kt['teams']} teams", f"{kt['seats']} seats, {kt['partners']} partners; cash lasts to M{kt['cash_out_month']} (M{kt['breakeven_month']} BE needs ~₹20 L more, or $750K)"],
         ["M18 Institutional Seed Target", f"₹{kt['arr_m18_cr']} Cr / {kt['teams_m18']} teams", "Institutional Seed readiness milestone"],
+        ["Track B ($1.5M Seed Case)", f"M15 ₹{ks['arr_cr']} Cr / M18 ₹{ks['arr_m18_cr']} Cr", f"{ks['teams']} -> {ks['teams_m18']} Desk teams, {ks['partners']} partners, BE M{ks['breakeven_month']} (no cash-out)"],
         ["Y5 Venture Scale Scenario", f"₹{k['scenario_arr_cr']['Y5']} Cr (${k['scenario_y5_usd_m']}M)", f"Core ₹{k['scenario_y5_core_cr']} Cr + Conditional ₹{k['scenario_y5_conditional_cr']} Cr"],
     ]
     for srow in summary_rows:

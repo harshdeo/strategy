@@ -18,7 +18,8 @@
       "caveat": "Show a repeatable customer job and disclose pre-revenue / employed until close; no paid pilots claimed.",
       "action": "Send Template A to pitch inbox, addressed to Pearl and team.",
       "type": "VC",
-      "lead": "Potential; confirm"
+      "lead": "Potential; confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV02",
@@ -32,11 +33,12 @@
       "source": "https://www.allincapital.vc/",
       "size": "Homepage $250K–$600K; FAQ $250K–$500K; confirm",
       "fit": "First-cheque pre-seed/seed; India.",
-      "angle": "You lead first rounds; Anvest is live at anvest.in (184 accounts, 6x since Oct) converting organic demand into consumer Plus/Pro and adviser Desk revenue.",
+      "angle": "You lead first rounds; Anvest is live at anvest.in (156 real accounts, 16 retained 2+ weeks, 68% repeat AI) converting demand into adviser Desk and consumer Plus/Pro revenue.",
       "caveat": "Homepage and application FAQ disagree on upper cheque size. Do not present either as a commitment.",
       "action": "Email Kushal OR use official application; log one coordinated firm conversation.",
       "type": "VC",
-      "lead": "Yes, stated"
+      "lead": "Yes, stated",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV03",
@@ -54,7 +56,8 @@
       "caveat": "Use seed technology team; corporate, finance and growth-team inboxes are different mandates.",
       "action": "Email Manik; official Get Investment form is fallback, not a second simultaneous pitch.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV04",
@@ -72,7 +75,8 @@
       "caveat": "Published range may cover part of the $500K target; discuss syndication and lead terms.",
       "action": "Send Template A to dedicated pitch address.",
       "type": "VC",
-      "lead": "Has led rounds, stated"
+      "lead": "Has led rounds, stated",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV05",
@@ -90,7 +94,8 @@
       "caveat": "Old team.php page is 404. Use current visible founder-contact route; do not use cached team emails or nodal-officer contact.",
       "action": "Email official Get in Touch inbox with seed PDF.",
       "type": "VC",
-      "lead": "Yes, stated"
+      "lead": "Yes, stated",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV06",
@@ -108,7 +113,8 @@
       "caveat": "Official form link resolved but research fetch returned 401; open signed in before sending. Site publishes an email pattern, not a verified individual address.",
       "action": "Use form linked in homepage FAQ; if inaccessible, contact a team member through official social links.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV07",
@@ -126,7 +132,8 @@
       "caveat": "Form provider could not be fetched by research tool; official homepage links it. Follow no-deck prompt if form requests that.",
       "action": "Open Pitch here from homepage and complete founder-focused application.",
       "type": "VC",
-      "lead": "Yes, stated"
+      "lead": "Yes, stated",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV08",
@@ -144,7 +151,8 @@
       "caveat": "Use official startup form, not a similarly named White Cap supplier or unrelated fund.",
       "action": "Submit seed PDF via official form; save submission confirmation.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV09",
@@ -162,7 +170,8 @@
       "caveat": "Show measured extraction results separately from AI-answer accuracy and discuss India-only initial market.",
       "action": "Email Shachi; team page explicitly invites direct founder contact.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV10",
@@ -180,7 +189,8 @@
       "caveat": "Homepage/FAQ cheque language differs. Ask current cheque and terms; do not import old fixed 5% terms. Distinct from firstcheques.com.",
       "action": "Apply through Talk to us link; ask current terms if invited.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV11",
@@ -195,11 +205,11 @@
       "size": "₹50L–₹100Cr; wide mandate, not an Anvest allocation",
       "fit": "Indian fintech; patient capital; stage flexible.",
       "angle": "Anvest brings source-cited filing research and strategy simulation to the Indian investing workflow.",
-      "caveat": "Discuss portfolio adjacency and data rights. Keep equity pitch separate from any Zerodha commercial pilot; no need to email founders separately.",
+      "caveat": "Discuss portfolio adjacency with Tijori (fundamentals widgets) and Streak (technical execution), plus data rights. Anvest complements both with plain-language filing AI + costed backtesting + wealth planning. Keep equity pitch separate from Zerodha Kite MCP pilot.",
       "action": "Complete fintech investment form with seed deck. Start partner discussion separately if requested.",
       "type": "Strategic VC",
       "lead": "Confirm; no board seats stated",
-      "verified_on": "2026-11-01"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "INV12",
@@ -217,7 +227,8 @@
       "caveat": "Do not call the 50-filing extraction audit an answer-accuracy benchmark.",
       "action": "Apply with architecture summary, scoped audit and seed PDF link.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV13",
@@ -235,7 +246,8 @@
       "caveat": "No suitable published pitch email verified. Do not use guessed betterlabs addresses or the unrelated UK Better Capital fund.",
       "action": "Seek an actual mutual introduction for 48 hours, then concise LinkedIn note through profile linked by fund.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV14",
@@ -253,7 +265,8 @@
       "caveat": "Larger fund; fit is not certainty. Form includes pitch upload; use pitch section rather than general query section.",
       "action": "Use official Pitch to Us entry; avoid duplicating a form with a new cold-email thread.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV15",
@@ -271,7 +284,8 @@
       "caveat": "Form asks for cap table and founder video; provide verified company records, not old tracker assumptions.",
       "action": "Prepare requested application assets; send one coordinated pitch.",
       "type": "VC",
-      "lead": "First institutional cheque, stated"
+      "lead": "First institutional cheque, stated",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV16",
@@ -286,7 +300,7 @@
       "size": "Initial cheque not verified; lifetime allocation is not initial cheque",
       "fit": "First institutional investor; fintech and enterprise software.",
       "angle": "Self-directed multi-asset research OS and B2B Desk software for SEBI RAs/IAs (not managed wealth or human-led advisory), fitting Prime's bottom-up fintech thesis.",
-      "caveat": "Zomint portfolio conflict check: Prime co-led Zomint's Rs 36 Cr ($3.75M) Seed round in Oct 2026 alongside Lightspeed India (human-led AI wealth tech). Frame Anvest clearly as self-directed research & SEBI RA/IA infrastructure. Site prioritizes referrals; Sanjay personal angel route is not a second lead.",
+      "caveat": "Zomint portfolio conflict check: Prime co-led Zomint's Rs 36 Cr ($3.75M) Seed round in Oct 2026 alongside Lightspeed India (human-led AI wealth tech). Frame Anvest clearly as self-directed research & SEBI RA/IA infrastructure. Site prioritizes referrals; Sanjay personal angel route is not a second lead (https://inc42.com/buzz/zomint-raises-%E2%82%B936-cr-to-scale-wealth-management-platform/ ; https://india.entrepreneur.com/?p=100266).",
       "action": "Ask genuine mutual for intro; if unavailable, brief routing request to general inbox.",
       "type": "VC",
       "lead": "First institutional cheque preferred",
@@ -327,7 +341,8 @@
       "caveat": "No named investor inbox verified; do not infer email from a name.",
       "action": "Submit website form with deck link, or use genuine investment-team introduction.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV19",
@@ -364,7 +379,8 @@
       "caveat": "India-first research app is less direct fit than global infrastructure. Do not relabel current product as an infra business.",
       "action": "Email Sid with a precise product/architecture explanation and current India scope.",
       "type": "VC",
-      "lead": "Yes, stated"
+      "lead": "Yes, stated",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV21",
@@ -382,7 +398,8 @@
       "caveat": "Full-time from close must be disclosed. Residency requires full-time Bangalore participation; direct terms/eligibility need confirmation.",
       "action": "Use direct pitch route or actual referral; ask which India investment track applies.",
       "type": "VC / program",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV22",
@@ -400,7 +417,8 @@
       "caveat": "India-only initial market is less direct than US–Asia thesis; do not invent a global expansion commitment.",
       "action": "Apply if the professional-software case is clear; state India-first scope.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV23",
@@ -418,7 +436,8 @@
       "caveat": "Global-market thesis is not yet established for Anvest. Lower priority than India-focused pre-seed funds.",
       "action": "Email only with an honest explanation of current India focus and expansion hypothesis.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV24",
@@ -436,7 +455,8 @@
       "caveat": "Email is from an older founder post; current homepage no longer exposes pitch route. Ask intake status before relying on historic class terms.",
       "action": "Send short intake enquiry first; verify current cheque, ownership and program requirements.",
       "type": "VC / program",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV25",
@@ -454,7 +474,8 @@
       "caveat": "Show institutional customer value; current buyer wedge differs from broad consumer-fintech platforms.",
       "action": "Send targeted pitch or submit official form, not both at once.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV26",
@@ -472,7 +493,8 @@
       "caveat": "Lower fit than fintech specialists. Official HTML links form; research browser returned 403. Do not confuse with huddleventures.co or Huddle software.",
       "action": "Confirm current sector fit via official application before spending time on a full process.",
       "type": "VC / accelerator",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV27",
@@ -490,7 +512,8 @@
       "caveat": "Not a single committed cheque; sponsorship, member interest and economics must be confirmed.",
       "action": "Use business-plan link; secure named sponsor if possible. Do not pitch membership/media inboxes.",
       "type": "Angel network",
-      "lead": "Member/sponsor dependent"
+      "lead": "Member/sponsor dependent",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV28",
@@ -508,7 +531,8 @@
       "caveat": "LetsVenture redirects to LVX. Platform signup is not investor commitment or a substitute for a lead.",
       "action": "Create founder profile after direct lead outreach; verify fees, eligibility and terms before engagement.",
       "type": "Platform / network",
-      "lead": "Find a named investor lead"
+      "lead": "Find a named investor lead",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV29",
@@ -526,7 +550,8 @@
       "caveat": "Do not mistake platform service team for an investor. US AngelList startup sales form explicitly does not accept funding applications.",
       "action": "Use only when a syndicate lead or angel interest exists; confirm costs and eligibility.",
       "type": "Platform",
-      "lead": "No, platform alone"
+      "lead": "No, platform alone",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV30",
@@ -563,7 +588,8 @@
       "caveat": "Cheque/round mismatch. Media and LP-relations inboxes are not pitch contacts. Distinct from US Sparrow Capital Management.",
       "action": "Relationship or co-investment enquiry through an actual introduction; lower priority for current lead.",
       "type": "VC",
-      "lead": "Confirm; current round mismatch"
+      "lead": "Confirm; current round mismatch",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV32",
@@ -600,7 +626,8 @@
       "caveat": "Stage mismatch; do not spend first-wave time here.",
       "action": "Defer current equity pitch; use real mutual contact for relationship if useful.",
       "type": "VC",
-      "lead": "Later stage"
+      "lead": "Later stage",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV34",
@@ -618,7 +645,8 @@
       "caveat": "Do not contact for current $500K lead unless referred with explicit stage exception.",
       "action": "Defer.",
       "type": "VC",
-      "lead": "Later stage"
+      "lead": "Later stage",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV35",
@@ -636,7 +664,8 @@
       "caveat": "Website directs funding to form, not recruitment, media or ESG inboxes. Present round/stage fit needs confirmation.",
       "action": "Use Pitch to Us if a warm intro or stronger commercial evidence supports prioritizing now.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV36",
@@ -654,13 +683,14 @@
       "caveat": "Current pre-revenue fit not established. Distinct from arkam.com fintech vendor.",
       "action": "Lower-priority enquiry after first three waves or a relevant introduction.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV37",
       "name": "Lightspeed India Partners",
       "wave": "Track B - 1",
-      "date": "2026-12-15",
+      "date": "2027-01-05",
       "person": "India investment team via genuine introduction",
       "email": "",
       "route": "Official India team / referral",
@@ -669,7 +699,7 @@
       "size": "Not verified publicly",
       "fit": "India venture investing; source confirms India office.",
       "angle": "Self-directed multi-asset research OS and B2B Desk infrastructure for independent SEBI RAs/IAs, solving deterministic Indian filing verification across 6,127 stocks, 5,324 MFs and 6,201 bonds.",
-      "caveat": "Zomint portfolio conflict check: Lightspeed India co-led Zomint's Rs 36 Cr ($3.75M) Seed in Oct 2026 with Prime Venture Partners (human-led AI wealth tech). Differentiate Anvest clearly as non-advisory research & SEBI Desk workflow software. Warm India-team intro only; no public pitch email.",
+      "caveat": "Zomint portfolio conflict check: Lightspeed India co-led Zomint's Rs 36 Cr ($3.75M) Seed in Oct 2026 with Prime Venture Partners (human-led AI wealth tech). Differentiate Anvest clearly as non-advisory research & SEBI Desk workflow software. Warm India-team intro only; no public pitch email (https://inc42.com/buzz/zomint-raises-%E2%82%B936-cr-to-scale-wealth-management-platform/ ; https://india.entrepreneur.com/?p=100266).",
       "action": "Request warm intro to Lightspeed India fintech/AI partners using Track B4 Zomint-aware brief.",
       "type": "VC",
       "lead": "Confirm",
@@ -710,7 +740,8 @@
       "caveat": "New frontier/AGI thesis makes fit less direct; Mili wealth-advisory portfolio adjacency merits discussion. No pitch email verified.",
       "action": "Seek referral only if technical/thesis alignment is credible; do not call Anvest a frontier model lab.",
       "type": "VC",
-      "lead": "Confirm"
+      "lead": "Confirm",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV40",
@@ -728,7 +759,8 @@
       "caveat": "Homepage/contact returned 520; do not repeat old ₹20L/100-day accelerator terms or use hiring/complaints inboxes.",
       "action": "Confirm current seed application route through a genuine introduction or restored official site.",
       "type": "VC",
-      "lead": "Verify route first"
+      "lead": "Verify route first",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV41",
@@ -746,7 +778,8 @@
       "caveat": "Official LinkedIn says page winding down. Old post publishes pitch@mumbaiangels.com, but current About has .con typo; no current delivery claim.",
       "action": "Ask parent/current team for correct intake before using historic mailbox.",
       "type": "Angel network",
-      "lead": "Verify current team"
+      "lead": "Verify current team",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV42",
@@ -764,7 +797,8 @@
       "caveat": "Original sheet treated it as an angel syndicate. Current site describes a platform; an investing entity/mandate was not verified.",
       "action": "Do not count as a lead or send equity pitch until actual investor role is established.",
       "type": "Platform",
-      "lead": "Not verified"
+      "lead": "Not verified",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV43",
@@ -782,7 +816,8 @@
       "caveat": "Do not count a separate founder inbox as independent lead; personal mandate/contact not verified.",
       "action": "Use INV11; separate personal approach only if explicitly referred.",
       "type": "Named legacy target",
-      "lead": "Not independently verified"
+      "lead": "Not independently verified",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV44",
@@ -800,7 +835,8 @@
       "caveat": "Do not assume Rainmatter or other vehicles represent his personal investment process; no email guessed.",
       "action": "Keep parked until a named introduction confirms route; do not duplicate generic founder messages.",
       "type": "Named legacy target",
-      "lead": "Not verified"
+      "lead": "Not verified",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV45",
@@ -818,7 +854,8 @@
       "caveat": "Not an additional independently verified investor lead.",
       "action": "Use INV16; only discuss a personal cheque if he raises it.",
       "type": "Named legacy target",
-      "lead": "Not independent of INV16"
+      "lead": "Not independent of INV16",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV46",
@@ -836,7 +873,8 @@
       "caveat": "Do not infer an inbox or use CRED customer support for a personal investment pitch.",
       "action": "Find named introducer and confirm interest; otherwise park.",
       "type": "Angel prospect",
-      "lead": "Not verified"
+      "lead": "Not verified",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV47",
@@ -854,7 +892,8 @@
       "caveat": "No email guessed; no cheque expectation assigned.",
       "action": "Identify real introducer or park.",
       "type": "Angel prospect",
-      "lead": "Not verified"
+      "lead": "Not verified",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV48",
@@ -872,7 +911,8 @@
       "caveat": "Customer support is not a partnership or personal investment contact. No data-rights or integration permission assumed.",
       "action": "Find a real product/partnership introduction; use Template C only after adapting deck.",
       "type": "Potential commercial partner",
-      "lead": "Not counted as investor"
+      "lead": "Not counted as investor",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV49",
@@ -890,7 +930,8 @@
       "caveat": "A category is not a contact or an investor lead. Paying for software is not regulatory cover or investment commitment.",
       "action": "Identify 10 specific firms and public business contacts; sell pilot first, discuss angel interest only if relevant.",
       "type": "Prospecting pool",
-      "lead": "Not counted as investor"
+      "lead": "Not counted as investor",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV50",
@@ -908,7 +949,8 @@
       "caveat": "No subscriptions/reach, investment mandate or commercial terms assumed. Obtain advice on promotion rules before a paid arrangement.",
       "action": "Keep separate from fund pipeline; identify named relevant people before outreach.",
       "type": "Prospecting pool",
-      "lead": "Not counted as investor"
+      "lead": "Not counted as investor",
+      "verified_on": "2026-10-20"
     },
     {
       "id": "INV51",
@@ -922,7 +964,7 @@
       "source": "https://www.devc.com/",
       "size": "$50K–$500K co-investments",
       "fit": "Pre-seed & seed AI, software and fintech backed by Z47 operator collective.",
-      "angle": "Operator-led AI and fintech: we built a verified Indian filings warehouse (5,650-stock 0-diff parity) and grew 6x organically to 184 accounts.",
+      "angle": "Operator-led AI and fintech: built a verified Indian filings warehouse (5,650-stock 0-diff parity) and grew ~5x to 156 accounts (16 active 2+ weeks).",
       "caveat": "Disclose pre-revenue status and Dec 2026 snapshot dates clearly; seek operator co-investor intro in parallel.",
       "action": "Email hello@devc.com with Seed PDF and live demo link.",
       "type": "VC / Collective",
@@ -941,7 +983,7 @@
       "source": "https://www.ajuniorvc.com/",
       "size": "~₹1.5 Cr pre-seed standard cheque",
       "fit": "Pre-seed operator-friendly fund backing early Indian AI, SaaS and fintech builders.",
-      "angle": "Solo IIT Guwahati systems engineer who shipped a 93-route retail + adviser investing platform and grew 6x organically before raising.",
+      "angle": "Solo IIT Guwahati systems engineer who shipped a 93-route retail + adviser platform and grew ~5x to 156 accounts (68% activation) before raising.",
       "caveat": "Confirm standard terms (~₹1.5 Cr ticket) compatibility with $400K first close syndicate.",
       "action": "Submit via ajuniorvc.com application portal and follow with concise note to team@ajuniorvc.com.",
       "type": "VC",
@@ -979,7 +1021,7 @@
       "source": "https://pointone.capital/",
       "size": "Pre-seed / first equity cheque",
       "fit": "Micro-VC writing first cheques at MVP/early-traction stage in India.",
-      "angle": "Live multi-asset platform (stocks, 5,324 MFs, 6,201 bonds) with 6x organic account growth and 68% repeat AI usage, raising $500K to turn on revenue.",
+      "angle": "Live multi-asset platform (6,120 stocks, 5,324 MFs, 6,225 bonds) with 156 accounts (68% repeat AI usage), raising $500K to turn on licensed revenue.",
       "caveat": "Email one partner (Mihir) rather than parallel-emailing both partners.",
       "action": "Email mihir.jha@pointone.capital with Seed PDF and 20-minute demo offer.",
       "type": "Micro-VC",
@@ -1427,7 +1469,7 @@
       "id": "INV78",
       "name": "General Catalyst (India / GC Seed)",
       "wave": "Track B - 1",
-      "date": "2026-12-14",
+      "date": "2027-01-05",
       "person": "India team (Neeraj Arora, Priya Mohan, Anand Chandrasekaran) via warm intro",
       "email": "",
       "route": "Warm introduction to India partners; no cold pitch inbox verified",
@@ -1437,7 +1479,7 @@
       "fit": "Applied AI, fintech and consumer platforms in India (Seed to Growth).",
       "angle": "Directly matches GC's $5B India applied-AI and fintech thesis: verified AI research & multi-asset wealth OS for 4.6 Cr active Indian investors.",
       "caveat": "No guessed emails; secure warm intro via IITG, Shiprocket or Indian founder network. Lead with $100M+ category ambition.",
-      "action": "Ask IITG/Shiprocket/New Relic warm intro on Thu Dec 10 so intro lands Mon Dec 14 using Track B1 brief + Anvest_Seed_TrackB_Deck.pdf DocSend.",
+      "action": "Line up IITG/Shiprocket/New Relic introducer in Dec; fire warm intro Mon Jan 5, 2027 with Track B1 + Anvest_Seed_TrackB_Deck.pdf DocSend.",
       "type": "Tier-1 Global VC",
       "lead": "Yes, Track B lead",
       "verified_on": "2026-12-08"
@@ -1465,7 +1507,7 @@
       "id": "INV80",
       "name": "Nexus Venture Partners",
       "wave": "Track B - 1",
-      "date": "2026-12-14",
+      "date": "2027-01-05",
       "person": "AI / Infra partners (Anand Datta, Pratik Poddar, Jishnu Bhattacharjee) via warm intro",
       "email": "",
       "route": "Warm technical founder introduction; official site contact",
@@ -1617,7 +1659,7 @@
       "id": "INV88",
       "name": "RTP Global (India)",
       "wave": "Track B - 1",
-      "date": "2026-12-15",
+      "date": "2027-01-06",
       "person": "India team (Nishit Garg, Galina Chifina) via warm intro",
       "email": "",
       "route": "Warm introduction / official website",
@@ -1636,7 +1678,7 @@
       "id": "INV89",
       "name": "Jungle Ventures (First Cheque)",
       "wave": "Track B - 2",
-      "date": "2026-12-17",
+      "date": "2027-01-07",
       "person": "India First Cheque investment team",
       "email": "",
       "route": "Official website / First Cheque@Jungle warm intro",
@@ -1655,7 +1697,7 @@
       "id": "INV90",
       "name": "BEENEXT",
       "wave": "Track B - 1",
-      "date": "2026-12-15",
+      "date": "2027-01-06",
       "person": "India fintech / AI investment team",
       "email": "",
       "route": "Official contact route + warm founder intro",
@@ -1674,7 +1716,7 @@
       "id": "INV91",
       "name": "Kalaari Capital",
       "wave": "Track B - 2",
-      "date": "2026-12-16",
+      "date": "2027-01-06",
       "person": "Fintech / AI investment team",
       "email": "",
       "route": "Official pitch portal / warm intro",
@@ -1693,7 +1735,7 @@
       "id": "INV92",
       "name": "Chiratae Ventures (Sonic)",
       "wave": "Track B - 2",
-      "date": "2026-12-16",
+      "date": "2027-01-06",
       "person": "Sonic Seed / fintech-AI investment team",
       "email": "",
       "route": "Official contact / Sonic Seed portal",
@@ -1712,7 +1754,7 @@
       "id": "INV93",
       "name": "pi Ventures",
       "wave": "Track B - 2",
-      "date": "2026-12-16",
+      "date": "2027-01-07",
       "person": "Applied AI investment team",
       "email": "",
       "route": "Official pitch route / warm deep-tech intro",
@@ -1731,7 +1773,7 @@
       "id": "INV94",
       "name": "IvyCap Ventures",
       "wave": "Track B - 2",
-      "date": "2026-12-17",
+      "date": "2027-01-07",
       "person": "IIT Alumni / Fintech investment team",
       "email": "",
       "route": "IIT alumni referral + official contact",

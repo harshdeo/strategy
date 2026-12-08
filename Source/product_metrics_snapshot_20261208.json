@@ -1,31 +1,32 @@
 {
   "host": "anvest-m1",
   "users_and_usage": {
-    "as_of": "2026-12-07T19:33:55.446115+00:00",
-    "registered": 184,
-    "ids_ever_issued": 1973,
-    "ids_without_a_row_now": 1789,
+    "as_of": "2026-12-08T14:58:58.635662+00:00",
+    "registered": 156,
+    "ids_ever_issued": 1974,
+    "ids_without_a_row_now": 1818,
     "by_provider": {
-      "google": 126,
-      "local": 58
+      "google": 127,
+      "local": 29
     },
-    "email_verified": 141,
+    "email_verified": 140,
     "internal": 2,
-    "external": 182,
+    "external": 154,
+    "disposable_excluded": 29,
     "created_by_ist_month": {
       "2026-04": 13,
       "2026-05": 1,
       "2026-07": 3,
       "2026-08": 4,
       "2026-09": 3,
-      "2026-10": 105,
+      "2026-10": 76,
       "2026-11": 48,
-      "2026-12": 7
+      "2026-12": 8
     },
     "activated_external": 105,
     "retained_external_2plus_weeks": 16,
     "activated_internal": 0,
-    "external_with_no_workflow_row": 77,
+    "external_with_no_workflow_row": 49,
     "workflows": {
       "backtest": {
         "rows": 5,
@@ -56,9 +57,9 @@
         "external_repeat_users": 2
       },
       "research": {
-        "rows": 690,
+        "rows": 693,
         "users": 103,
-        "external_rows": 690,
+        "external_rows": 693,
         "external_users": 103,
         "external_repeat_users": 70
       },
@@ -97,15 +98,15 @@
         "2026-12": 1
       }
     },
-    "research_log_rows_with_response": 690
+    "research_log_rows_with_response": 693
   },
   "activity": {
-    "as_of": "2026-12-07T19:33:55.850097+00:00",
-    "external_active_last_30d": 37,
-    "external_active_last_7d": 6,
-    "external_research_rows_last_30d": 114,
-    "external_research_users_last_30d": 37,
-    "new_external_last_30d": 40,
+    "as_of": "2026-12-08T14:58:59.09099+00:00",
+    "external_active_last_30d": 36,
+    "external_active_last_7d": 7,
+    "external_research_rows_last_30d": 115,
+    "external_research_users_last_30d": 36,
+    "new_external_last_30d": 41,
     "external_research_rows_by_ist_month": {
       "2026-05": 1,
       "2026-06": 11,
@@ -114,7 +115,7 @@
       "2026-09": 53,
       "2026-10": 173,
       "2026-11": 128,
-      "2026-12": 19
+      "2026-12": 22
     },
     "external_research_users_by_ist_month": {
       "2026-05": 1,
@@ -124,24 +125,24 @@
       "2026-09": 8,
       "2026-10": 55,
       "2026-11": 45,
-      "2026-12": 5
+      "2026-12": 7
     }
   },
   "coverage": {
-    "as_of": "2026-12-07T19:33:56.185195+00:00",
-    "active_symbols": 6409,
-    "dashboard_symbols": 6127,
-    "profile_symbols": 6163,
-    "dashboard_and_profile": 5457,
-    "screener_universe_mv": 5695,
+    "as_of": "2026-12-08T14:58:59.507896+00:00",
+    "active_symbols": 6401,
+    "dashboard_symbols": 6120,
+    "profile_symbols": 6165,
+    "dashboard_and_profile": 5448,
+    "screener_universe_mv": 5686,
     "mf_schemes_total": 5324,
     "mf_share_classes_total": 19615,
-    "bonds_total": 6201,
-    "ipos_total": 448
+    "bonds_total": 6225,
+    "ipos_total": 449
   },
   "announcements": {
-    "as_of": "2026-12-07T19:33:56.647806+00:00",
-    "total_rows": 2960185,
+    "as_of": "2026-12-08T14:59:00.01644+00:00",
+    "total_rows": 2961732,
     "by_announcement_date_ist": {
       "2026-07": 45997,
       "2026-08": 61875,
@@ -149,20 +150,14 @@
       "2026-10": 14023,
       "2026-11": 15669
     },
-    "latest_announcement_ist": "2026-12-03 16:30"
+    "latest_announcement_ist": "2026-12-08 18:59"
   },
   "freshness": {
-    "as_of": "2026-12-07T19:33:57.364236+00:00",
-    "latest_price_date": "2026-12-07",
-    "latest_q2fy27_results_filing": "2026-12-02",
-    "q2fy27_consolidated_or_standalone_rows": 4112,
-    "q2fy27_distinct_symbols": 2340
-  },
-  "public_pages_in_sitemap": 4419,
-  "qdrant_corporate_announcements": {
-    "passages_exact": 6834487,
-    "distinct_doc_id": 658328,
-    "distinct_ticker": 6105
+    "as_of": "2026-12-08T14:59:02.281274+00:00",
+    "latest_price_date": "2026-12-08",
+    "latest_q2fy27_results_filing": "2026-12-08",
+    "q2fy27_consolidated_or_standalone_rows": 4115,
+    "q2fy27_distinct_symbols": 2341
   },
   "weekly_growth": [
     {
@@ -195,26 +190,26 @@
     {
       "week_start": "2026-10-19",
       "label": "19 Oct",
-      "cum_accounts": 108,
-      "cum_external": 106,
-      "new_accounts_wk": 79,
+      "cum_accounts": 81,
+      "cum_external": 79,
+      "new_accounts_wk": 52,
       "cum_ext_queries": 500,
       "wk_ext_queries": 109
     },
     {
       "week_start": "2026-10-26",
       "label": "26 Oct",
-      "cum_accounts": 131,
-      "cum_external": 129,
-      "new_accounts_wk": 23,
+      "cum_accounts": 102,
+      "cum_external": 100,
+      "new_accounts_wk": 21,
       "cum_ext_queries": 546,
       "wk_ext_queries": 46
     },
     {
       "week_start": "2026-11-02",
       "label": "2 Nov",
-      "cum_accounts": 144,
-      "cum_external": 142,
+      "cum_accounts": 115,
+      "cum_external": 113,
       "new_accounts_wk": 13,
       "cum_ext_queries": 578,
       "wk_ext_queries": 32
@@ -222,8 +217,8 @@
     {
       "week_start": "2026-11-09",
       "label": "9 Nov",
-      "cum_accounts": 153,
-      "cum_external": 151,
+      "cum_accounts": 124,
+      "cum_external": 122,
       "new_accounts_wk": 9,
       "cum_ext_queries": 613,
       "wk_ext_queries": 35
@@ -231,8 +226,8 @@
     {
       "week_start": "2026-11-16",
       "label": "16 Nov",
-      "cum_accounts": 163,
-      "cum_external": 161,
+      "cum_accounts": 134,
+      "cum_external": 132,
       "new_accounts_wk": 10,
       "cum_ext_queries": 633,
       "wk_ext_queries": 20
@@ -240,8 +235,8 @@
     {
       "week_start": "2026-11-23",
       "label": "23 Nov",
-      "cum_accounts": 175,
-      "cum_external": 173,
+      "cum_accounts": 146,
+      "cum_external": 144,
       "new_accounts_wk": 12,
       "cum_ext_queries": 661,
       "wk_ext_queries": 28
@@ -249,11 +244,26 @@
     {
       "week_start": "2026-11-30",
       "label": "30 Nov\u20137 Dec",
-      "cum_accounts": 184,
-      "cum_external": 182,
+      "cum_accounts": 155,
+      "cum_external": 153,
       "new_accounts_wk": 9,
       "cum_ext_queries": 690,
       "wk_ext_queries": 29
+    },
+    {
+      "week_start": "2026-12-07",
+      "label": "7 Dec",
+      "cum_accounts": 156,
+      "cum_external": 154,
+      "new_accounts_wk": 1,
+      "cum_ext_queries": 693,
+      "wk_ext_queries": 3
     }
-  ]
+  ],
+  "public_pages_in_sitemap": 4419,
+  "qdrant_corporate_announcements": {
+    "passages_exact": 6853872,
+    "distinct_doc_id": 659067,
+    "distinct_ticker": 6105
+  }
 }

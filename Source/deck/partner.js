@@ -14,7 +14,7 @@ T(s, "Anvest", MX, 0.55, 4, 0.6, { fontSize: 30, bold: true, color: C.violet, na
 T(s, "A verified Indian filings intelligence layer for the questions your users ask about their holdings", MX, 1.5, 9.8, 1.7, { fontFace: SERIF, fontSize: 31, bold: true, color: C.ink, name: "Thesis", lineSpacingMultiple: 1.06 });
 T(s, "A proposal for a small, read-only Kite MCP / opted-in pilot. Built to complement Tijori's fundamental widgets and Streak's technical trading with filing-cited Q&A and deterministic math.", MX, 3.45, 9.2, 1.0, { fontSize: 15, lineSpacingMultiple: 1.15, name: "Proposal" });
 rule(s, MX, 5.0, CW, C.ink);
-[[n(COV.dashboard_symbols), "listed symbols in the warehouse"], ["2.96M / 6.83M", "announcements & indexed passages"], ["50/50 + 5,650", "XBRL extraction & 7 Dec parity (0 diffs)"]].forEach(([a, b], i) => {
+[[n(COV.dashboard_symbols), "listed symbols in the warehouse"], ["2.96M / 6.85M", "announcements & indexed passages"], ["50/50 + 5,650", "XBRL extraction & 7 Dec parity (0 diffs)"]].forEach(([a, b], i) => {
   const x = MX + i * 4.1;
   T(s, a, x, 5.12, 3.8, 0.42, { fontSize: 21, bold: true, color: C.ink, name: `Fact ${i + 1}` });
   T(s, b, x, 5.55, 3.7, 0.5, { fontSize: 11, name: `Fact ${i + 1} label` });
@@ -43,9 +43,9 @@ table(s, [
   ["Holding", "Key filing signal (verified)", "Source link"],
   ["TCS", "Q2 FY27 PAT ₹13,934 Cr (+14.9% YoY); EBIT margin 23.98% (-120 bps YoY).", "NSE XBRL (8 Oct)"],
   ["RELIANCE", "Q4/FY period context verified; EBITDA margin 17.01% (+177 bps QoQ).", "NSE Filing"],
-  ["HDFCBANK", "Q2 FY27 consol NII ₹44,464 Cr; provisions ₹4,209 Cr; PAT ₹20,700 Cr.", "NSE Bank XBRL"],
+  ["HDFCBANK", "Q2 FY27 consol NII ₹44,464 Cr; provisions ₹4,209 Cr; PAT ₹20,700 Cr.", "NSE Bank XBRL (17 Oct)"],
   ["ADANIPORTS", "FY25 PAT verified at ₹11,092 Cr (blocked 10x secondary feed error).", "BSE/NSE AR"],
-  ["ICICIBANK", "Q2 FY27 consol NII ₹30,336 Cr; provisions ₹895 Cr; PAT ₹17,312 Cr; ROCE withheld.", "NSE Bank XBRL"],
+  ["ICICIBANK", "Q2 FY27 consol NII ₹30,336 Cr; provisions ₹895 Cr; PAT ₹17,312 Cr; ROCE withheld.", "NSE Bank XBRL (17 Oct)"],
 ], { y: 1.82, w: 7.45, colW: [1.35, 4.6, 1.5], rowH: [0.34, 0.62, 0.62, 0.62, 0.62, 0.66], fontSize: 11.2, boldFirst: true, name: "Digest mockup" });
 
 card(s, 8.4, 1.48, 4.33, 4.15, { fill: C.tint, border: C.rule, name: "MCP payload box" });
@@ -76,14 +76,14 @@ T(s, "Opted-in user cohort · Approved read-only MCP / OAuth path · Zero creden
 table(s, [
   ["Metric", "Measurement method", "Proposed SLA target"],
   ["Numeric accuracy", "Sampled answers on real holdings checked against filings by your reviewers", ">=99.5% filing match; 0 unsupported numbers"],
-  ["Query latency", "p95 retrieval + synthesis latency logged per request (tiered by workflow)", "<1.5s p95 cached digests; <5.0s p95 live synthesis"],
+  ["Query latency", "Retrieval + synthesis latency logged per request (tiered by workflow)", "<1.5s p95 cached digests; <4.5s p50 / <8.0s p95 live synthesis"],
   ["Unit cost", "Measured inference + embedding cost per query at pilot & scale", "<₹1.00 / query (₹0.18–₹0.58 measured today)"],
   ["Security & privacy", "Zero user credential storage; least-privilege OAuth / MCP token scope", "Pass / fail per your security review"],
   ["User retention", "Weekly repeat usage of opted-in cohort vs control group", ">=30% W4 repeat engagement"],
 ], { y: 1.8, colW: [2.3, 5.7, 4.13], rowH: [0.36, 0.62, 0.54, 0.54, 0.62, 0.54], fontSize: 12.5, boldFirst: true, name: "Pilot SLA table" });
 T(s, lead("Commercial path if SLAs pass: ", "tiered per-active-user licence (₹15 -> ₹10 -> ₹6/user/mo) or usage pricing. If not, we conclude cleanly with shared learnings."), MX, 5.45, CW, 0.55, { fontSize: 13.5, name: "After pilot" });
 src(s, "Proposed pilot targets. No live Kite agreement or commercial contract exists today.");
-s.addNotes("Instead of vague placeholders, we propose tiered engineering SLAs matched to measured telemetry: >=99.5% numeric accuracy, <1.5s p95 cached holding digests, <5.0s p95 live synthesis, <₹1.00/query and zero credential storage.");
+s.addNotes("Instead of vague placeholders, we propose tiered engineering SLAs matched to measured telemetry: >=99.5% numeric accuracy, <1.5s p95 cached digests, <4.5s p50 / <8.0s p95 live synthesis, <₹1.00/query and zero credential storage.");
 
 // ---------------------------------------------------------------- 6 Next Step
 s = page();
@@ -95,7 +95,7 @@ T(s, [
   { text: "Live demo of XBRL repair, deterministic finance kernel and post-LLM claim verification", options: { bullet: { indent: 12 } } },
 ], MX, 1.65, CW, 2.2, { fontSize: 15, paraSpaceAfter: 10, name: "Questions" });
 rule(s, MX, 4.1, CW);
-T(s, "Separately, Anvest is raising a $500K Pre-Seed round ($3.5M cap). This technical pilot does not depend on it, and Rainmatter can evaluate the equity track independently.", MX, 4.3, 11.2, 0.9, { fontSize: 14, lineSpacingMultiple: 1.15, name: "Round note" });
+T(s, "Separately, Anvest is raising its initial institutional equity round. This technical pilot does not depend on it, and Rainmatter can evaluate equity independently.", MX, 4.3, 11.2, 0.9, { fontSize: 14, lineSpacingMultiple: 1.15, name: "Round note" });
 T(s, "Harsh Bhardwaj  |  harsh@anvest.in  |  anvest.in", MX, 5.5, CW, 0.35, { fontSize: 14.5, bold: true, color: C.violet, name: "Contact" });
 s.addNotes("Happy to run a 30-minute technical walkthrough with your engineering team; commercial pilot and Rainmatter investment discussions remain cleanly separated.");
 

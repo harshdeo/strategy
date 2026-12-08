@@ -9,9 +9,9 @@ for(const [name,rows] of Object.entries(data)){
  if(name==='Read me'){
   const r=sheet.getRange('A1:A6');r.format.columnWidthPx=1000;r.format.wrapText=true;r.format.rowHeightPx=48;
  } else if(name==='Assumptions'){
-  sheet.getRange(`B2:E${rows.length}`).format.wrapText=true;
-  sheet.getRange(`B1:E${rows.length}`).format.columnWidthPx=320;
-  sheet.getRange(`A1:E${rows.length}`).format.autofitRows();
+  sheet.getRange(`B2:F${rows.length}`).format.wrapText=true;
+  sheet.getRange(`B1:F${rows.length}`).format.columnWidthPx=320;
+  sheet.getRange(`A1:F${rows.length}`).format.autofitRows();
  } else {
   sheet.getRange(`B2:T${rows.length}`).setNumberFormat('#,##0;(#,##0);–');
   sheet.getRange('B1:T1').format.columnWidthPx=125;

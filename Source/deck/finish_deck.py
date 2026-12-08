@@ -139,7 +139,7 @@ def main(path, title, subject):
         model = json.load(open(HERE / "model.json"))
         slides = list(prs.slides)
         has = lambda s, t: any(sh.has_text_frame and sh.text_frame.text.startswith(t) for sh in s.shapes)
-        traction = next(s for s in slides if has(s, "6× account growth"))
+        traction = next(s for s in slides if has(s, "5× account growth") or has(s, "6× account growth"))
         scen = next(s for s in slides if has(s, "Appendix A2."))
         traction_chart(traction, snap)
         scenario_chart(scen, model)

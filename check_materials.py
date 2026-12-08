@@ -20,9 +20,12 @@ from operating_model import key_figures  # noqa: E402
 
 IM = HERE / "Investor_Materials"
 SEED_PPTX, SEED_PDF = IM / "Anvest_PreSeed_Deck.pptx", IM / "Anvest_PreSeed_Deck.pdf"
+TRACKB_PPTX, TRACKB_PDF = IM / "Anvest_Seed_TrackB_Deck.pptx", IM / "Anvest_Seed_TrackB_Deck.pdf"
 PARTNER_PPTX, PARTNER_PDF = IM / "Anvest_Strategic_Integration_Deck.pptx", IM / "Anvest_Strategic_Integration_Deck.pdf"
 ONEPAGER, MEMO = IM / "Anvest_OnePager.pdf", IM / "Anvest_Data_Provenance_Memo.pdf"
 EMAILS = HERE / "Outreach" / "Anvest_Outreach_Emails.md"
+PLAYBOOK = HERE / "Outreach" / "OUTREACH_PLAYBOOK.md"
+CRIB = HERE / "Internal_Strategy" / "DEMO_AND_OBJECTION_CRIB_SHEET.md"
 FUNDING, TARGETING = HERE / "Internal_Strategy" / "FUNDING_PLAN.md", HERE / "Internal_Strategy" / "INVESTOR_TARGETING_PLAN.md"
 
 # Figures from earlier drafts that must not reappear in anything an investor sees.
@@ -34,7 +37,9 @@ STALE = ["₹8.3 L", "₹8.29", "₹51.8", "₹52 Cr", "₹50 Cr+", "₹14.5", "
          "ILLUSTRATIVE", "Illustrative example", "~17K", "~17,000", "17,300", "15,718", "~100", "5,405",
          "6,137 stock pages with AI profiles", "2.89M", "Only Anvest", "zero-CAC", "Zero-CAC", "6.16M", "team workspaces planned", "Product capability (live today)", "₹13 Cr",
          "Version 1 Nov 2026", "Version 8 Dec 2026", "Key v3 Summary", "Six reasons to pass", "₹23.1 Cr", "₹23 crore", "$700K",
-         "Full-time from first close", "M42 break-even", "Runway reserve"]
+         "Full-time from first close", "M42 break-even", "Runway reserve",
+         "184 accounts", "182 external", "6x since Oct", "6× since Oct", "$50M–$100M+", "$50M-$100M+", "$100M+",
+         "if unraised", "df8e0b9", "operating_model.py"]
 STALE.append("Anvest · Confidential · 20 Oct 2026")
 # Speaker notes travel with every .pptx: nothing internal may sit in them.
 NOTES_FORBIDDEN = re.compile(r"\.py\b|\.md\b|Internal_Strategy|Financial_Models|VERIFY|[Vv]erify before|TODO|"
@@ -136,31 +141,42 @@ def check_outreach(k, failures):
 def main():
     k = key_figures()
     f, t, x, mk = k["first_close"], k["target"], k["maximum"], k["market"]
+    snap = json.loads((HERE / "Source/product_metrics_snapshot_20261208.json").read_text())
+    reg_str = str(snap["users_and_usage"]["registered"])
+    res_rows_str = str(snap["users_and_usage"]["workflows"]["research"]["external_rows"])
+    passages_str = f"{snap['qdrant_corporate_announcements']['passages_exact']:,}".replace(",", ",")
+    sb = k["seed_track_b"]
     expected = {
         "$500K month-15 ARR": inr(t["arr_cr"]),
         "$400K month-15 ARR": inr(f["arr_cr"]),
         "$750K month-15 ARR": inr(x["arr_cr"]),
+        "$1.5M month-15 ARR": inr(sb["arr_cr"]),
         "$500K Desk teams": str(t["teams"]),
         "$500K break-even": f"month {t['breakeven_month']}",
         "TAM": f"${mk['tam_usd_b']}B",
         "SAM": f"${mk['sam_usd_m']}M",
     }
     failures = []
-    for pdf in (SEED_PDF, PARTNER_PDF, ONEPAGER, MEMO):
+    for pdf in (SEED_PDF, TRACKB_PDF, PARTNER_PDF, ONEPAGER, MEMO):
         if not pdf.exists():
             failures.append(f"{pdf.name} is missing: export it before sending")
     if failures:
         print("FAIL"); [print("  -", m) for m in failures]; sys.exit(1)
     texts = {
         "seed deck .pptx": pptx_text(SEED_PPTX), "seed deck .pdf": pdf_text(SEED_PDF),
+        "trackb deck .pptx": pptx_text(TRACKB_PPTX), "trackb deck .pdf": pdf_text(TRACKB_PDF),
         "partner deck .pptx": pptx_text(PARTNER_PPTX), "partner deck .pdf": pdf_text(PARTNER_PDF),
         "one-pager": pdf_text(ONEPAGER), "memo": pdf_text(MEMO),
         "outreach emails": squash(EMAILS.read_text()),
+        "OUTREACH_PLAYBOOK.md": squash(PLAYBOOK.read_text()),
+        "DEMO_AND_OBJECTION_CRIB_SHEET.md": squash(CRIB.read_text()),
         "FUNDING_PLAN.md": squash(FUNDING.read_text()), "INVESTOR_TARGETING_PLAN.md": squash(TARGETING.read_text()),
     }
     needs = {
         "seed deck .pptx": ["$500K month-15 ARR", "$400K month-15 ARR", "$750K month-15 ARR", "$500K Desk teams", "TAM", "SAM"],
         "seed deck .pdf": ["$500K month-15 ARR", "$400K month-15 ARR", "$750K month-15 ARR", "$500K Desk teams", "TAM", "SAM"],
+        "trackb deck .pptx": ["$500K month-15 ARR", "$750K month-15 ARR", "$1.5M month-15 ARR", "TAM", "SAM"],
+        "trackb deck .pdf": ["$500K month-15 ARR", "$750K month-15 ARR", "$1.5M month-15 ARR", "TAM", "SAM"],
         "one-pager": ["$500K month-15 ARR", "TAM", "SAM"],
         "FUNDING_PLAN.md": ["$500K month-15 ARR", "$400K month-15 ARR", "$750K month-15 ARR", "$500K Desk teams"],
         "INVESTOR_TARGETING_PLAN.md": ["$500K month-15 ARR", "$400K month-15 ARR", "$750K month-15 ARR", "SAM"],
@@ -169,32 +185,37 @@ def main():
         for key in keys:
             if expected[key] not in texts[doc]:
                 failures.append(f"{doc}: missing {key} ({expected[key]})")
-    for doc in ("seed deck .pptx", "seed deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo", "outreach emails"):
+    for doc in ("seed deck .pptx", "seed deck .pdf", "trackb deck .pptx", "trackb deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo", "outreach emails"):
         for s in STALE:
             if s in texts[doc]:
                 failures.append(f"{doc}: stale or unsupported text '{s}'")
-    for doc, pptx in (("seed deck notes", SEED_PPTX), ("partner deck notes", PARTNER_PPTX)):
+    for doc in ("trackb deck .pptx", "trackb deck .pdf", "partner deck .pptx", "partner deck .pdf"):
+        if "$3.5M" in texts[doc]:
+            failures.append(f"{doc}: contains Track A valuation cap anchor '$3.5M'")
+    for doc, pptx in (("seed deck notes", SEED_PPTX), ("trackb deck notes", TRACKB_PPTX), ("partner deck notes", PARTNER_PPTX)):
         for m in sorted(set(NOTES_FORBIDDEN.findall(notes_text(pptx)))):
             failures.append(f"{doc}: internal or unsupported text '{m}'")
+    if "$3.5M" in notes_text(TRACKB_PPTX):
+        failures.append("trackb deck notes: contains Track A valuation cap anchor '$3.5M'")
     # Dated production evidence and source-audit scope must survive every export.
-    for doc in ("seed deck .pptx", "seed deck .pdf"):
-        for claim in ("50/50", "184", "690", "5,650"):
+    for doc in ("seed deck .pptx", "seed deck .pdf", "trackb deck .pptx", "trackb deck .pdf"):
+        for claim in ("50/50", reg_str, res_rows_str, "5,650"):
             if claim not in texts[doc]:
                 failures.append(f"{doc}: missing scoped traction evidence {claim!r}")
-    for claim in ("50/50", "184", "690", "5,650"):
+    for claim in ("50/50", reg_str, res_rows_str, "5,650"):
         if claim not in texts["one-pager"]:
             failures.append(f"one-pager: missing scoped traction evidence {claim!r}")
-    for doc in ("seed deck .pptx", "seed deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo"):
+    for doc in ("seed deck .pptx", "seed deck .pdf", "trackb deck .pptx", "trackb deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo"):
         if re.search(r"\br[1-9]\d*\b", texts[doc]):
             failures.append(f"{doc}: internal draft label leaked")
-    for doc in ("seed deck .pptx", "seed deck .pdf"):
+    for doc in ("seed deck .pptx", "seed deck .pdf", "trackb deck .pptx", "trackb deck .pdf"):
         y5_cr = f"₹{k['scenario_arr_cr']['Y5']}"
         for claim in (f"₹{k['scenario_y5_core_cr']}", f"₹{k['scenario_y5_conditional_cr']}", y5_cr):
             if claim not in texts[doc]: failures.append(f"{doc}: missing reconciliation {claim!r}")
     for doc in ("memo",):
-        for claim in ("68,34,487", "6,58,328"):
+        for claim in ("68,53,872", "6,59,067"):
             if claim not in texts[doc]: failures.append(f"{doc}: missing dated corpus count {claim!r}")
-    for doc in ("seed deck .pptx", "seed deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo", "outreach emails"):
+    for doc in ("seed deck .pptx", "seed deck .pdf", "trackb deck .pptx", "trackb deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo", "outreach emails"):
         unsupported = ["1.35M", "1,734", "5,591", "198%", "76% desktop", "34% login", "276 /login", "Ex-Senior", "sub-3s", "Sub-3s", "zero-PII", "Zero-PII",
                        "top decile", "100% extraction", "100% citation"]
         if doc != "memo" and doc != "outreach emails":
@@ -202,23 +223,24 @@ def main():
         for claim in unsupported:
             if claim in texts[doc] and not (doc == "outreach emails" and claim in ("198%", "76% desktop", "34% login", "25.47")):
                 failures.append(f"{doc}: unsupported or stale claim {claim!r}")
-    uses = t["use_of_funds_usd_k"]
-    target_k = k["round_terms"]["target_raise_usd"] / 1000
-    for doc in ("seed deck .pptx", "seed deck .pdf"):
+    for doc, case in (("seed deck .pptx", t), ("seed deck .pdf", t), ("trackb deck .pptx", sb), ("trackb deck .pdf", sb)):
+        uses = case["use_of_funds_usd_k"]
+        raise_k = case["raise_usd_k"]
         for key in ("team", "compliance_infra", "growth_founder", "reserve_runway"):
-            pct = round(uses[key] / target_k * 100)
+            pct = round(uses[key] / raise_k * 100)
             if f"${uses[key]}K" not in texts[doc] or f"{pct}%" not in texts[doc]:
-                failures.append(f"{doc}: use-of-funds {key} amount/share does not reconcile with operating model")
-    for label, pdf, expected_pages in (("seed deck", SEED_PDF, 17), ("partner deck", PARTNER_PDF, 6),
+                failures.append(f"{doc}: use-of-funds {key} (${uses[key]}K / {pct}%) does not reconcile with operating model")
+    for label, pdf, expected_pages in (("seed deck", SEED_PDF, 17), ("trackb deck", TRACKB_PDF, 17), ("partner deck", PARTNER_PDF, 6),
                                        ("one-pager", ONEPAGER, 1)):
         pages = len(fitz.open(pdf))
         if pages != expected_pages:
             failures.append(f"{label}: expected {expected_pages} pages, found {pages}")
-    style_doc_set = {d: texts[d] for d in ("seed deck .pdf", "partner deck .pdf", "one-pager", "memo", "outreach emails")}
+    style_doc_set = {d: texts[d] for d in ("seed deck .pdf", "trackb deck .pdf", "partner deck .pdf", "one-pager", "memo", "outreach emails", "OUTREACH_PLAYBOOK.md", "INVESTOR_TARGETING_PLAN.md", "DEMO_AND_OBJECTION_CRIB_SHEET.md")}
     style_doc_set["seed deck notes"] = notes_text(SEED_PPTX)
+    style_doc_set["trackb deck notes"] = notes_text(TRACKB_PPTX)
     style_doc_set["partner deck notes"] = notes_text(PARTNER_PPTX)
     failures += audit_style(style_doc_set)
-    for label, pdf in (("seed deck", SEED_PDF), ("partner deck", PARTNER_PDF), ("one-pager", ONEPAGER), ("memo", MEMO)):
+    for label, pdf in (("seed deck", SEED_PDF), ("trackb deck", TRACKB_PDF), ("partner deck", PARTNER_PDF), ("one-pager", ONEPAGER), ("memo", MEMO)):
         meta = fitz.open(pdf).metadata
         if "Headless" in (meta.get("creator") or "") or not (meta.get("author") or "").startswith("Harsh") or meta.get("title") in ("", "seed", "partner"):
             failures.append(f"{label}: PDF properties not set ({meta.get('title')!r}, {meta.get('author')!r}, {meta.get('creator')!r})")
@@ -243,11 +265,11 @@ def main():
                 failures.append(f"Workbook scenario month {r.m}: stale cost/cash in column {col}")
     wb.close()
     versions = {doc: set(VERSION_RX.findall(texts[doc])) for doc in
-                ("seed deck .pptx", "seed deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo")}
+                ("seed deck .pptx", "seed deck .pdf", "trackb deck .pptx", "trackb deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo")}
     labels = set().union(*versions.values())
     if len(labels) != 1 or any(len(v) != 1 for v in versions.values()):
         failures.append(f"date labels disagree or are missing: {versions}")
-    for pptx, pdf in ((SEED_PPTX, SEED_PDF), (PARTNER_PPTX, PARTNER_PDF)):
+    for pptx, pdf in ((SEED_PPTX, SEED_PDF), (TRACKB_PPTX, TRACKB_PDF), (PARTNER_PPTX, PARTNER_PDF)):
         if pdf.stat().st_mtime + 1 < pptx.stat().st_mtime:
             failures.append(f"{pdf.name} is older than {pptx.name}: re-export the PDF")
     label = next(iter(labels)) if len(labels) == 1 else "?"

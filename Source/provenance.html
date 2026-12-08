@@ -37,16 +37,16 @@
 <body>
   <div class="brand">Anvest</div>
   <h1>Data provenance, AI architecture and methodology</h1>
-  <div class="meta">Anvest Fintech Private Limited. Prepared for technical and regulatory diligence. Production evidence snapshot: 8 Dec 2026.</div>
+  <div class="meta">Anvest (incorporation &amp; IP diligence packet prepared for close). Technical and regulatory diligence. Production snapshot: 8 Dec 2026.</div>
 
   <p class="lead">Anvest puts verified institutional-quality filing intelligence in plain language for Indian analysts and investors. Every number traces to statutory filings, arithmetic executes in deterministic Python code, and AI outputs undergo post-generation numeric verification.</p>
 
   <section>
   <h2>1. Data sources &amp; warehouse coverage (8 Dec 2026)</h2>
   <ul>
-    <li><strong>Statutory filings &amp; XBRL:</strong> NSE/BSE financial results, annual reports, shareholding patterns and announcements (29,60,185 rows; 68,34,487 Qdrant passages across 6,58,328 document IDs and 6,105 tickers).</li>
-    <li><strong>Multi-asset coverage:</strong> 6,409 active symbols (6,127 dashboard stocks, 5,695 screener universe, 6,163 AI company profiles, 4,419 sitemap stock pages), 5,324 mutual fund schemes (19,615 share classes), 6,201 bonds and 448 IPOs.</li>
-    <li><strong>Scanned PDF &amp; price hygiene:</strong> EOD prices current through 7 Dec 2026; scanned statutory PDFs undergo render-mode and font trust gating before ingestion. Historical gaps (~4,500 company-years) are withheld rather than estimated.</li>
+    <li><strong>Statutory filings &amp; XBRL:</strong> NSE/BSE financial results, annual reports, shareholding patterns and announcements (29,61,732 rows; 68,53,872 Qdrant passages across 6,59,067 document IDs and 6,105 tickers).</li>
+    <li><strong>Multi-asset coverage:</strong> 6,401 active symbols (6,120 dashboard stocks, 5,686 screener universe, 6,165 AI company profiles, 4,419 sitemap stock pages), 5,324 mutual fund schemes (19,615 share classes), 6,225 bonds and 449 IPOs.</li>
+    <li><strong>Scanned PDF &amp; price hygiene:</strong> EOD prices &amp; Q2 FY27 filings current through 8 Dec 2026; scanned statutory PDFs undergo render-mode and font trust gating before ingestion. Historical gaps (~4,500 company-years) are withheld rather than estimated.</li>
   </ul>
   </section>
 
@@ -67,8 +67,8 @@
   <table>
     <tr><th style="width:27%">Product layer</th><th style="width:28%">Primary document / source</th><th>Deterministic engine &amp; integrity controls</th></tr>
     <tr><td>Mutual Funds (5,324 / 19,615)</td><td>AMFI daily NAV feeds &amp; scheme docs</td><td>Deterministic CAGR, rolling return, Sharpe and expense-ratio math in Python; direct vs regular plans separated at warehouse level.</td></tr>
-    <tr><td>Bonds &amp; G-Secs (6,201)</td><td>RBI G-Sec benchmarks &amp; issuer docs</td><td>Code-driven YTM, accrued interest and after-tax yield math; missing price or YTM fields withheld cleanly rather than interpolated.</td></tr>
-    <tr><td>IPO Intelligence (448 IPOs)</td><td>SEBI DRHP/RHP &amp; exchange feeds</td><td>Structured issue timelines, price bands, lot sizes and category subscription ratios linked directly to official prospectus filings.</td></tr>
+    <tr><td>Bonds &amp; G-Secs (6,225)</td><td>RBI G-Sec benchmarks &amp; issuer docs</td><td>Code-driven YTM, accrued interest and after-tax yield math; missing price or YTM fields withheld cleanly rather than interpolated.</td></tr>
+    <tr><td>IPO Intelligence (449 IPOs)</td><td>SEBI DRHP/RHP &amp; exchange feeds</td><td>Structured issue timelines, price bands, lot sizes and category subscription ratios linked directly to official prospectus filings.</td></tr>
     <tr><td>AI Screener &amp; Backtest Engine</td><td>Repaired fundamentals + EOD prices</td><td>Natural-language rules compile to inspectable, user-editable filters. 5Y chunked backtests enforce ₹20 brokerage, STT, stamp duty &amp; slippage.</td></tr>
     <tr><td>Portfolio Simulator &amp; Planners</td><td>User cash flows &amp; scenario inputs</td><td>Pure deterministic cash-flow and stress-scenario arithmetic in Python; names no securities, generates no advice and surfaces all assumptions.</td></tr>
   </table>
@@ -98,9 +98,9 @@
   <h3>4B. AI Pipeline Grounding, Routing &amp; Safety Evaluations (Pre-Cutover Baselines)</h3>
   <table>
     <tr><th style="width:24%">Eval Suite</th><th style="width:14%">Date</th><th style="width:23%">Accuracy &amp; safety</th><th>Failure / abstention breakdown &amp; next gate</th></tr>
-    <tr><td>Route qualification eval</td><td>19 Nov 2026</td><td>55/69 rubric (0 wrong); 10/10 explain</td><td>21 pinned-evidence packets: mid-tier Gemini Flash scored 36/50 (72%) across research lanes vs 49/69 frontier at 3–4× lower cost (₹0.20–₹0.58/ans). Remaining 14 mid points were strict completeness / unverified-claim drops (0 wrong numbers).</td></tr>
+    <tr><td>Route qualification eval</td><td>19 Nov 2026</td><td>55/69 full-stack rubric (0 wrong); 10/10 explain</td><td>Across 21 pinned-evidence packets, mid-tier Gemini Flash scored 36/50 (72%) on research lanes vs 49/69 frontier baseline at 3–4× lower cost; full-stack combined score 55/69 with 0 fabricated numbers.</td></tr>
     <tr><td>Household &amp; portfolio eval</td><td>19 Nov 2026</td><td>8/8 passes (18/18 checks)</td><td>4/4 wealth planning + 4/4 personal portfolio cases; 0 wrong figures, total eval cost ₹3.97.</td></tr>
-    <tr><td>Golden 50 dev eval</td><td>1 Nov 2026</td><td>24/50 pass (9/9 traps + 7/7 ratio + 8/9 named XBRL)</td><td>Exact 50-slot split (24 pass / 26 non-pass): 24 passes = 9/9 refusal &amp; coverage traps (G41–G48, G50) + 7/7 sector-ratio guardrails (G31–32, G34–35, G37–38, G40) + 8/9 answered named-company XBRL cases. 26 non-passes = 8 unnamed-company queries (asked for company), 8 partial-scope answers (unstored bank KPIs/3Y rules), 5 unstored-data abstentions, 1 unconfirmed SBI date, 1 G49 policy prompt, 2 pre-cutover routing misses &amp; 1 0.07pp Wipro PAT-basis delta (fixed Dec audit).</td></tr>
+    <tr><td>Golden 50 dev eval</td><td>1 Nov 2026</td><td>24/50 PASS, 26/50 FAIL (one-reviewer dev run)</td><td>Mac warehouse dev check (9/9 traps, 7/7 sector ratios, 8/9 named XBRL). 26 eval-labeled failures: 8 scope_incomplete, 8 needs_company, 5 declined_data (filings expected to hold figure), 1 wrong_figure (G06: Wipro prior-yr net margin 13.73% vs 13.80% on stored PAT basis), 1 unconfirmed_absence (G12), 1 generic_prose (G15), 1 wrong_subject (G22), 1 boundary_policy (G49).</td></tr>
     <tr><td>Public sealed benchmark</td><td>Target M6</td><td>Funded Pre-Seed gate</td><td>Re-run live post-cutover intelligence build and publish an independently graded 50-question Indian financial AI benchmark spanning equities, MFs, bonds &amp; refusals.</td></tr>
   </table>
   <div class="callout"><strong>Fail-Closed Over Guessing:</strong> In regulated Indian finance, inventing an unverified figure destroys trust immediately. Anvest's claim-ledger verifier abstains or strips unsupported clauses rather than guessing, yielding 0 factual errors across Nov 19 route and household evaluations while strict completeness expands with concall transcripts and PDF anchors in M1–M12.</div>
@@ -111,17 +111,17 @@
   <table>
     <tr><th style="width:27%">Control area</th><th>Technical &amp; regulatory implementation</th></tr>
     <tr><td>Advice &amp; jailbreak defense</td><td>Deterministic intent classifier + system policy + post-LLM numeric claim-ledger stripping block buy/sell/hold calls, price targets, forecasts and portfolio recommendations (verified on adversarial prompts G43–G48 &amp; G50).</td></tr>
-    <tr><td>SEBI RA &amp; retail algos</td><td>SEBI RA registration is funded this round (targeted Month 6) alongside legal counsel review. Backtests and paper trading remain educational simulations; live baskets wait on RA registration and exchange empanelment.</td></tr>
+    <tr><td>SEBI RA &amp; retail algos</td><td>SEBI (Research Analysts) (Third Amendment) Regulations, 2024 (SEBI/LAD-NRO/GN/2024/220) and SEBI (Investment Advisers) (Second Amendment) Regulations, 2024 (SEBI/LAD-NRO/GN/2024/219), notified 16 Dec 2024, make registered entities liable for AI outputs. RA registration is funded this round (targeted Month 6); backtests remain simulations until approvals clear.</td></tr>
   </table>
   </section>
 
   <section>
-  <h2>6. Itemized licensing, SEBI &amp; cloud allocation ($100K) + portability</h2>
+  <h2>6. M1–18 compliance, data &amp; cloud allocation ($85K derived; $100K budget ceiling) + portability</h2>
   <table>
     <tr><th style="width:28%">Allocation / Workstream</th><th style="width:14%">Budget</th><th>Scope &amp; execution plan</th></tr>
-    <tr><td>Commercial NSE/BSE data licence</td><td>$40K</td><td>Public filing indexing is separated from commercial EOD/delayed price redistribution licences secured prior to paywall activation.</td></tr>
-    <tr><td>SEBI RA registration &amp; counsel</td><td>$25K</td><td>Securities counsel non-advisory memo, RA application/net-worth compliance, IP &amp; terms review.</td></tr>
-    <tr><td>Cloud migration &amp; AI serving</td><td>$35K</td><td>Containerized FastAPI/Postgres/Qdrant stack runs on M1 Max pre-revenue (~₹0 fixed burn) and migrates to AWS/GCP Mumbai (~$500–$800/mo at 10K MAU) post-close.</td></tr>
+    <tr><td>Commercial NSE/BSE data licence</td><td>$35K M1–18</td><td>Public filing indexing is separated from commercial EOD/delayed price redistribution licences secured prior to paywall activation.</td></tr>
+    <tr><td>SEBI RA registration &amp; counsel</td><td>$18K M1–18</td><td>Securities counsel non-advisory memo, RA application/net-worth compliance, IP &amp; terms review.</td></tr>
+    <tr><td>Cloud migration &amp; AI serving</td><td>$32K M1–18</td><td>Containerized FastAPI/Postgres/Qdrant stack runs on M1 Max pre-revenue (~₹0 fixed burn) and migrates to AWS/GCP Mumbai (~$500–$800/mo at 10K MAU) post-close.</td></tr>
     <tr><td>Month-6 diligence roadmap</td><td>Included</td><td>Publish independently graded sealed 50-question benchmark on live build, ship page-level PDF citation anchors and concall transcripts.</td></tr>
   </table>
   </section>

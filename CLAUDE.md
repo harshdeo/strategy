@@ -29,7 +29,7 @@ Before you finish, remove scratch you created (worktrees, exports, throwaway dat
 1. **One source of figures.** Change numbers in `operating_model.py`, then regenerate the materials. Never type a figure into a deck by hand. `check_materials.py` fails on mismatches and on stale figures from earlier drafts (its `STALE` list).
 2. **Evidence before claims.** Product and data claims come from the read-only audits in `Source/`. `audit_metrics.py` reads production aggregates over IAP with a read-only transaction. Never replace a cited historical result with a new run. Write a new dated output instead.
 3. **Nothing internal leaves.** Send PDFs, not `.pptx` files. Speaker notes must not mention files, internal folders or open checks (`check_materials.py` enforces this). The tracker, internal strategy and models stay internal, except that the workbook may go into a data room.
-4. **One version label.** Every material carries the same date label (currently `1 Nov 2026`, checked by `VERSION_RX`). Update it everywhere or nowhere.
+4. **One version label.** Every material carries the same date label (currently `8 Dec 2026`, checked by `VERSION_RX`). Update it everywhere or nowhere.
 5. **Archive is never sent** and does not reflect current figures.
 6. **Engineering fixes happen in the product repos.** The bug backlog records issues; code changes go to `market-ui`, `query-api`, `broker-portfolio` or `data-platform` under their own guides.
 

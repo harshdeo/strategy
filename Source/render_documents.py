@@ -19,7 +19,7 @@ total = sum(mix.values())
 share = lambda v: round(v / (rt["target_raise_usd"] / 1000) * 100)
 
 snap = json.loads((HERE / "product_metrics_snapshot_20261208.json").read_text())
-us, cov = snap["users_and_usage"], snap["coverage"]
+us, cov, qd, ann = snap["users_and_usage"], snap["coverage"], snap["qdrant_corporate_announcements"], snap["announcements"]
 act_pct = round(us["activated_external"] / us["external"] * 100)
 res = us["workflows"]["research"]
 rep_pct = round(res["external_repeat_users"] / res["external_users"] * 100)
@@ -39,13 +39,19 @@ tok = {
     "REGISTERED_ACCTS": us["registered"],
     "EXTERNAL_ACCTS": us["external"],
     "ACTIVATED_EXTERNAL": us["activated_external"],
+    "RETAINED_2W": us["retained_external_2plus_weeks"],
+    "DISPOSABLE_EXCLUDED": us["disposable_excluded"],
     "ACTIVATION_PCT": act_pct,
     "RESEARCH_USERS": res["external_users"],
     "RESEARCH_ROWS": res["external_rows"],
     "REPEAT_PCT": f"{rep_pct}%",
+    "PASSAGES_M": f"{qd['passages_exact'] / 1e6:.2f}M",
+    "ANN_M": f"{ann['total_rows'] / 1e6:.2f}M",
+    "T_CASHOUT": t["cash_out_month"],
+    "T_BE": t["breakeven_month"],
     "TAM_USD_B": mk["tam_usd_b"], "SAM_USD_M": mk["sam_usd_m"], "SEBI_FIRMS": f"{mk['sebi_firms']:,}",
     "SAM_RETAIL_CR": f"{mk['sam_retail_cr']:,}", "SAM_PRO_CR": mk["sam_pro_cr"], "SAM_PRO_SEATS": f"{mk['initial_professional_seats']:,}",
-    "T_ARR": inr(t["arr_cr"]), "T_TEAMS": t["teams"], "T_SEATS": t["seats"], "T_BE": t["breakeven_month"], "X_ARR": inr(x["arr_cr"]),
+    "T_ARR": inr(t["arr_cr"]), "T_ARR_M18": inr(t["arr_m18_cr"]), "T_TEAMS": t["teams"], "T_TEAMS_M18": t["teams_m18"], "T_SEATS": t["seats"], "X_ARR": inr(x["arr_cr"]),
     "Y5_ARR": inr(k["scenario_arr_cr"]["Y5"]), "Y5_USD_M": k["scenario_y5_usd_m"],
     "FX": f"{k['fx']:g}", "U_TEAM": u["team"], "U_COMP": u["compliance_infra"], "U_GROW": u["growth_founder"], "U_RES": u["reserve_runway"],
     "U_TEAM_SHARE": share(u["team"]), "U_COMP_SHARE": share(u["compliance_infra"]), "U_GROW_SHARE": share(u["growth_founder"]), "U_RES_SHARE": share(u["reserve_runway"]),
