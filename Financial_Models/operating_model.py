@@ -433,6 +433,33 @@ def write_xlsx(path=None):
         str(root / "strategy/Source/update_workbook.mjs"),str(data),str(output)],check=True)
     from openpyxl import load_workbook
     wb = load_workbook(output)
+    ws_readme = wb["Read me"]
+    k = key_figures()
+    kt, km, kr = k["target"], k["market"], k["round_terms"]
+    ku = kt["use_of_funds_usd_k"]
+    summary_rows = [
+        [],
+        ["Key v3 Summary (Target $500K)", "Value", "Notes"],
+        ["Planning FX", f"₹{k['fx']:g}/$", "Spot USD/INR on 8 Dec 2026 (~92.69)"],
+        ["Headline Ask / Post-Money Cap", f"${kt['raise_usd_k']}K Pre-Seed / ${kr['post_money_cap_usd'] / 1e6:g}M", "First close $400K / room to $750K in separate sheets"],
+        ["UoF: Team (45%)", f"${ku['team']}K", "Founder + Growth Lead, Data Eng, Full-Stack/Quant & Gated M9 Seller"],
+        ["UoF: Licensing, SEBI RA & Cloud (20%)", f"${ku['compliance_infra']}K", "$40K NSE/BSE data, $25K SEBI RA/counsel, $35K AWS/GCP Mumbai"],
+        ["UoF: Launch & GTM (20%)", f"${ku['growth_founder']}K", "Checkout launch, Desk pilots & organic conversion"],
+        ["UoF: Operating Buffer (15%)", f"${ku['reserve_runway']}K", "Extends runway past 24+ months without break-even label"],
+        ["Desk Net MRR / Team", "₹6,735", "3 seats/team x ₹2,245 net/seat after GST & launch discounts"],
+        ["Desk Incremental Software GM", f"{kt['incremental_desk_gm_pct']}%", "Per Desk seat (~₹0.75/query planned; ₹0.18–₹0.58 measured)"],
+        ["Blended Gross Margin (M15 / Y5)", f"{kt['gross_margin_pct']}% / {k['scenario_y5_gross_margin_pct']}%", "M15 includes fixed exchange data licence amortized early"],
+        ["Desk CAC / Payback", f"₹{kt['desk_cac_lakh']:.2f} L", f"{kt['desk_payback_months_revenue']} mo revenue / {kt['desk_payback_months_gm']} mo incremental GM (on 87% GM)"],
+        ["TAM / SAM (List Prices)", f"${km['tam_usd_b']}B / ${km['sam_usd_m']}M", f"₹{km['tam_cr']:,} Cr TAM / ₹{km['sam_cr']:,} Cr SAM"],
+        ["M15 Target ARR / Desk Teams", f"₹{round(kt['arr_cr'] * 100)} L / {kt['teams']} teams", f"{kt['seats']} Desk seats, {kt['partners']} partners, break-even M{kt['breakeven_month']}"],
+        ["M18 Institutional Seed Target", f"₹{kt['arr_m18_cr']} Cr / {kt['teams_m18']} teams", "Institutional Seed readiness milestone"],
+        ["Y5 Venture Scale Scenario", f"₹{k['scenario_arr_cr']['Y5']} Cr (${k['scenario_y5_usd_m']}M)", f"Core ₹{k['scenario_y5_core_cr']} Cr + Conditional ₹{k['scenario_y5_conditional_cr']} Cr"],
+    ]
+    for srow in summary_rows:
+        ws_readme.append(srow)
+    ws_readme.column_dimensions["A"].width = 36
+    ws_readme.column_dimensions["B"].width = 28
+    ws_readme.column_dimensions["C"].width = 62
     if "Sensitivity" in wb.sheetnames:
         del wb["Sensitivity"]
     ws = wb.create_sheet("Sensitivity")

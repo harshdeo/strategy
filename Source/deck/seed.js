@@ -91,23 +91,23 @@ s.addNotes("This data-repair layer is our core engineering barrier. Standard RAG
 
 // ---------------------------------------------------------------- 4 Product Part 1 (Workflow Depth)
 s = page();
-head(s, "Workflow depth: plain-English filing question -> AI screen -> 5-year costed backtest");
+head(s, "Three live workflows in one account: filing AI, natural-language screening & 5Y backtests");
 pic(s, "prod_ai.jpg", MX, 1.56, 3.88, 2.26, "Live filing-backed AI company profile on anvest.in");
 pic(s, "prod_screener.jpg", 4.72, 1.48, 3.88, 2.425, "Natural-language screener over 5,695+ stocks on anvest.in");
 pic(s, "prod_backtest.jpg", 8.84, 1.48, 3.88, 2.425, "5-year Indian-cost backtester and paper trading on anvest.in");
 [
-  ["1. Ask · Filing-Cited AI", "Document-Grounded Q&A", "Ask across 6.83M passages and 2.96M announcements; every ratio and claim ties back to statutory filings."],
-  ["2. Screen · Editable Rules", "Natural-Language Screener", `Plain-English prompts compile into transparent, editable rules across ${n(COV.screener_universe_mv)}+ listed stocks.`],
-  ["3. Validate · 5Y Indian Costs", "Costed Backtest & Paper Trade", "5Y daily history with ₹20 brokerage, STT, stamp duty & 0.10% slippage, flowing into paper trading."],
+  ["1. Research · Filing-Backed AI", "AI Profiles & Filing Q&A", "Filing-backed AI profiles (shown: RELIANCE) & conversational Q&A on anvest.in/research over 6.83M passages."],
+  ["2. Screen · Editable Rules", "Natural-Language Screener", `Plain-English prompts compile into editable rules across ${n(COV.screener_universe_mv)}+ stocks with 1-click Backtest handoff.`],
+  ["3. Validate · 5Y Indian Costs", "Costed Backtest & Paper Trade", "5Y daily backtests (shown: Blue Chip Pullback) with ₹20 brokerage, STT, stamp duty & 0.10% slippage."],
 ].forEach(([badge, title, detail], i) => {
   const x = MX + i * 4.12;
   card(s, x, 4.1, 3.88, 2.25, { fill: C.tint, border: C.hair, name: `Workflow step ${i + 1}` });
-  pill(s, badge, x + 0.2, 4.28, 2.35, 0.32, { fill: C.violetSoft, color: C.violet, fontSize: 10.5 });
+  pill(s, badge, x + 0.2, 4.28, 2.75, 0.32, { fill: C.violetSoft, color: C.violet, fontSize: 10.5 });
   T(s, title, x + 0.2, 4.7, 3.48, 0.38, { fontFace: SERIF, fontSize: 16.5, bold: true, color: C.ink });
-  T(s, detail, x + 0.2, 5.14, 3.48, 1.05, { fontSize: 13, color: C.body, lineSpacingMultiple: 1.18 });
+  T(s, detail, x + 0.2, 5.14, 3.48, 1.05, { fontSize: 12.8, color: C.body, lineSpacingMultiple: 1.18 });
 });
-src(s, "Live at anvest.in (light mode captures, 8 Dec 2026). Strict product guardrail: zero buy, sell or hold calls and zero target prices.");
-s.addNotes("Slide 4 shows end-to-end equity and strategy depth live today: filing-backed AI profiles and Q&A flow straight into editable screens and 5-year costed Indian backtests.");
+src(s, "Three independent live surfaces captured 8 Dec 2026 at anvest.in. Strict guardrail: zero buy, sell or hold calls and zero target prices.");
+s.addNotes("Slide 4 showcases three independent live workflows in one product: filing-backed AI profiles and conversational Q&A on anvest.in/research, natural-language stock screening across 5,695+ equities, and 5-year Indian-cost backtesting feeding into paper trading.");
 
 // ---------------------------------------------------------------- 5 Product Part 2 (Compound Multi-Asset & Wealth Platform)
 s = page();

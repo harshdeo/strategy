@@ -2,6 +2,8 @@
 
 **Internal · revised 8 Dec 2026. No emails sent or applications submitted.**
 
+**Distribution rule (PDF-only):** Send `.pdf` files (`Anvest_PreSeed_Deck.pdf`, `Anvest_OnePager.pdf`, `Anvest_Data_Provenance_Memo.pdf`, `Anvest_Strategic_Integration_Deck.pdf`) or DocSend links only; never email `.pptx` masters, because external devices without `Noto Sans` / `Noto Serif` installed substitute system fonts and alter box padding or `₹` spacing.
+
 Start with high-conviction pre-seed and AI/fintech funds in measured batches so feedback sharpens every subsequent pitch. Do not broadcast to all 77 tracker rows: networks, later-stage funds, unverified routes and operator angels require tailored warm introductions or staging.
 
 ## Execution sequence (December 2026 – January 2027)
