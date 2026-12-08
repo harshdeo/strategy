@@ -6,7 +6,7 @@
 
 | Folder | Purpose | Contents |
 |---|---|---|
-| [Investor_Materials](Investor_Materials/) | Presenting the company and supporting diligence | Seed deck and partner deck (editable `.pptx` and send-ready `.pdf`), one-pager and provenance memo |
+| [Investor_Materials](Investor_Materials/) | Presenting the company and supporting diligence | Pre-Seed deck and partner deck (editable `.pptx` and send-ready `.pdf`), one-pager and provenance memo |
 | [Outreach](Outreach/) | Preparing messages and tracking conversations | Verified contact register, practical playbook, personalized drafts and investor tracker |
 | [Internal_Strategy](Internal_Strategy/) | Deciding what to fund, sell and prioritise | Pitch review, funding plan, GTM plan, investor targeting/Q&A and broker/data strategy |
 | [Financial_Models](Financial_Models/) | Revenue, cost and runway | Monthly operating model (`.py` plus a generated `.xlsx`) and the dated pricing and unit-economics reference |
@@ -21,7 +21,7 @@
 |---|---|
 | [Pre-Seed deck](Investor_Materials/Anvest_PreSeed_Deck.pptx) ([PDF](Investor_Materials/Anvest_PreSeed_Deck.pdf)) | Pre-Seed pitch: opening page, 13 core slides and 4 appendix slides, with speaker notes. |
 | [Strategic integration deck](Investor_Materials/Anvest_Strategic_Integration_Deck.pptx) ([PDF](Investor_Materials/Anvest_Strategic_Integration_Deck.pdf)) | Six-slide proposal for a small, approved, read-only Kite MCP pilot, written for Zerodha. No integration exists. Rewrite the ecosystem page for any other broker. |
-| [One-pager](Investor_Materials/Anvest_OnePager.pdf) | Investor overview to attach to the first email |
+| [One-pager](Investor_Materials/Anvest_OnePager.pdf) | Investor overview to pair with an ungated DocSend link or first warm intro |
 | [Data provenance memo](Investor_Materials/Anvest_Data_Provenance_Memo.pdf) | Diligence memo, on request |
 
 The `.pptx` files are the editable masters, with speaker notes. The `.pdf` files are the copies to send: they render the same everywhere and leave out the notes. Each PDF carries the same date label as its master.
@@ -36,7 +36,7 @@ The story in one line: **the research tools institutions use, in plain language,
 - [operating_model.py](Financial_Models/operating_model.py) is the single source for every revenue, cost, runway and market-size figure. Run it for a summary; run it with `--xlsx` to regenerate [Anvest_Operating_Model.xlsx](Financial_Models/Anvest_Operating_Model.xlsx). The [pricing reference](Financial_Models/PRICING_AND_UNIT_ECONOMICS.md) is the dated tier-design and unit-cost analysis.
 - Use the [funding plan](Internal_Strategy/FUNDING_PLAN.md), [GTM plan](Internal_Strategy/GTM_PLAN.md) and [targeting plan](Internal_Strategy/INVESTOR_TARGETING_PLAN.md) for priorities and diligence preparation.
 - The [broker/data strategy](Internal_Strategy/LIVE_DATA_AND_BROKER_STRATEGY.md) preserves a dated 9 October audit; it is not a fresh production certification.
-- Start with the [outreach playbook](Outreach/OUTREACH_PLAYBOOK.md): 44 current-round VC/micro-VC candidates sequenced across three waves (out of 77 total tracker rows including operator angels, networks and later-stage funds), verified through 8 Dec 2026. Use the [drafts](Outreach/Anvest_Outreach_Emails.md), log actual sends and follow-ups in the [tracker](Outreach/Anvest_Investor_Tracker.xlsx), and review [contact research notes](Outreach/CONTACT_RESEARCH_NOTES.md). No messages were sent.
+- Start with the [outreach playbook](Outreach/OUTREACH_PLAYBOOK.md): **65 active current-round targets** across a Two-Track sequence (**43** Track A pre-seed/micro-VC targets across Waves 1-3 plus **22** Track B Tier-1/global VC and accelerator targets across Track B - 1 & B - 2, out of **95** total tracker rows including operator angels, warm-intro pools, networks and later-stage funds), verified through 8 Dec 2026. Use the [drafts](Outreach/Anvest_Outreach_Emails.md), log actual sends and follow-ups in the [tracker](Outreach/Anvest_Investor_Tracker.xlsx), and review [contact research notes](Outreach/CONTACT_RESEARCH_NOTES.md). No messages were sent.
 - Review the [investor-readiness & red-flag closure plan](../docs/investor-readiness-shortcomings-plan-2026-12-08.md) for P0/P1/P2 engineering, monetization, legal and SEBI actions.
 - The [brand guide](Brand/BRAND_GUIDE.md) maps the palette and backgrounds; the current seed deck is the visual reference.
 
@@ -47,7 +47,7 @@ The story in one line: **the research tools institutions use, in plain language,
 3. Run the check; it must print PASS:
 
 ```bash
-/opt/homebrew/bin/python3 /Users/harsh/anvest/Strategy/check_materials.py
+/opt/homebrew/bin/python3 /Users/harsh/anvest/strategy/check_materials.py
 ```
 
 This folder is its own git repository (split out of `ops/business/Strategy` on 20 October 2026; the earlier history stays in `ops`). After edits, commit here: `git add <your files> && git commit`. A deck's `.pptx` master and its exported `.pdf` go in the same commit. There is no remote yet; pushing remains a separate decision. Agent rules are in [CLAUDE.md](CLAUDE.md).
