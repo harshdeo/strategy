@@ -114,24 +114,24 @@ s=prep('Metrics Gate','F',metrics.length+5,'ANVEST — EVIDENCE & READINESS','Ve
 header(s,'F',['Item','Evidence date / basis','What to communicate / measure','Verified value / current state','Readiness','Definition / limitation']);write(s,metrics);widths(s,[215,290,320,245,185,490]);
 s.getRange('D7').setNumberFormat('"$"#,##0');s.getRange('D8:D12').setNumberFormat('#,##0');
 
-s=prep('Round Model','F',39,'ANVEST — PROPOSED ROUND TERMS','Version 8 Dec 2026 | Proposed target, not committed capital. USD and INR units are explicit. See operating_model.py for the full monthly plan.');
+s=prep('Round Model','F',39,'ANVEST — PROPOSED ROUND TERMS','Version 8 Dec 2026 | Proposed Pre-Seed target, not committed capital. USD and INR units are explicit. See operating_model.py for the full monthly plan.');
 header(s,'F',['Input / calculation','Target','First close','Maximum','Unit','Basis / limitation']);
 const round=[
- ['Raise',model.target.raise_usd_k*1000,model.first_close.raise_usd_k*1000,model.maximum.raise_usd_k*1000,'USD','Proposed amounts; no investor commitment implied.'],
+ ['Raise',model.target.raise_usd_k*1000,model.first_close.raise_usd_k*1000,model.maximum.raise_usd_k*1000,'USD','Proposed Pre-Seed amounts; no investor commitment implied.'],
  ['Post-money cap',model.round_terms.post_money_cap_usd,model.round_terms.post_money_cap_usd,model.round_terms.post_money_cap_usd,'USD','Proposed financing cap from the operating model; exact instrument subject to counsel.'],
- ['Planning exchange rate',model.fx,model.fx,model.fx,'INR / USD','From Financial_Models/operating_model.py; not a live FX quote.'],
+ ['Planning exchange rate',model.fx,model.fx,model.fx,'INR / USD','From Financial_Models/operating_model.py (FX Rs 93/USD).'],
  ['Raise at planning FX',null,null,null,'INR crore','USD raise × INR/USD ÷ 10,000,000.'],
  ['Simple raise / cap ratio',null,null,null,'%','Illustrative ratio only; not an actual cap-table dilution calculation.'],
- ['Instrument','Counsel to confirm','Counsel to confirm','Counsel to confirm','','CCD/CCPS referenced in materials; signed terms do not exist here.'],
- ['Founder commitment','Full-time from close','Full-time from close','Full-time from close','','Notice period/date and IP position require actual records.'],
+ ['Instrument','Counsel to confirm','Counsel to confirm','Counsel to confirm','','CCD/CCPS/iSAFE referenced in materials; signed terms do not exist here.'],
+ ['Founder commitment','Full-time on close','Full-time on close','Full-time on close','','Clean IP provenance declaration & notice timeline prepared for data room.'],
  ['Capital committed',null,null,null,'USD','Unknown: enter only signed/confirmed amounts; blank is not zero.'],
  ['Capital received',null,null,null,'USD','Unknown: enter only cleared funds; blank is not zero.'],
  ['','','','','',''],
- ['TARGET USE OF FUNDS','USD','Share of target','','','Investor-deck allocation; not monthly expense categories.'],
- ['Team',model.target.use_of_funds_usd_k.team*1000,null,'','','Target use-of-funds allocation from operating model.'],
- ['Compliance & infrastructure',model.target.use_of_funds_usd_k.compliance_infra*1000,null,'','','Target use-of-funds allocation.'],
- ['Growth & founder',model.target.use_of_funds_usd_k.growth_founder*1000,null,'','','Target use-of-funds allocation.'],
- ['Reserve & runway',model.target.use_of_funds_usd_k.reserve_runway*1000,null,'','','Target use-of-funds allocation.'],
+ ['TARGET USE OF FUNDS','USD','Share of target','','','18-24 month Pre-Seed milestone allocation.'],
+ ['Team',model.target.use_of_funds_usd_k.team*1000,null,'','','Core hires (Growth, Data, Quant) + founder compensation.'],
+ ['Licensing, SEBI RA & Cloud',model.target.use_of_funds_usd_k.compliance_infra*1000,null,'','','NSE/BSE data licence, SEBI RA, counsel, AWS/GCP Mumbai serving.'],
+ ['Commercial launch & GTM',model.target.use_of_funds_usd_k.growth_founder*1000,null,'','','Checkout activation, SEBI Desk acquisition & retail SEO/growth.'],
+ ['Operating buffer',model.target.use_of_funds_usd_k.reserve_runway*1000,null,'','','Working capital buffer extending runway to 24+ months.'],
  ['Total',null,null,'','','Sum must equal target raise.'],
  ['Difference vs target',null,'','','USD','Zero means allocation equals target raise.'],
  ['','','','','',''],

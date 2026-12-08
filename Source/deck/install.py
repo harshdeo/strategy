@@ -6,7 +6,7 @@ import fitz
 
 HERE = Path(__file__).parent
 IM = HERE.parents[1] / "Investor_Materials"
-for name, master, title in (("seed", "Anvest_Seed_Deck", "Anvest seed deck, December 2026"), ("partner", "Anvest_Strategic_Integration_Deck", "Anvest: proposed partner pilot")):
+for name, master, title in (("seed", "Anvest_Seed_Deck", "Anvest Pre-Seed Deck, December 2026"), ("partner", "Anvest_Strategic_Integration_Deck", "Anvest: proposed partner pilot")):
     shutil.copyfile(HERE / f"{name}.pptx", IM / f"{master}.pptx")
     d = fitz.open(HERE / f"{name}.pdf")
     meta = dict(d.metadata)

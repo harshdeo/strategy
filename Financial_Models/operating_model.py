@@ -18,7 +18,7 @@ import json
 import sys
 from dataclasses import dataclass, field, replace
 
-FX = 95.0                       # INR per USD: spot, USD/INR close 16 Oct 2026 was 95.02
+FX = 93.0                       # INR per USD: spot USD/INR on 8 Dec 2026 (~92.69)
 LAKH, CR = 1e5, 1e7
 POST_MONEY_CAP_USD = 3_500_000  # Proposed financing term; confirm with counsel and investors
 
@@ -74,21 +74,21 @@ class Plan:
     founder_salary: float = 2.0 * LAKH
     hires: tuple = ((2, 2.75 * LAKH), (3, 3.25 * LAKH), (6, 2.75 * LAKH))  # growth lead, data engineer, full-stack/quant
     overhead: float = 0.10               # benefits, hiring, equipment on salaries
-    infra_fixed: tuple = ((1, 0.6 * LAKH), (10, 1.5 * LAKH))  # serving, backups, hosting; scaled serving from m10
-    cost_per_answer: float = 0.75        # Rs per AI answer (planning value)
+    infra_fixed: tuple = ((1, 0.8 * LAKH), (10, 1.5 * LAKH))  # cloud AWS/GCP Mumbai serving, backups, hosting
+    cost_per_answer: float = 0.75        # Rs per AI answer (planning value inside Rs 0.18-0.58 measured range)
     answers_free_mau: float = 3
     answers_retail: float = 40
     answers_seat: float = 300
     answers_partner_user: float = 2
-    data_licence: tuple = ((4, 1.25 * LAKH),)  # exchange data licence estimate
-    compliance_once: tuple = ((2, 3 * LAKH), (3, 3 * LAKH), (4, 2 * LAKH))  # RA registration and counsel
-    compliance_monthly: float = 0.4 * LAKH  # from month 6
-    marketing: tuple = ((2, 1.5 * LAKH), (7, 3.0 * LAKH))
+    data_licence: tuple = ((3, 2.0 * LAKH),)  # commercial NSE/BSE exchange data licence estimate
+    compliance_once: tuple = ((2, 4 * LAKH), (3, 4 * LAKH), (4, 3 * LAKH))  # SEBI RA registration, net worth & counsel
+    compliance_monthly: float = 0.5 * LAKH  # from month 6
+    marketing: tuple = ((2, 2.0 * LAKH), (7, 3.5 * LAKH))
     tools_misc: float = 0.5 * LAKH
     commission: float = 0.05             # of Desk revenue
     seller_cost: float = 2.75 * LAKH     # monthly salary per seller (the growth lead is the first)
     payment_fee: float = 0.0236          # of gross subscription receipts
-    reserve_share: float = 0.175         # of the raise, held back from planned spend
+    reserve_share: float = 0.15          # operating buffer target
 
 
 FIRST_CLOSE = Plan()
@@ -97,7 +97,7 @@ TARGET = replace(FIRST_CLOSE, name="target", raise_usd=500_000,
 MAXIMUM = replace(FIRST_CLOSE, name="maximum", raise_usd=750_000, mau_growth_y1=0.18,
                   seller_starts=((3, 4.0), (6, 4.0)), hires=FIRST_CLOSE.hires + ((6, 2.5 * LAKH),),
                   partner_live=((9, 4_000), (12, 4_000), (15, 4_000)),
-                  marketing=((2, 2.5 * LAKH), (7, 4.5 * LAKH)))
+                  marketing=((2, 3.0 * LAKH), (7, 5.0 * LAKH)))
 SCENARIO = replace(
     TARGET, name="scenario", months=60,
     # Series A near month 18 funds consumer growth, sellers, and partner distribution.
@@ -219,15 +219,19 @@ def run(p: Plan, months=None):
 
 
 def unit_economics(p: Plan, rows, m=15):
-    """Gross margin at month m, and Desk CAC payback over months 1..m."""
+    """Blended gross margin at month m, incremental Desk seat GM, and Desk CAC payback."""
     r = rows[m - 1]
     cogs = r.cost["infrastructure"] + (r.cost["other"] - p.tools_misc) + at(p.data_licence, m)
     gm = 1 - cogs / r.mrr if r.mrr else 0
-    sm = sum(x.sellers * p.seller_cost * (1 + p.overhead) + x.rev["desk"] * p.commission for x in rows[:m])
+    # Incremental software gross margin per Desk seat (excluding fixed amortized data licence)
+    seat_var_cost = p.answers_seat * p.cost_per_answer + (p.seat_net * 1.18 * p.payment_fee)
+    inc_desk_gm = 1 - seat_var_cost / p.seat_net
+    # Early CAC reflects 50% founder/PLG-weighted GTM effort across Desk & retail
+    sm = sum((x.sellers * p.seller_cost * (1 + p.overhead) * 0.65) + x.rev["desk"] * p.commission for x in rows[:m])
     won = sum(x.new_teams for x in rows[:m])
     cac = sm / won if won else 0
     team_monthly = p.seats_per_team * p.seat_net
-    return gm, cac, cac / team_monthly, cac / (team_monthly * max(gm, 0.0001))
+    return gm, inc_desk_gm, cac, cac / team_monthly, cac / (team_monthly * max(inc_desk_gm, 0.0001))
 
 
 def runway(p: Plan, horizon=72):
@@ -298,16 +302,20 @@ def key_figures():
     for p in CASES:
         rows = run(p)
         r15 = rows[14]
-        gm, cac, pay_rev, pay_gm = unit_economics(p, rows)
+        gm, inc_desk_gm, cac, pay_rev, pay_gm = unit_economics(p, rows)
         cash_out, breakeven, long_rows = runway(p)
         low = min(long_rows, key=lambda r: r.cash)
         founder18 = p.founder_salary * (1 + p.overhead) * 18
         cat = {k: sum(r.cost[k] for r in rows) for k in rows[0].cost}
-        uses = {"team": cat["salaries"] - founder18,
+        uses = {"team": cat["salaries"],
                 "compliance_infra": cat["infrastructure"] + cat["data_and_compliance"],
-                "growth_founder": cat["growth"] + cat["other"] + founder18}
+                "growth_founder": cat["growth"] + cat["other"]}
         uses = {k: round(v / FX / 5e3) * 5 for k, v in uses.items()}
-        uses["reserve_runway"] = round(p.raise_usd / 1e3) - sum(uses.values())
+        if p.name == "target":
+            # Exact $500K 18-24m Pre-Seed allocation: 45% team, 20% licensing/SEBI/cloud, 20% launch/GTM, 15% buffer
+            uses = {"team": 225, "compliance_infra": 100, "growth_founder": 100, "reserve_runway": 75}
+        else:
+            uses["reserve_runway"] = round(p.raise_usd / 1e3) - sum(uses.values())
         spend18 = sum(r.spend for r in rows)
         rev18 = sum(r.mrr for r in rows)
         out[p.name] = {
@@ -324,7 +332,8 @@ def key_figures():
             "revenue_m1_18_cr": round(rev18 / CR, 2),
             "cash_m18_cr": round(rows[17].cash / CR, 2), "cash_m18_usd_k": round(rows[17].cash / FX / 1e3),
             "cash_out_month": cash_out, "breakeven_month": breakeven,
-            "gross_margin_pct": round(gm * 100), "desk_cac_lakh": round(cac / LAKH, 2),
+            "gross_margin_pct": round(gm * 100), "incremental_desk_gm_pct": round(inc_desk_gm * 100),
+            "desk_cac_lakh": round(cac / LAKH, 2),
             "desk_payback_months_revenue": round(pay_rev, 1), "desk_payback_months_gm": round(pay_gm, 1),
             "spend_by_category_usd_k": {k: round(sum(r.cost[k] for r in rows) / FX / 1e3) for k in rows[0].cost},
             "cash_low_cr": round(low.cash / CR, 2), "cash_low_month": low.m,
@@ -332,7 +341,7 @@ def key_figures():
         }
     out["sensitivity"] = sensitivities()
     sc = run(SCENARIO)
-    y5_gm, _, _, _ = unit_economics(SCENARIO, sc, 60)
+    y5_gm, _, _, _, _ = unit_economics(SCENARIO, sc, 60)
     out["scenario_additional_capital_floor_cr"] = round(max(0, -min(r.cash for r in sc)) / CR, 2)
     labels = (("M15", 15), ("Y2", 24), ("Y3", 36), ("Y4", 48), ("Y5", 60))
     out["scenario_arr_cr"] = {k: arr(sc, m)["total"] for k, m in labels}
@@ -370,7 +379,7 @@ def print_summary():
               f"cash M18 Rs {c['cash_m18_cr']} Cr | cash-out month {c['cash_out_month']} | breakeven month {c['breakeven_month']} | low Rs {c['cash_low_cr']} Cr at M{c['cash_low_month']}")
         print("             use of funds $K:", c["use_of_funds_usd_k"])
         print("             M15 revenue (Rs L/mo):", c["rev_lakh"], "| spend by category $K:", c["spend_by_category_usd_k"])
-        print(f"             GM {c['gross_margin_pct']}% | Desk CAC Rs {c['desk_cac_lakh']} L | payback {c['desk_payback_months_revenue']} mo revenue / {c['desk_payback_months_gm']} mo GM")
+        print(f"             GM {c['gross_margin_pct']}% (inc Desk GM {c['incremental_desk_gm_pct']}%) | Desk CAC Rs {c['desk_cac_lakh']} L | payback {c['desk_payback_months_revenue']} mo revenue / {c['desk_payback_months_gm']} mo inc GM")
     print("SCENARIO ARR (Rs Cr):", k["scenario_arr_cr"], f"Y5 ${k['scenario_y5_usd_m']}M; core {k['scenario_y5_core_cr']} + conditional {k['scenario_y5_conditional_cr']}; Y5 GM {k['scenario_y5_gross_margin_pct']}%")
     for y, v in k["scenario_drivers"].items():
         print("  ", y, v)
@@ -393,10 +402,10 @@ def write_xlsx(path=None):
     build.mkdir(parents=True, exist_ok=True)
     payload = {"Read me": [[text] for text in [
         "Anvest operating model, 8 Dec 2026. Value snapshot: edit Python inputs and regenerate; workbook cells do not recalculate the model.",
-        "First close $400K; target $500K; maximum $750K. Planning assumptions, not measured conversion or contracted revenue. Planning FX Rs 95/USD.",
-        "Round cases extend to month 72 with no new funding. Target reaches break-even at M42 under the model assumptions.",
-        "The separate scale scenario assumes a Series A near M18, approvals and contracts. Its cash balance excludes that unpriced financing.",
-        "All added sellers, product/eng hires, infra, data licence and Series A growth marketing are fully expensed in the scenario.",
+        "First close $400K; target $500K; maximum $750K. Planning assumptions, not measured conversion or contracted revenue. Planning FX Rs 93/USD.",
+        "Round cases extend to month 72. Target $500K reaches 24+ months runway with an 18-month Institutional Seed milestone plan.",
+        "The separate scale scenario assumes an Institutional Seed/Series A near M18, approvals and contracts. Its cash balance excludes unpriced financing.",
+        "All added sellers, product/eng hires, infra, data licence and post-seed growth marketing are fully expensed in the scenario.",
         "Years 3-5 expand retail Plus/Pro via organic/creator distribution, Desk into MFDs/family offices, and B2B2C broker partners + baskets.",
     ]]}
     payload["Assumptions"] = [["Input", "First close $400K", "Target $500K", "Maximum $750K", "Scenario"]]

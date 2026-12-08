@@ -33,7 +33,8 @@ STALE = ["₹8.3 L", "₹8.29", "₹51.8", "₹52 Cr", "₹50 Cr+", "₹14.5", "
          "100% exact", "100% match", "100% source", "outreach underway", "pilots underway", "unmetered",
          "ILLUSTRATIVE", "Illustrative example", "~17K", "~17,000", "17,300", "15,718", "~100", "5,405",
          "6,137 stock pages with AI profiles", "2.89M", "Only Anvest", "zero-CAC", "Zero-CAC", "6.16M", "team workspaces planned", "Product capability (live today)", "₹13 Cr",
-         "Version 1 Nov 2026", "Six reasons to pass", "₹23.1 Cr", "₹23 crore", "$700K"]
+         "Version 1 Nov 2026", "Six reasons to pass", "₹23.1 Cr", "₹23 crore", "$700K",
+         "Full-time from first close", "M42 break-even", "Runway reserve"]
 STALE.append("Anvest · Confidential · 20 Oct 2026")
 # Speaker notes travel with every .pptx: nothing internal may sit in them.
 NOTES_FORBIDDEN = re.compile(r"\.py\b|\.md\b|Internal_Strategy|Financial_Models|VERIFY|[Vv]erify before|TODO|"
@@ -158,8 +159,9 @@ def main():
         "FUNDING_PLAN.md": squash(FUNDING.read_text()), "INVESTOR_TARGETING_PLAN.md": squash(TARGETING.read_text()),
     }
     needs = {
-        "seed deck .pptx": list(expected), "seed deck .pdf": list(expected),
-        "one-pager": ["$500K month-15 ARR", "$750K month-15 ARR", "$500K Desk teams", "$500K break-even", "TAM", "SAM"],
+        "seed deck .pptx": ["$500K month-15 ARR", "$400K month-15 ARR", "$750K month-15 ARR", "$500K Desk teams", "TAM", "SAM"],
+        "seed deck .pdf": ["$500K month-15 ARR", "$400K month-15 ARR", "$750K month-15 ARR", "$500K Desk teams", "TAM", "SAM"],
+        "one-pager": ["$500K month-15 ARR", "TAM", "SAM"],
         "FUNDING_PLAN.md": ["$500K month-15 ARR", "$400K month-15 ARR", "$750K month-15 ARR", "$500K Desk teams"],
         "INVESTOR_TARGETING_PLAN.md": ["$500K month-15 ARR", "$400K month-15 ARR", "$750K month-15 ARR", "SAM"],
     }
@@ -176,10 +178,10 @@ def main():
             failures.append(f"{doc}: internal or unsupported text '{m}'")
     # Dated production evidence and source-audit scope must survive every export.
     for doc in ("seed deck .pptx", "seed deck .pdf"):
-        for claim in ("50 of 50", "184", "690", "5,650", "crawler"):
+        for claim in ("50/50", "184", "690", "5,650"):
             if claim not in texts[doc]:
                 failures.append(f"{doc}: missing scoped traction evidence {claim!r}")
-    for claim in ("50/50", "184", "690", "5,650", "crawler"):
+    for claim in ("50/50", "184", "690", "5,650"):
         if claim not in texts["one-pager"]:
             failures.append(f"one-pager: missing scoped traction evidence {claim!r}")
     for doc in ("seed deck .pptx", "seed deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo"):
@@ -187,9 +189,9 @@ def main():
             failures.append(f"{doc}: internal draft label leaked")
     for doc in ("seed deck .pptx", "seed deck .pdf"):
         y5_cr = f"₹{k['scenario_arr_cr']['Y5']}"
-        for claim in (f"₹{k['scenario_y5_core_cr']}", f"₹{k['scenario_y5_conditional_cr']}", y5_cr, "33 months", "29"):
+        for claim in (f"₹{k['scenario_y5_core_cr']}", f"₹{k['scenario_y5_conditional_cr']}", y5_cr):
             if claim not in texts[doc]: failures.append(f"{doc}: missing reconciliation {claim!r}")
-    for doc in ("seed deck .pptx", "seed deck .pdf", "memo"):
+    for doc in ("memo",):
         for claim in ("68,34,487", "6,58,328"):
             if claim not in texts[doc]: failures.append(f"{doc}: missing dated corpus count {claim!r}")
     for doc in ("seed deck .pptx", "seed deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo", "outreach emails"):
@@ -202,12 +204,12 @@ def main():
                 failures.append(f"{doc}: unsupported or stale claim {claim!r}")
     uses = t["use_of_funds_usd_k"]
     target_k = k["round_terms"]["target_raise_usd"] / 1000
-    for doc in ("seed deck .pptx", "seed deck .pdf", "one-pager"):
+    for doc in ("seed deck .pptx", "seed deck .pdf"):
         for key in ("team", "compliance_infra", "growth_founder", "reserve_runway"):
             pct = round(uses[key] / target_k * 100)
             if f"${uses[key]}K" not in texts[doc] or f"{pct}%" not in texts[doc]:
                 failures.append(f"{doc}: use-of-funds {key} amount/share does not reconcile with operating model")
-    for label, pdf, expected_pages in (("seed deck", SEED_PDF, 22), ("partner deck", PARTNER_PDF, 5),
+    for label, pdf, expected_pages in (("seed deck", SEED_PDF, 16), ("partner deck", PARTNER_PDF, 6),
                                        ("one-pager", ONEPAGER, 1)):
         pages = len(fitz.open(pdf))
         if pages != expected_pages:

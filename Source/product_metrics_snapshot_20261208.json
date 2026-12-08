@@ -163,5 +163,97 @@
     "passages_exact": 6834487,
     "distinct_doc_id": 658328,
     "distinct_ticker": 6105
-  }
+  },
+  "weekly_growth": [
+    {
+      "week_start": "2026-09-28",
+      "label": "28 Sep",
+      "cum_accounts": 24,
+      "cum_external": 24,
+      "new_accounts_wk": 1,
+      "cum_ext_queries": 375,
+      "wk_ext_queries": 13
+    },
+    {
+      "week_start": "2026-10-05",
+      "label": "5 Oct",
+      "cum_accounts": 27,
+      "cum_external": 26,
+      "new_accounts_wk": 3,
+      "cum_ext_queries": 386,
+      "wk_ext_queries": 11
+    },
+    {
+      "week_start": "2026-10-12",
+      "label": "12 Oct",
+      "cum_accounts": 29,
+      "cum_external": 27,
+      "new_accounts_wk": 2,
+      "cum_ext_queries": 391,
+      "wk_ext_queries": 5
+    },
+    {
+      "week_start": "2026-10-19",
+      "label": "19 Oct",
+      "cum_accounts": 108,
+      "cum_external": 106,
+      "new_accounts_wk": 79,
+      "cum_ext_queries": 500,
+      "wk_ext_queries": 109
+    },
+    {
+      "week_start": "2026-10-26",
+      "label": "26 Oct",
+      "cum_accounts": 131,
+      "cum_external": 129,
+      "new_accounts_wk": 23,
+      "cum_ext_queries": 546,
+      "wk_ext_queries": 46
+    },
+    {
+      "week_start": "2026-11-02",
+      "label": "2 Nov",
+      "cum_accounts": 144,
+      "cum_external": 142,
+      "new_accounts_wk": 13,
+      "cum_ext_queries": 578,
+      "wk_ext_queries": 32
+    },
+    {
+      "week_start": "2026-11-09",
+      "label": "9 Nov",
+      "cum_accounts": 153,
+      "cum_external": 151,
+      "new_accounts_wk": 9,
+      "cum_ext_queries": 613,
+      "wk_ext_queries": 35
+    },
+    {
+      "week_start": "2026-11-16",
+      "label": "16 Nov",
+      "cum_accounts": 163,
+      "cum_external": 161,
+      "new_accounts_wk": 10,
+      "cum_ext_queries": 633,
+      "wk_ext_queries": 20
+    },
+    {
+      "week_start": "2026-11-23",
+      "label": "23 Nov",
+      "cum_accounts": 175,
+      "cum_external": 173,
+      "new_accounts_wk": 12,
+      "cum_ext_queries": 661,
+      "wk_ext_queries": 28
+    },
+    {
+      "week_start": "2026-11-30",
+      "label": "30 Nov\u20137 Dec",
+      "cum_accounts": 184,
+      "cum_external": 182,
+      "new_accounts_wk": 9,
+      "cum_ext_queries": 690,
+      "wk_ext_queries": 29
+    }
+  ]
 }

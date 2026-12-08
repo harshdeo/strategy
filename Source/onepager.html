@@ -2,107 +2,85 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Anvest investor overview</title>
+<title>Anvest Pre-Seed Investor Overview</title>
 <style>
   @page { size: A4; margin: 0; }
-  :root { --ink:#14182B; --body:#363C50; --mute:#6A7084; --rule:#C9CDD6; --hair:#E2E4E9; --violet:#3A2C88; --tint:#F4F4F0; }
+  :root { --ink:#14182B; --body:#363C50; --mute:#6A7084; --hair:#E2E4E9; --violet:#3A2C88; --soft:#EFEFFC; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 210mm; height: 297mm; padding: 10mm 13mm 7mm; font-family: "Helvetica Neue", Helvetica, sans-serif; color: var(--body); font-size: 8.2pt; line-height: 1.28; display: flex; flex-direction: column; }
-  .top { display: flex; justify-content: space-between; align-items: baseline; }
-  .brand { font-size: 17pt; font-weight: 700; color: var(--violet); }
-  .when { color: var(--mute); font-size: 8pt; }
-  h1 { font-family: Georgia, serif; font-size: 17.5pt; line-height: 1.12; color: var(--ink); margin: 1.6mm 0 1.2mm; }
-  .sub { font-size: 9pt; margin-bottom: 2mm; }
-  .facts { display: flex; gap: 6mm; border-top: 0.7pt solid var(--ink); border-bottom: 0.7pt solid var(--hair); padding: 1.4mm 0; margin-bottom: 2.2mm; }
-  .facts div { flex: 1; }
-  .facts b { display: block; font-size: 12.2pt; color: var(--ink); }
-  .facts span { font-size: 7.5pt; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; flex: 1; }
-  h2 { font-family: Georgia, serif; font-size: 10pt; color: var(--ink); margin: 1.8mm 0 0.6mm; }
+  body { width: 210mm; height: 297mm; padding: 14mm 15mm 10mm; font-family: "Helvetica Neue", Helvetica, sans-serif; color: var(--body); font-size: 9.5pt; line-height: 1.38; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2mm; }
+  .brand { font-size: 20pt; font-weight: 700; color: var(--violet); }
+  .when { color: var(--mute); font-size: 8.8pt; font-weight: 600; }
+  h1 { font-family: Georgia, serif; font-size: 19pt; line-height: 1.15; color: var(--ink); margin-bottom: 2mm; }
+  .sub { font-size: 10pt; color: var(--body); margin-bottom: 4mm; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-bottom: 5mm; }
+  .tile { background: var(--soft); border: 0.7pt solid var(--violet); border-radius: 2mm; padding: 2.8mm 3.5mm; }
+  .tile b { display: block; font-family: Georgia, serif; font-size: 12pt; color: var(--violet); margin-bottom: 0.6mm; }
+  .tile span { font-size: 8.5pt; color: var(--ink); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; flex: 1; }
+  h2 { font-family: Georgia, serif; font-size: 11pt; color: var(--ink); margin: 3.5mm 0 1.4mm; padding-bottom: 0.8mm; border-bottom: 0.6pt solid var(--hair); }
   .col > h2:first-child { margin-top: 0; }
-  p { margin-bottom: 1.1mm; }
-  ul { padding-left: 3.2mm; margin-bottom: 1.1mm; }
-  li { margin-bottom: 0.7mm; }
+  p { margin-bottom: 2mm; }
+  ul { padding-left: 3.8mm; margin-bottom: 2mm; }
+  li { margin-bottom: 1.3mm; }
   strong { color: var(--ink); }
-  table { width: 100%; border-collapse: collapse; font-size: 8pt; margin: 0.6mm 0 1.2mm; }
-  th { text-align: left; font-weight: 700; color: var(--mute); font-size: 7.4pt; border-bottom: 0.6pt solid var(--ink); padding: 0.4mm 1.4mm 0.6mm 0; }
-  td { border-bottom: 0.5pt solid var(--hair); padding: 0.45mm 1.4mm 0.45mm 0; vertical-align: top; }
-  td.n, th.n { text-align: right; padding-right: 0; }
-  .bars { display: flex; align-items: flex-end; gap: 2.2mm; height: 16mm; margin: 0.8mm 0 0.3mm; border-bottom: 0.6pt solid var(--rule); }
-  .bars div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-weight: 700; color: var(--ink); font-size: 7.8pt; }
-  .bars i { display: block; width: 100%; background: var(--violet); margin-top: 0.4mm; }
-  .barlab { display: flex; gap: 2.2mm; font-size: 7pt; color: var(--mute); margin-bottom: 1mm; }
-  .barlab span { flex: 1; text-align: center; }
-  .note { font-size: 6.8pt; color: var(--mute); line-height: 1.22; margin: 1.2mm 0 1mm; }
-  footer { display: flex; justify-content: space-between; font-size: 7.4pt; color: var(--mute); border-top: 0.6pt solid var(--hair); padding-top: 1.2mm; margin-top: 1mm; }
-  footer b { color: var(--ink); font-weight: 600; }
+  .ask { background: #F5F6FA; border-left: 1.2mm solid var(--violet); padding: 2.8mm 3.5mm; margin-top: 2.5mm; }
+  .note { font-size: 7.8pt; color: var(--mute); line-height: 1.3; margin-top: 2mm; }
+  footer { display: flex; justify-content: space-between; font-size: 8.2pt; color: var(--mute); border-top: 0.7pt solid var(--hair); padding-top: 2mm; margin-top: 2.5mm; }
+  footer b { color: var(--ink); }
 </style>
 </head>
 <body>
-  <div class="top"><div class="brand">Anvest</div><div class="when">Investor overview, seed round, December 2026</div></div>
-  <h1>The research tools institutions use, in plain language, for every Indian investor.</h1>
-  <p class="sub">Ask Anvest Intelligence a question in ordinary words. It answers from exchange filings, builds the screen, tests the idea with Indian trading costs and helps plan your money. Built so everyday retail investors match institutional research depth, while SEBI-registered analysts can verify every filing source.</p>
-  <div class="facts">
-    <div><b>%%STOCKS_COUNT%%+</b><span>stocks, %%MF_COUNT%% MFs, %%BONDS_COUNT%% bonds</span></div>
-    <div><b>2.96M / 6.83M</b><span>filings &amp; indexed passages</span></div>
-    <div><b>50/50 &amp; 5,650</b><span>XBRL extraction &amp; 0-diff parity</span></div>
-    <div><b>6× accounts</b><span>%%REGISTERED_ACCTS%% users, ₹0 ad spend</span></div>
+  <div class="top"><div class="brand">Anvest</div><div class="when">Pre-Seed Overview  |  December 2026</div></div>
+  <h1>The verified AI research terminal built on repaired Indian exchange filings.</h1>
+  <p class="sub">Plain-English filing Q&amp;A, editable screens and costed backtests for SEBI-registered analysts and everyday Indian investors at <strong>anvest.in</strong>.</p>
+
+  <div class="tiles">
+    <div class="tile"><b>%%STOCKS_COUNT%%+ Stocks · 6.83M Passages</b><span>2.96M announcements, %%MF_COUNT%% MFs, %%BONDS_COUNT%% bonds</span></div>
+    <div class="tile"><b>50/50 XBRL &amp; 5,650-Stock Parity</b><span>0-diff cache/screener parity verified 7 Dec</span></div>
+    <div class="tile"><b>%%REGISTERED_ACCTS%% Organic Accounts (₹0 Ads)</b><span>6× growth since Oct · %%REPEAT_PCT%% repeat AI usage</span></div>
   </div>
+
   <div class="cols">
     <div class="col">
-      <h2>The problem</h2>
-      <p>India has 13.4 crore registered investors and 4.6 crore active NSE clients, yet institutions hold the analysts, terminals and quant desks. Retail investors and small advisers are left with exchange PDFs (61,875 announcements in Aug 2026 alone), rigid screeners and social tips.</p>
-      <h2>The hard layer underneath</h2>
-      <p>Indian filings are not machine-ready; wrapping an LLM around raw feeds fails silently.</p>
+      <h2>The Problem &amp; Hard Data Layer</h2>
+      <p>India has 13.4 Cr registered investors and 3,900 SEBI RA/IA/PMS firms, yet institutions hold the terminals while everyone else reads raw PDFs (61,875 filings in Aug 2026 alone) and unverified tips. Wrapping an LLM around raw Indian filings fails silently:</p>
       <ul>
-        <li>XBRL dates full-year columns with quarter dates (RELIANCE Q4).</li>
-        <li><strong>15,899</strong> cash-flow rows recovered from year-to-date blocks parsers drop, none failing reconciliation.</li>
-        <li><strong>3,608</strong> source conflicts flagged across 1,022 companies (ADANIPORTS FY25 PAT: ₹1,09,197 Cr vs ₹11,092 Cr filed).</li>
-        <li>All 10 tier-1 bank Q1 FY27 results in our sample were scans; City Union Bank's embedded text read 27.73 vs 21.73 printed.</li>
+        <li><strong>Broken XBRL Dates (Reliance Q4):</strong> Full-year and Q4 columns tag identical Jan–Mar dates; our parser resolves true annual periods across FY23+ filings.</li>
+        <li><strong>10× Vendor Errors (Adani Ports FY25):</strong> Secondary feeds reported ₹1,09,197 Cr profit vs ₹11,092 Cr filed; we flagged 3,608 conflicts across 1,022 issuers.</li>
+        <li><strong>Corrupted Bank Scans (City Union Bank):</strong> All 10 tier-1 bank results sampled were scans; embedded PDF text read 27.73 vs 21.73 printed.</li>
       </ul>
-      <h2>Live product at anvest.in</h2>
-      <p><strong>Connected workflow:</strong> ask in English, inspect editable rules across %%SCREENER_UNIVERSE%%+ stocks, backtest with brokerage, STT, stamp duty and slippage, then paper-trade with a decision journal.</p>
-      <p><strong>Retail &amp; multi-asset entry:</strong> portfolio stress simulator, retirement and goal planners, %%MF_COUNT%% mutual funds, %%BONDS_COUNT%% bonds and %%IPOS_COUNT%% IPOs. Code runs all math; zero buy/sell/hold calls.</p>
-      <h2>Why now</h2>
+      <p><strong>Architecture:</strong> Deterministic Python runs every ratio and backtest; AI only interprets and explains verified figures.</p>
+
+      <h2>Live Product &amp; Why Now</h2>
+      <p>Live at <strong>anvest.in</strong>: ask in English, compile editable filters across %%SCREENER_UNIVERSE%%+ stocks, backtest 5Y history with Indian brokerage, STT, stamp duty &amp; slippage, and paper-trade alongside multi-asset comparisons (zero buy/sell/hold calls).</p>
       <ul>
-        <li>Dec 2024 SEBI rules hold RAs/IAs liable for AI output, turning filing-cited math into a necessity.</li>
-        <li>Apr 2026 SEBI retail algo rules open a compliant path for transparent rule-based baskets.</li>
-        <li>Cheap inference (~₹0.75/answer) enables a free retail tier; AlphaSense ($600M+ ARR, $7.5B) proves the category globally.</li>
+        <li><strong>Dec 2024 SEBI AI Liability:</strong> RAs and IAs are personally liable for AI errors, requiring filing-cited math.</li>
+        <li><strong>~₹0.75/Answer Economics:</strong> Supports a free retail funnel; AlphaSense ($600M+ ARR, $7.5B) validates the category globally.</li>
       </ul>
-      <h2>Team &amp; velocity</h2>
-      <p><strong>Harsh Bhardwaj, founder &amp; CEO.</strong> Full-time from first close. IIT Guwahati; 7 years distributed systems &amp; multi-agent AI lead at New Relic, Shiprocket, Weave and JLR. Built Anvest's 93-route platform, XBRL/OCR engine and 11,600+ tests with zero outside capital. Seed hires: growth lead, data engineer, quant engineer.</p>
     </div>
+
     <div class="col">
-      <h2>Traction: organic growth, ₹0 marketing</h2>
-      <p>India weekly visitors breakthrough (Oct 2026, 5× lift; 5.7 pages/visit, 57% mobile):</p>
-      <div class="bars">
-        <div>42<i style="height:1.8mm"></i></div><div>55<i style="height:2.3mm"></i></div><div>48<i style="height:2mm"></i></div><div>314<i style="height:13mm"></i></div><div>249<i style="height:10.3mm"></i></div>
+      <h2>Traction &amp; Continuous Pull (to 7 Dec)</h2>
+      <p>With ₹0 marketing spend, registered accounts grew continuously over 10 weeks from 24 (28 Sep) to <strong>%%REGISTERED_ACCTS%% (7 Dec)</strong>: %%EXTERNAL_ACCTS%% external users, <strong>%%ACTIVATED_EXTERNAL%% activated (%%ACTIVATION_PCT%%%)</strong>, and <strong>%%RESEARCH_USERS%% external AI users asking %%RESEARCH_ROWS%% queries (%%REPEAT_PCT%% repeat rate)</strong>.</p>
+      <p>Paywall activation is gated solely on commercial NSE/BSE data redistribution licensing funded in this round.</p>
+
+      <h2>Market &amp; Focused Go-To-Market</h2>
+      <p><strong>$%%TAM_USD_B%%B TAM</strong> (4.6 Cr active NSE clients + 3.55L pro seats) and <strong>$%%SAM_USD_M%%M SAM</strong> (96L active traders + 21,750 initial pro seats across %%SEBI_FIRMS%% SEBI firms &amp; 3,350 top MFDs).</p>
+      <ul>
+        <li><strong>Wedge: Anvest Desk (₹%%DESK_LIST%%/seat/mo):</strong> Outbound/PLG to SEBI RAs &amp; IAs facing AI liability (75% of M15 ARR; 87% incremental software GM per seat).</li>
+        <li><strong>Funnel: Free Public Pages:</strong> %%STOCKS_COUNT%%+ stock, MF &amp; bond pages convert retail to Plus/Pro (₹199–₹599/mo) and feed inbound Desk leads.</li>
+      </ul>
+
+      <h2>Team &amp; The Ask</h2>
+      <p><strong>Harsh Bhardwaj, Founder &amp; CEO:</strong> IIT Guwahati; 7.5 years AI &amp; backend engineering at New Relic, Shiprocket, Weave and Jaguar Land Rover. Solo-built Anvest's 93-route platform, XBRL/OCR engine and 11,600+ tests with ₹0 raised.</p>
+      <div class="ask">
+        <strong>Raising $%%ROUND_TARGET_K%%K Pre-Seed ($%%ROUND_CAP_M%%M post-money cap)</strong> for 18–24 months runway to secure exchange licensing &amp; SEBI RA filing, launch checkout, onboard 75–100 Desk teams (%%T_ARR%%–₹1.12 Cr ARR by M15–M18) and hire Growth, Data &amp; Quant leads.
       </div>
-      <div class="barlab"><span>28 Sep</span><span>5 Oct</span><span>12 Oct</span><span>19 Oct</span><span>26 Oct</span></div>
-      <p>By 8 Dec 2026: <strong>%%REGISTERED_ACCTS%% registered accounts</strong> (up 6× from 31 on 20 Oct; %%EXTERNAL_ACCTS%% external), <strong>%%ACTIVATED_EXTERNAL%% activated</strong> (%%ACTIVATION_PCT%%%), and <strong>%%RESEARCH_USERS%% outside users asked %%RESEARCH_ROWS%% AI questions</strong> (%%REPEAT_PCT%% repeat rate). 22 Nov–7 Dec active telemetry: 322 India visitors, 5.0 pages each. <strong>Pre-revenue:</strong> checkout launches post-close.</p>
-      <h2>Market, sized bottom-up ($%%TAM_USD_B%%B TAM)</h2>
-      <p>$%%TAM_USD_B%%B TAM (4.6 Cr active NSE clients + professionals); $%%SAM_USD_M%%M SAM: active traders ₹%%SAM_RETAIL_CR%% Cr, initial pro buyers ₹%%SAM_PRO_CR%% Cr (%%SEBI_FIRMS%% SEBI firms + 3,350 top MFDs, %%SAM_PRO_SEATS%% seats). Plan reaches %%T_SEATS%% pro seats (~1% of initial list) plus self-serve retail by M15.</p>
-      <h2>Monetization &amp; 5-year scale</h2>
-      <table>
-        <tr><th>Plan</th><th>Price (launch)</th><th class="n">M15 share</th></tr>
-        <tr><td>Free: public pages &amp; starter AI</td><td>₹0</td><td class="n">Reach engine</td></tr>
-        <tr><td><strong>Plus, Pro: retail investors</strong></td><td>₹199–₹599/mo</td><td class="n">%%RETAIL_SHARE%%% (Y5 #1)</td></tr>
-        <tr><td><strong>Desk: RAs, IAs, PMS teams</strong></td><td>₹%%DESK_LIST%%/seat/mo</td><td class="n">%%DESK_SHARE%%%</td></tr>
-        <tr><td>Partner API &amp; rule baskets</td><td>₹15–₹6/user; ₹250/mo</td><td class="n">%%PARTNER_SHARE%%%</td></tr>
-      </table>
-      <p>Seed plan reaches <strong>%%T_ARR%% ARR</strong> (%%T_TEAMS%% Desk teams) at M15 and break-even in month %%T_BE%%. At Series A scale, our bottom-up Y5 scenario reaches <strong>%%Y5_ARR%% (~$%%Y5_USD_M%%M) ARR</strong>.</p>
-      <h2>The ask: $%%ROUND_TARGET_K%%K at $%%ROUND_CAP_M%%M cap</h2>
-      <p>CCD/CCPS (settled with counsel). First close $%%ROUND_FIRST_K%%K, room to $%%ROUND_MAX_K%%K (%%X_ARR%% M15 ARR).</p>
-      <table>
-        <tr><td>Team (growth, data, quant, seller #2)</td><td class="n">$%%U_TEAM%%K (%%U_TEAM_SHARE%%%)</td></tr>
-        <tr><td>SEBI RA, counsel, exchange licence, cloud/AI</td><td class="n">$%%U_COMP%%K (%%U_COMP_SHARE%%%)</td></tr>
-        <tr><td>Checkout launch, pilots &amp; founder</td><td class="n">$%%U_GROW%%K (%%U_GROW_SHARE%%%)</td></tr>
-        <tr><td>Runway reserve (M19 to break-even)</td><td class="n">$%%U_RES%%K (%%U_RES_SHARE%%%)</td></tr>
-      </table>
-      <p><strong>90-day targets:</strong> live checkout, 10 paid Desk pilots, initial Plus/Pro cohorts. <strong>M6:</strong> public 50-Q AI benchmark &amp; RA filing. 33+ mo runway on any single miss.</p>
     </div>
   </div>
-  <p class="note">Sources: M1 production snapshot 8 Dec 2026 (read-only); Dec 5 30-company audit; Dec 7 5,650-stock parity check; 20 Oct 50-filing XBRL extraction audit (tests extraction, not AI answers); Vercel India analytics (2 Oct–1 Nov &amp; 22 Nov–7 Dec, crawlers excluded). Targets are operating-model assumptions; ₹%%FX%% = $1.</p>
+
+  <p class="note">Sources: Read-only M1 Postgres snapshot (8 Dec 2026); 50-filing Q2 FY27 XBRL extraction audit (20 Oct); 30-company audit (5 Dec); 5,650-stock 0-diff parity check (7 Dec); NSE Market Pulse; SEBI directory. Model targets assume FX ₹%%FX%% = $1.</p>
   <footer><span><b>Harsh Bhardwaj</b>  |  harsh@anvest.in  |  anvest.in</span><span>Confidential  |  Version %%VERSION%%</span></footer>
 </body>
 </html>

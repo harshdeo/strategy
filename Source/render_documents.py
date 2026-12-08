@@ -61,8 +61,8 @@ build = HERE / "deck"
 filled = build / "onepager_filled.html"
 filled.write_text(html)
 
-jobs = [(filled, ROOT / "Investor_Materials/Anvest_OnePager.pdf", "Anvest investor overview, December 2026"),
-        (HERE / "provenance.html", ROOT / "Investor_Materials/Anvest_Data_Provenance_Memo.pdf", "Anvest data provenance and methodology")]
+jobs = [(filled, ROOT / "Investor_Materials/Anvest_OnePager.pdf", "Anvest Pre-Seed Overview, December 2026"),
+        (HERE / "provenance.html", ROOT / "Investor_Materials/Anvest_Data_Provenance_Memo.pdf", "Anvest data provenance, AI architecture and methodology")]
 for src, out, title in jobs:
     subprocess.run(["node", str(HERE / "render_pdf.mjs"), str(src), str(out)], check=True)
     d = fitz.open(out)

@@ -168,6 +168,24 @@ select json_build_object(
 );"""
 
 
+def weekly_growth_sql():
+    internal = internal_clause()
+    return f"""
+with weeks as (
+  select generate_series('2026-09-28'::date, date_trunc('week', now() at time zone 'Asia/Kolkata')::date, '7 days'::interval)::date as wk
+),
+u as (select id, (created_at at time zone 'Asia/Kolkata')::date as d, {internal} as internal from users),
+r as (select l.id, (l.created_at at time zone 'Asia/Kolkata')::date as d from research_copilot_logs l join u on u.id = l.user_id where not u.internal)
+select json_agg(json_build_object(
+  'week_start', to_char(w.wk, 'YYYY-MM-DD'),
+  'cum_accounts', (select count(*) from u where d <= w.wk + 6),
+  'cum_external', (select count(*) from u where not internal and d <= w.wk + 6),
+  'new_accounts_wk', (select count(*) from u where d >= w.wk and d <= w.wk + 6),
+  'cum_ext_queries', (select count(*) from r where d <= w.wk + 6),
+  'wk_ext_queries', (select count(*) from r where d >= w.wk and d <= w.wk + 6)
+) order by w.wk) from weeks w;"""
+
+
 QDRANT_SH = r"""
 Q=http://127.0.0.1:6333
 curl -s -X POST $Q/collections/corporate_announcements/points/count -H 'content-type: application/json' -d '{"exact":true}'
@@ -207,6 +225,7 @@ if __name__ == "__main__":
         "coverage": try_sql(COVERAGE_SQL),
         "announcements": try_sql(ANNOUNCEMENTS_SQL),
         "freshness": try_sql(FRESHNESS_SQL),
+        "weekly_growth": try_sql(weekly_growth_sql()),
         "public_pages_in_sitemap": sitemap_pages(),
         "qdrant_corporate_announcements": {
             "passages_exact": json.loads(qdrant[0])["result"]["count"],

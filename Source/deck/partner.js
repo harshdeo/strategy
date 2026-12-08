@@ -1,79 +1,102 @@
-// Partner proposal, same house style. It describes a proposed pilot; no integration or agreement exists.
-const { C, SERIF, W, MX, CW, VERSION, newDeck, T, lead, cap, src, rule, table } = require("./lib");
+// 6-slide Zerodha Kite MCP Pilot Proposal (adds concrete portfolio-digest visual & testable engineering SLAs).
+const { C, SERIF, W, MX, CW, VERSION, newDeck, T, lead, cap, src, rule, card, pill, table } = require("./lib");
 const SNAP = require("../product_metrics_snapshot_20261208.json");
 const COV = SNAP.coverage;
-const ANN = SNAP.announcements;
 const OUT = process.argv[2] || "partner.pptx";
 const n = (x) => Math.round(x).toLocaleString("en-IN");
 const pres = newDeck({ title: "Anvest: proposed partner pilot", footer: "Prepared for Zerodha" });
 const page = () => pres.addSlide({ masterName: "Claim and evidence" });
 const head = (s, t) => s.addText(t, { placeholder: "title" });
 
+// ---------------------------------------------------------------- 1 Opening
 let s = pres.addSlide({ masterName: "Opening page" });
 T(s, "Anvest", MX, 0.55, 4, 0.6, { fontSize: 30, bold: true, color: C.violet, name: "Company name" });
-T(s, "A checked Indian filings layer for the questions your users ask about what they own", MX, 1.5, 9.6, 1.7, { fontFace: SERIF, fontSize: 32, bold: true, color: C.ink, name: "Thesis", lineSpacingMultiple: 1.04 });
-T(s, "A proposal for a small, read-only pilot with an opted-in group of Kite users. Nothing here is live on Kite, and no agreement exists. This is an invitation to test one specific idea.", MX, 3.45, 8.4, 1.0, { fontSize: 15, lineSpacingMultiple: 1.1, name: "Proposal" });
+T(s, "A verified Indian filings intelligence layer for the questions your users ask about their holdings", MX, 1.5, 9.8, 1.7, { fontFace: SERIF, fontSize: 31, bold: true, color: C.ink, name: "Thesis", lineSpacingMultiple: 1.06 });
+T(s, "A proposal for a small, read-only Kite MCP / opted-in pilot. Built to complement Tijori's fundamental widgets and Streak's technical trading with filing-cited Q&A and deterministic math.", MX, 3.45, 9.2, 1.0, { fontSize: 15, lineSpacingMultiple: 1.15, name: "Proposal" });
 rule(s, MX, 5.0, CW, C.ink);
-[[n(COV.dashboard_symbols), "listed symbols in the warehouse"], ["2.96 million", "corporate announcements, 6.83M passages"], ["50 of 50 + 5,650", "audited XBRL extraction & Dec 7 screener parity (0 diffs)"]].forEach(([a, b], i) => {
+[[n(COV.dashboard_symbols), "listed symbols in the warehouse"], ["2.96M / 6.83M", "announcements & indexed passages"], ["50/50 + 5,650", "XBRL extraction & 7 Dec parity (0 diffs)"]].forEach(([a, b], i) => {
   const x = MX + i * 4.1;
   T(s, a, x, 5.12, 3.8, 0.42, { fontSize: 21, bold: true, color: C.ink, name: `Fact ${i + 1}` });
   T(s, b, x, 5.55, 3.7, 0.5, { fontSize: 11, name: `Fact ${i + 1} label` });
 });
-T(s, `Harsh Bhardwaj, founder  |  harsh@anvest.in  |  anvest.in  |  Prepared for Zerodha  |  ${VERSION}`, MX, 7.0, CW, 0.26, { fontSize: 9, color: C.mute, name: "Contact line" });
-s.addNotes("This is a proposal to test one idea with a small group of opted-in users. There is no integration today. I would like your engineers to judge it on accuracy, latency and cost.");
+T(s, `Harsh Bhardwaj, founder  |  harsh@anvest.in  |  anvest.in  |  Prepared for Zerodha  |  ${VERSION}`, MX, 7.0, CW, 0.26, { fontSize: 9.5, color: C.mute, name: "Contact line" });
+s.addNotes("This is a read-only pilot proposal to test whether filing-cited answers on a user's own holdings improve engagement alongside Kite MCP, Tijori and Streak.");
 
+// ---------------------------------------------------------------- 2 Ecosystem Fit
 s = page();
-head(s, "Kite already has fundamentals, strategies and an AI connection. This adds verified filing intelligence between them.");
+head(s, "Complementary filing intelligence for Kite MCP alongside Tijori and Streak");
 table(s, [
-  ["Layer", "What exists in your ecosystem", "What Anvest adds", "Pilot scope boundary"],
-  ["Fundamentals", "Tijori powers the Kite fundamentals widget and Console timeline.", "Plain-language answers cited back to the exact exchange filing for a user's holdings.", "Pilot tests whether conversational, filing-cited digests increase user engagement."],
-  ["Strategies", "Streak: no-code rules on price and technical indicators, with live deployment.", "Rules combining fundamentals and technicals, backtested with STT, stamp duty, brokerage and slippage.", "Anvest does not execute. Live strategies stay separate and gated by approvals."],
-  ["AI access", "Kite MCP lets a user connect an AI assistant to their account.", "Checked Indian filings and deterministic financial math that assistant can query via MCP.", "Read-only pilot only; no live Kite connection exists today."],
-], { y: 1.55, colW: [1.4, 3.75, 3.6, 3.38], rowH: [0.34, 0.72, 0.85, 0.72], fontSize: 12.5, boldFirst: true, name: "Ecosystem table" });
-T(s, lead("The question for the pilot: ", "“What did the companies I hold disclose this week, and did anything material change?” In Q2 FY27, NSE and BSE carried an average of 48,810 announcements a month."), MX, 4.9, CW, 0.9, { fontSize: 14, lineSpacingMultiple: 1.08, name: "Pilot question" });
-src(s, "Zerodha Z-Connect on the Tijori fundamentals widget and Console timeline; Zerodha on Streak and Rainmatter. Announcement counts: Anvest warehouse, snapshot 8 Dec 2026.");
-s.addNotes("Tijori covers structured fundamentals and timelines; Streak covers price-based trading. Anvest focuses on plain-language filing synthesis, fundamental backtests with real Indian costs and verified quantitative math.");
+  ["Layer", "What exists in your ecosystem", "What Anvest adds (via MCP / API)", "Pilot scope boundary"],
+  ["Fundamentals", "Tijori powers Kite's fundamentals widget and Console timeline.", "Plain-language filing answers and weekly holding digests cited back to exact NSE/BSE filings.", "Complements Tijori's structured widgets; does not replace them."],
+  ["Strategies", "Streak: technical & price-rule backtesting and live execution.", "Fundamental + technical screens backtested with STT, stamp duty, brokerage and slippage.", "Anvest never executes trades; read-only research only."],
+  ["AI access", "Kite MCP lets users connect an AI assistant to their portfolio.", "Verified Indian filing retrieval and deterministic Python math that assistant can call safely.", "Opted-in, read-only pilot; no live Kite integration exists today."],
+], { y: 1.55, colW: [1.4, 3.75, 3.6, 3.38], rowH: [0.34, 0.85, 0.85, 0.85], fontSize: 12.5, boldFirst: true, name: "Ecosystem table" });
+T(s, lead("Core user question for the pilot: ", "“What did the companies in my Kite portfolio disclose this week, and did margins or debt change?” In Q2 FY27, NSE and BSE averaged 48,810 announcements per month."), MX, 5.05, CW, 0.9, { fontSize: 14, lineSpacingMultiple: 1.12, name: "Pilot question" });
+src(s, "Zerodha Z-Connect on Tijori & Kite MCP; Streak. Announcement counts: Anvest warehouse (8 Dec 2026).");
+s.addNotes("Tijori handles structured fundamentals and timelines; Streak handles technical execution. Anvest plugs cleanly into Kite MCP as a verified filing-Q&A and holdings-digest engine.");
 
+// ---------------------------------------------------------------- 3 Concrete Pilot Output Visual
 s = page();
-head(s, "The hard part is the data underneath, which is what took a year");
+head(s, "What a Kite user sees: weekly filing digest with exact source citations");
+cap(s, "Illustrative 5-stock Kite holding digest (built on live Anvest warehouse filings)", MX, 1.48, 7.6);
 table(s, [
-  ["What the source does", "A real case", "How far it goes"],
-  ["XBRL dates every column with the quarter, even the full-year figures.", "RELIANCE Q4 filing: quarter and full-year contexts both say January to March.", "Q4 and annual filings from FY23 onward"],
-  ["Cash flow is filed half-yearly and year-to-date, often under a context a parser rejects.", "Recovered only when the four lines close their own identity.", `${n(15899)} rows recovered, none failing reconciliation`],
-  ["A secondary source and the filing disagree for the same period.", "ADANIPORTS FY25 profit: ₹1,09,197 Cr in a secondary source, ₹11,092 Cr as filed.", `${n(3608)} conflicts across ${n(1022)} companies`],
-  ["Bank results arrive as scans, with a hidden text layer that can be wrong in place.", "City Union Bank Q1 FY27: capital adequacy 21.73 on the page, 27.73 in the text layer.", "10 of 10 tier-1 bank results in a 21-filing sample"],
-], { y: 1.3, colW: [4.6, 4.75, 2.78], rowH: [0.34, 0.6, 0.6, 0.6, 0.6], fontSize: 12.5, name: "Filing failures table" });
-T(s, lead("Live on anvest.in today: ", "verified filings warehouse, answers linked to filings, natural-language screens, costed backtests and paper trading. Code does the math; if data is missing, the answer declines."), MX, 4.5, CW, 0.7, { fontSize: 13, name: "Live" });
-T(s, lead("Built to your scope for the pilot: ", "partner API keys and endpoint, per-holding filing digest, and page-level PDF citation anchors."), MX, 5.25, CW, 0.7, { fontSize: 13, name: "Not built" });
-src(s, "Anvest data audits (Jul–Sep 2026), 50-filing source audit (20 Oct 2026), 30-company audit (5 Dec 2026) and 5,650-stock cache-to-MV parity check (7 Dec 2026).");
-s.addNotes("This data-repair layer is where we spent twelve months and where a partner saves a year of edge-case engineering. I have noted the exact pilot integration deliverables clearly.");
+  ["Holding", "Key filing signal (verified)", "Source link"],
+  ["TCS", "Q2 FY27 PAT ₹13,934 Cr (+14.9% YoY); EBIT margin 23.98% (-120 bps YoY).", "NSE XBRL (8 Oct)"],
+  ["RELIANCE", "Q4/FY period context verified; EBITDA margin 17.01% (+177 bps QoQ).", "NSE Filing"],
+  ["HDFCBANK", "NII ₹30,336 Cr; provisions ₹895 Cr; PAT ₹17,312 Cr (bank-format kernel).", "NSE Bank XBRL"],
+  ["ADANIPORTS", "FY25 PAT verified at ₹11,092 Cr (blocked 10x secondary feed error).", "BSE/NSE AR"],
+  ["ICICIBANK", "NII ₹20,000+ Cr tier; ROCE withheld automatically under lender rules.", "Lender Policy"],
+], { y: 1.82, w: 7.75, colW: [1.45, 4.7, 1.6], rowH: [0.34, 0.62, 0.62, 0.62, 0.62, 0.62], fontSize: 11.5, boldFirst: true, name: "Digest mockup" });
 
+card(s, 8.65, 1.48, 4.08, 4.15, { fill: C.tint, border: C.rule, name: "MCP payload box" });
+T(s, "KITE MCP TOOL RESPONSE (READ-ONLY)", 8.85, 1.66, 3.68, 0.28, { fontSize: 10.5, bold: true, color: C.violet });
+T(s, "{\n  \"tool\": \"anvest_holding_digest\",\n  \"symbol\": \"TCS\",\n  \"period\": \"Q2_FY27_CONSOL\",\n  \"metrics\": {\n    \"revenue_cr\": 73188,\n    \"pat_cr\": 13934,\n    \"ebit_margin_pct\": 23.98\n  },\n  \"claim_ledger_verified\": true,\n  \"filing_ref\": \"NSE_XBRL_20261008\"\n}", 8.85, 2.02, 3.68, 3.4, { fontFace: "Helvetica Neue", fontSize: 10.5, color: C.ink, lineSpacingMultiple: 1.15 });
+src(s, "Illustrative pilot output showing verified Q2 FY27 / audited figures from Anvest's production warehouse. No live Kite connection exists.");
+s.addNotes("Here is the exact output a Kite user or Kite MCP client receives: deterministic metrics checked against the claim ledger and linked directly to the statutory exchange filing.");
+
+// ---------------------------------------------------------------- 4 Hard Data Layer
 s = page();
-head(s, "A small pilot, judged the way your engineers would judge it");
-T(s, "8 to 12 weeks. A small group of opted-in users. Read-only access through a path you approve. Criteria agreed before it starts.", MX, 1.2, CW, 0.32, { fontSize: 14, color: C.ink, name: "Pilot terms" });
+head(s, "The hard part is the filing layer underneath, verified across 5,650 stocks");
 table(s, [
-  ["What we measure", "How", "Threshold"],
-  ["Accuracy and citations", "A sample of answers on real holdings, each figure checked against the filing by your reviewers", "Agreed up front. Unsupported figures count as failures"],
-  ["Latency", "p95 end to end, and retrieval alone, logged per request", "Agreed up front against your engineering SLA"],
-  ["Cost", "Rupees per answered question, at pilot volume and projected to your scale", "Agreed up front"],
-  ["Data handling", "Least-privilege, user-authorised access. Retention, identity and token handling set by your security review", "Pass or fail, by your team"],
-  ["Repeat use", "Weekly return of the opted-in group, compared with a control if helpful", "Agreed up front"],
-], { y: 1.72, colW: [2.5, 6.1, 3.53], rowH: [0.34, 0.62, 0.46, 0.46, 0.62, 0.46], fontSize: 12.5, boldFirst: true, name: "Pilot metrics table" });
-T(s, lead("If the results justify it: ", "a per-active-user licence, usage pricing or a white-label layer. If not, we stop cleanly with full learnings."), MX, 5.2, CW, 0.4, { fontSize: 13.5, name: "After pilot" });
-src(s, "Proposed terms. No pilot, permission or commercial agreement exists.");
-s.addNotes("Your engineering team sets the accuracy, latency and security bars up front. We want the pilot judged on objective numbers.");
+  ["What raw exchange feeds do", "Verified production case", "Warehouse repair"],
+  ["XBRL dates full-year columns with quarter dates.", "RELIANCE Q4: quarter & full-year both tagged Jan–Mar.", "True period resolved FY23+"],
+  ["YTD cash flows sit in contexts parsers reject.", "TCS FY21 operating cash flow (₹38,802 Cr) ties to AR.", "15,899 rows recovered (0 fails)"],
+  ["Secondary feeds disagree with exchange filings.", "ADANIPORTS FY25 PAT: ₹1,09,197 Cr vs ₹11,092 Cr filed.", "3,608 conflicts flagged (1,022 cos)"],
+  ["Bank PDFs carry corrupted OCR text layers.", "City Union Bank Q1: 21.73 printed vs 27.73 text layer.", "OCR trust gate (10/10 bank scans)"],
+], { y: 1.4, colW: [4.4, 4.85, 2.88], rowH: [0.34, 0.66, 0.66, 0.66, 0.66], fontSize: 12, boldFirst: true, name: "Filing failures table" });
+T(s, lead("Verified Dec 2026: ", "50/50 Q2 FY27 XBRL extraction match (20 Oct), 30-company audit (5 Dec) and 5,650/5,650 cache-to-screener parity (7 Dec)."), MX, 4.75, CW, 0.55, { fontSize: 13, name: "Live" });
+T(s, lead("Scoped pilot deliverables: ", "partner API / MCP keys, per-holding weekly filing digest and page-level PDF citation anchors built to your agreed specification."), MX, 5.4, CW, 0.6, { fontSize: 13, name: "Deliverables" });
+src(s, "Anvest data audits (Jul–Dec 2026); 19 Nov route qualification eval; 7 Dec production parity receipt.");
+s.addNotes("Our year of XBRL repair and OCR trust gating saves a partner from rediscovering thousands of Indian filing edge cases.");
 
+// ---------------------------------------------------------------- 5 Pilot SLAs
 s = page();
-head(s, "Suggested next step: thirty minutes with your engineers on the pipeline and live product");
+head(s, "An 8–12 week read-only pilot judged on concrete engineering SLAs");
+T(s, "Opted-in user cohort · Approved read-only MCP / OAuth path · Zero credential storage", MX, 1.32, CW, 0.32, { fontSize: 14, bold: true, color: C.violet, name: "Pilot terms" });
+table(s, [
+  ["Metric", "Measurement method", "Proposed SLA target"],
+  ["Numeric accuracy", "Sampled answers on real holdings checked against filings by your reviewers", ">=99.5% filing match; 0 unsupported numbers"],
+  ["Query latency", "p95 retrieval + synthesis latency logged per request", "<2.5s p95 (retrieval + answer)"],
+  ["Unit cost", "Measured inference + embedding cost per query at pilot & scale", "<₹1.00 / query (₹0.18–₹0.58 measured today)"],
+  ["Security & privacy", "Zero user credential storage; least-privilege OAuth / MCP token scope", "Pass / fail per your security review"],
+  ["User retention", "Weekly repeat usage of opted-in cohort vs control group", ">=30% W4 repeat engagement"],
+], { y: 1.8, colW: [2.3, 5.7, 4.13], rowH: [0.36, 0.62, 0.54, 0.54, 0.62, 0.54], fontSize: 12.5, boldFirst: true, name: "Pilot SLA table" });
+T(s, lead("Commercial path if SLAs pass: ", "tiered per-active-user licence (₹15 -> ₹10 -> ₹6/user/mo) or usage pricing. If not, we conclude cleanly with shared learnings."), MX, 5.45, CW, 0.55, { fontSize: 13.5, name: "After pilot" });
+src(s, "Proposed pilot targets. No live Kite agreement or commercial contract exists today.");
+s.addNotes("Instead of vague placeholders, we propose concrete engineering SLAs: >=99.5% numeric accuracy, <2.5s p95 latency, <₹1.00/query and zero credential storage.");
+
+// ---------------------------------------------------------------- 6 Next Step
+s = page();
+head(s, "Suggested next step: thirty minutes with your engineers on Kite MCP and filings");
 T(s, [
-  { text: "Topics for a 30-minute engineering review", options: { bold: true, color: C.ink, breakLine: true } },
-  { text: "How filing-cited Q&A on user holdings complements your existing fundamentals widgets", options: { bullet: { indent: 12 }, breakLine: true } },
-  { text: "Preferred read-only access path, security review requirements and Kite MCP alignment", options: { bullet: { indent: 12 }, breakLine: true } },
-  { text: "Live walkthrough of our XBRL repair pipeline, deterministic finance kernel and verification gates", options: { bullet: { indent: 12 } } },
-], MX, 1.6, CW, 2.0, { fontSize: 15, paraSpaceAfter: 8, name: "Questions" });
-rule(s, MX, 3.85, CW);
-T(s, "Separately, Anvest is raising a $500K seed round. This commercial pilot does not depend on it, and either can proceed independently.", MX, 4.0, 10.8, 1.0, { fontSize: 14, lineSpacingMultiple: 1.08, name: "Round note" });
-T(s, "Harsh Bhardwaj  |  harsh@anvest.in  |  anvest.in", MX, 5.3, CW, 0.3, { fontSize: 14, bold: true, color: C.violet, name: "Contact" });
-s.addNotes("Thank you for reading. The commercial pilot and the investment track are completely separate conversations.");
+  { text: "Agenda for a 30-minute engineering review", options: { bold: true, color: C.ink, breakLine: true } },
+  { text: "Review how weekly filing digests & Q&A complement Tijori widgets inside Kite MCP", options: { bullet: { indent: 12 }, breakLine: true } },
+  { text: "Confirm approved read-only access pattern, OAuth scope and security review bar", options: { bullet: { indent: 12 }, breakLine: true } },
+  { text: "Live demo of XBRL repair, deterministic finance kernel and post-LLM claim verification", options: { bullet: { indent: 12 } } },
+], MX, 1.65, CW, 2.2, { fontSize: 15, paraSpaceAfter: 10, name: "Questions" });
+rule(s, MX, 4.1, CW);
+T(s, "Separately, Anvest is raising a $500K Pre-Seed round ($3.5M cap). This technical pilot does not depend on it, and Rainmatter can evaluate the equity track independently.", MX, 4.3, 11.2, 0.9, { fontSize: 14, lineSpacingMultiple: 1.15, name: "Round note" });
+T(s, "Harsh Bhardwaj  |  harsh@anvest.in  |  anvest.in", MX, 5.5, CW, 0.35, { fontSize: 14.5, bold: true, color: C.violet, name: "Contact" });
+s.addNotes("Happy to run a 30-minute technical walkthrough with your engineering team; commercial pilot and Rainmatter investment discussions remain cleanly separated.");
 
 pres.writeFile({ fileName: OUT }).then(() => console.log("wrote", OUT));

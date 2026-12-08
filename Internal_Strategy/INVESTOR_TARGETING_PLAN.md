@@ -4,7 +4,7 @@
 
 ## 1. The financing arithmetic comes first
 
-The headline ask is **$500K**, with a first close at **$400K** and room to **$750K** at a **$3.5M post-money cap** (`FX = 95.0`: `$400K ≈ ₹3.8 Cr`, `$500K ≈ ₹4.75 Cr`, `$750K ≈ ₹7.13 Cr`). Model month-15 ARR targets: `$400K` `₹68 L`, `$500K` `₹87 L`, `$750K` `₹1.06 Cr`.
+The headline ask is **$500K Pre-Seed**, with a first close at **$400K** and room to **$750K** at a **$3.5M post-money cap** (`FX = 93.0`: `$400K ≈ ₹3.72 Cr`, `$500K ≈ ₹4.65 Cr`, `$750K ≈ ₹6.98 Cr`). Model month-15 ARR targets: `$400K` `₹68 L`, `$500K` `₹87 L`, `$750K` `₹1.06 Cr`. Month-18 target (~`₹1.12 Cr` ARR / `~99` Desk teams) constitutes **Institutional Seed readiness**.
 
 - Pair one pre-seed/seed institutional lead (`$250K–$400K`) with strategic fintech operator angels (`₹25L–₹50L` cheques) to close cleanly and keep the cap table tight.
 - Pool smaller angel cheques (`<₹10L`) through one syndicate/SPV (`AngelList India` or `We Founder Circle`) rather than adding direct rows to the cap table.
@@ -28,7 +28,7 @@ Read-only M1 production snapshot (`8 Dec 2026`): **184 registered accounts** (`1
 Pre-revenue today while checkout is built; launch pricing is set (`Free / Plus ₹199 / Pro ₹599 / Desk ₹2,999/seat`). Checkout MVP and first SEBI Desk pilot outreach are P0 priorities immediately alongside Wave 1.
 
 **Q: Why sell to SEBI advisers if the mission is retail democratization?**  
-Retail investors (`4.6 Cr` active NSE clients, `$2.29B` / `₹2,292 Cr` active-trader SAM within the `$1.3B` TAM / `$250M` SAM) are the long-term scale engine (`₹50+ Cr` of Year-5 core ARR alongside `Plus/Pro`). Selling `Desk` to `3,900` listed SEBI RAs/IAs/PMS gives high-ARPU early revenue (`₹87 L` M15 ARR target) and sharp accuracy validation from professional analysts.
+Retail investors (`4.6 Cr` active NSE clients, `₹2,292 Cr` active-trader SAM within the `$1.3B` TAM / `$255M` SAM) are the long-term scale engine (`₹50+ Cr` of Year-5 core ARR alongside `Plus/Pro`). Selling `Desk` to `3,900` listed SEBI RAs/IAs/PMS gives high-ARPU early revenue (`₹87 L` M15 ARR target) and sharp accuracy validation from professional analysts.
 
 **Q: How accurate is the data and AI?**  
 Code runs all math; the LLM explains filings. Verified audits: `50/50` Q2 FY27 NSE XBRL extraction match (`20 Oct`), `30`-company filing-vs-surface audit (`5 Dec`), `5,650`-stock `0`-diff cache-to-MV parity (`7 Dec`), and `4,743` ROE rows with `0` R8 breaks. New AI intelligence builds pass sealed evaluation before release, and an independently graded 50-question public benchmark is a Month-6 milestone.
@@ -37,4 +37,4 @@ Code runs all math; the LLM explains filings. Verified audits: `50/50` Q2 FY27 N
 `anvest.in` runs on Vercel, backed by containerized FastAPI/Postgres/Qdrant services on M1 Max behind Cloudflare Tunnel — keeping fixed burn near zero pre-revenue while delivering Apple GPU MPS embeddings (`6.83M` Qdrant passages). On `4 Dec 2026`, an encrypted raw-only restore & rebuild drill completed in `6.2 min` (`0` technical-indicator diffs). Post-close, the containerized stack migrates cleanly to AWS/GCP Mumbai, and `Growth Lead`, `Data Engineer` and `Quant Engineer` onboard by Month 6.
 
 **Q: Founder status, IP and SEBI posture?**  
-Founder transitions full-time at first close (employed until close; notice period & counsel-reviewed IP assignment deed packaged in P0). Product rules prohibit buy/sell/hold calls and target prices; SEBI RA registration (`$65K` compliance/data allocation) is funded in this round and filed by Month 6.
+Founder brings 7.5 years of AI and distributed backend engineering (New Relic, Shiprocket, Weave, JLR) and transitions full-time on round close with a clean IP provenance declaration prepared for data room diligence. Product rules prohibit buy/sell/hold calls and target prices; SEBI RA registration (`$100K` licensing/RA/cloud allocation) is funded in this round and filed by Month 6.
