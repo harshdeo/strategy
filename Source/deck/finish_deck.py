@@ -140,7 +140,7 @@ def main(path, title, subject):
         slides = list(prs.slides)
         has = lambda s, t: any(sh.has_text_frame and sh.text_frame.text.startswith(t) for sh in s.shapes)
         traction = next(s for s in slides if has(s, "6× account growth"))
-        scen = next(s for s in slides if has(s, "Appendix A2. 5-year scale"))
+        scen = next(s for s in slides if has(s, "Appendix A2."))
         traction_chart(traction, snap)
         scenario_chart(scen, model)
     for slide in prs.slides:
@@ -166,7 +166,9 @@ def main(path, title, subject):
 
 if __name__ == "__main__":
     p = sys.argv[1]
-    if "seed" in Path(p).name:
+    if "trackb" in Path(p).name:
+        main(p, "Anvest Seed Track B Deck, December 2026", "Pre-Seed / Seed round")
+    elif "seed" in Path(p).name:
         main(p, "Anvest Pre-Seed Deck, December 2026", "Pre-Seed round")
     else:
         main(p, "Anvest: proposed partner pilot", "Partner discussion")

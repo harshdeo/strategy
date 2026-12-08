@@ -45,5 +45,7 @@
 
 ## Remaining business evidence gaps (Close in Pre-Launch Sprint `9–16 Dec`)
 
+- **Compressed Launch Schedule & Holiday Shield (`Dec 9–17` -> `Jan 5–8, 2027`):** Do NOT launch Track B warm intros or US/global funds into the `Dec 21–Jan 3` holiday dead zone. Launch India Track A Wave 1 (`Dec 10–11`), rolling portals (`Dec 11–13`), and India Track B warm intros (`Dec 14–17`) first; hold **all US/Global Track B & Wave 3 (`25` targets)** until **`Mon Jan 5 – Thu Jan 8, 2027`** when partners return to fresh Q1 budgets.
+- **M36 Cash Horizon vs M44 Operating Break-Even (`operating_model.py` + `Round Model`):** On fixed planned spend, `$500K` carries a **36-month cash horizon** (`-₹0.20 Cr` low at M43 if unraised; operating break-even crosses at Month 44), while `$750K` avoids cash-out (`M41 BE`). Never state `$500K` reaches break-even unraised.
 - Actual cap table, signed founder IP assignment, employment notice timeline and counsel-confirmed financing instrument (`CCD`/`CCPS`/`iSAFE`) must be finalized in the data room before first term-sheet discussions.
-- Deploy `market-ui@bf71084` (live ISR valuation sync) + `P6-intel :8002` cutover + run Golden 50 eval, and lock 5–10 SEBI RA/IA Founding Desk Partner LOIs during `9–16 Dec` before opening Wave 1 on `17 Dec 2026`.
+- Complete the `Wed Dec 9` code freeze (`market-ui@bf71084` + `P6-intel :8002` cutover + Golden 50 eval + 3-min Loom backup + per-target ungated DocSend links) and begin SEBI RA/IA Founding Desk LOI DMs/demos immediately so live `"Confirmed"` replies support Dec 10–17 investor outreach.

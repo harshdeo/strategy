@@ -453,7 +453,7 @@ def write_xlsx(path=None):
         ["Blended Gross Margin (M15 / Y5)", f"{kt['gross_margin_pct']}% / {k['scenario_y5_gross_margin_pct']}%", "M15 includes fixed exchange data licence amortized early"],
         ["Desk CAC / Payback", f"₹{kt['desk_cac_lakh']:.2f} L", f"{kt['desk_payback_months_revenue']} mo revenue / {kt['desk_payback_months_gm']} mo incremental GM (on 87% GM)"],
         ["TAM / SAM (List Prices)", f"${km['tam_usd_b']}B / ${km['sam_usd_m']}M", f"₹{km['tam_cr']:,} Cr TAM / ₹{km['sam_cr']:,} Cr SAM"],
-        ["M15 Target ARR / Desk Teams", f"₹{round(kt['arr_cr'] * 100)} L / {kt['teams']} teams", f"{kt['seats']} Desk seats, {kt['partners']} partners, break-even M{kt['breakeven_month']}"],
+        ["M15 Target ARR / Desk Teams", f"₹{round(kt['arr_cr'] * 100)} L / {kt['teams']} teams", f"{kt['seats']} Desk seats, {kt['partners']} partners; M{kt['cash_out_month']} cash horizon on fixed spend (operating BE M{kt['breakeven_month']} if unraised)"],
         ["M18 Institutional Seed Target", f"₹{kt['arr_m18_cr']} Cr / {kt['teams_m18']} teams", "Institutional Seed readiness milestone"],
         ["Y5 Venture Scale Scenario", f"₹{k['scenario_arr_cr']['Y5']} Cr (${k['scenario_y5_usd_m']}M)", f"Core ₹{k['scenario_y5_core_cr']} Cr + Conditional ₹{k['scenario_y5_conditional_cr']} Cr"],
     ]

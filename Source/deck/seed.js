@@ -7,6 +7,7 @@ const US = SNAP.users_and_usage;
 const COV = SNAP.coverage;
 const QD = SNAP.qdrant_corporate_announcements;
 const OUT = process.argv[2] || "seed.pptx";
+const TRACK_B = process.argv.includes("--track-b");
 
 const F = M.first_close, P = M.target, X = M.maximum, SD = M.scenario_drivers, MK = M.market;
 const short = (cr) => (cr < 1 ? `₹${Math.round(cr * 100)} L` : `₹${String(+cr.toFixed(2))} Cr`);
@@ -20,7 +21,7 @@ const activationPct = Math.round((US.activated_external / US.external) * 100);
 const repeatResearchPct = Math.round((R.external_repeat_users / R.external_users) * 100);
 const reach = SD.Y5.mau + SD.Y5.partner_users;
 
-const pres = newDeck({ title: "Anvest Pre-Seed Deck, December 2026", footer: "Pre-Seed round" });
+const pres = newDeck({ title: TRACK_B ? "Anvest Seed Track B Deck, December 2026" : "Anvest Pre-Seed Deck, December 2026", footer: TRACK_B ? "Pre-Seed / Seed" : "Pre-Seed round" });
 const page = () => pres.addSlide({ masterName: "Claim and evidence" });
 const head = (s, t) => s.addText(t, { placeholder: "title" });
 
@@ -34,10 +35,10 @@ T(s, "anvest.in (live, light mode, 8 Dec 2026)", 6.85, 5.1, 5.88, 0.25, { fontSi
 pill(s, `${n(COV.dashboard_symbols)} Stocks · ${n(COV.mf_schemes_total)} MFs · ${n(COV.bonds_total)} Bonds`, MX, 5.55, 4.15, 0.44);
 pill(s, "6.83M Filing Passages", MX + 4.35, 5.55, 2.55, 0.44);
 pill(s, "AI Screener + 5Y Backtester", MX + 7.1, 5.55, 2.95, 0.44);
-pill(s, "$500K Pre-Seed", MX + 10.25, 5.55, 1.88, 0.44, { fill: C.violet, color: C.white });
+pill(s, TRACK_B ? "Pre-Seed / Seed" : "$500K Pre-Seed", MX + 10.25, 5.55, 1.88, 0.44, { fill: C.violet, color: C.white });
 rule(s, MX, 6.45, CW, C.hair, 0.75);
-T(s, `Raising $500K Pre-Seed ($3.5M post-money cap)  |  Harsh Bhardwaj, Founder & CEO  |  harsh@anvest.in  |  anvest.in  |  ${VERSION}`, MX, 6.62, CW, 0.35, { fontSize: 11, color: C.mute, name: "Cover footer" });
-s.addNotes("Anvest puts verified filing intelligence and costed strategy testing in plain language for SEBI research analysts and retail investors across India. Raising $500K Pre-Seed at a $3.5M post-money cap.");
+T(s, TRACK_B ? `Raising Pre-Seed / Institutional Seed ($500K–$1.5M+)  |  Harsh Bhardwaj, Founder & CEO  |  harsh@anvest.in  |  anvest.in  |  ${VERSION}` : `Raising $500K Pre-Seed ($3.5M post-money cap)  |  Harsh Bhardwaj, Founder & CEO  |  harsh@anvest.in  |  anvest.in  |  ${VERSION}`, MX, 6.62, CW, 0.35, { fontSize: 11, color: C.mute, name: "Cover footer" });
+s.addNotes(TRACK_B ? "Anvest puts verified filing intelligence and costed strategy testing in plain language for SEBI research analysts and retail investors across India. Raising $500K-$1.5M+ Pre-Seed / Institutional Seed." : "Anvest puts verified filing intelligence and costed strategy testing in plain language for SEBI research analysts and retail investors across India. Raising $500K Pre-Seed at a $3.5M post-money cap.");
 
 // ---------------------------------------------------------------- 2 Problem
 s = page();
@@ -182,7 +183,9 @@ head(s, "A $1.3B Indian market: scale from advisory desks to millions of retail 
 const tiers = [
   ["TAM", "$1.3B / yr", `₹${n(MK.tam_cr)} Cr: 4.6 Cr active NSE clients + 3.55L pro seats`, C.tint, C.ink],
   ["SAM", "$255M / yr", `₹${n(MK.sam_cr)} Cr: 96L active traders + 21,750 initial pro seats`, C.violetSoft, C.violet],
-  ["Year-5 Scale", `₹${M.scenario_arr_cr.Y5} Cr (~$${M.scenario_y5_usd_m}M)`, `Just ${MK.som_share_pct}% of SAM across retail, Desk, APIs & baskets`, C.violet, C.white],
+  TRACK_B
+    ? ["Phase 1 Baseline", `₹${M.scenario_arr_cr.Y5} Cr (~$${M.scenario_y5_usd_m}M)`, `Just ${MK.som_share_pct}% of SAM baseline; path to $50M–$100M+ ARR`, C.violet, C.white]
+    : ["Year-5 Scale", `₹${M.scenario_arr_cr.Y5} Cr (~$${M.scenario_y5_usd_m}M)`, `Just ${MK.som_share_pct}% of SAM across retail, Desk, APIs & baskets`, C.violet, C.white],
 ];
 tiers.forEach(([tag, val, desc, bg, fg], i) => {
   const y = 1.65 + i * 1.48;
@@ -199,7 +202,7 @@ table(s, [
   ["All Professionals", "3.55L seats", "₹35,988", `₹${n(MK.tam_pro_cr)} Cr`],
   [{ text: "Initial Pro Wedge" }, "21,750 seats*", "₹35,988", `₹${MK.sam_pro_cr} Cr`],
 ], { x: 6.75, y: 2.0, w: 5.98, colW: [1.85, 1.45, 1.15, 1.53], rowH: [0.36, 0.56, 0.56, 0.56, 0.58], fontSize: 12, align: ["left", "right", "right", "right"], emphasise: [4], name: "Market table" });
-T(s, "Because Anvest unifies stocks, MFs, bonds and wealth planning, all 3,350 top MFDs and SEBI IAs are immediate Desk buyers alongside equity RAs.", 6.75, 5.15, 5.98, 0.85, { fontSize: 13.5, color: C.body, lineSpacingMultiple: 1.18 });
+T(s, TRACK_B ? "Phase 1 captures 3.4% of Indian SAM via Desk + retail; broker MCP/API licensing, AIFs, family offices and regulated baskets drive the $50M–$100M+ ARR category path." : "Because Anvest unifies stocks, MFs, bonds and wealth planning, all 3,350 top MFDs and SEBI IAs are immediate Desk buyers alongside equity RAs.", 6.75, 5.15, 5.98, 0.85, { fontSize: 13.5, color: C.body, lineSpacingMultiple: 1.18 });
 src(s, "NSE Market Pulse (Aug 2026); SEBI FY25 study & directory (Oct 2026); Cafemutual ARN/EUIN counts (Jun 2026). *3,900 SEBI firms + 3,350 top MFDs x 3 seats. FX ₹93/$.");
 s.addNotes("India's $1.3B research market spans 4.6 Cr active retail clients and 3.55 lakh registered financial professionals. Capturing just 3.4% of reachable SAM reaches ₹80+ Cr ARR by Year 5.");
 
@@ -331,8 +334,8 @@ s.addNotes("Harsh brings 7.5 years of distributed backend and multi-agent AI eng
 
 // ---------------------------------------------------------------- 12 The Ask & 18-Month Plan
 s = page();
-head(s, "Raising $500K Pre-Seed to start licensed revenue and reach Institutional Seed");
-T(s, "$500K Pre-Seed · $3.5M post-money cap · CCD / CCPS / iSAFE (settled with counsel)", MX, 1.42, CW, 0.34, { fontSize: 14, bold: true, color: C.violet, name: "Round terms" });
+head(s, TRACK_B ? "Raising Pre-Seed / Seed ($500K–$1.5M+) to scale licensed Indian financial AI" : "Raising $500K Pre-Seed to start licensed revenue and reach Institutional Seed");
+T(s, TRACK_B ? "Flexible Pre-Seed / Seed sizing · $500K base plan (36-mo cash horizon); $1M–$1.5M+ accelerates broker MCP & hiring" : "$500K Pre-Seed · $3.5M post-money cap · CCD / CCPS / iSAFE (settled with counsel)", MX, 1.42, CW, 0.34, { fontSize: 14, bold: true, color: C.violet, name: "Round terms" });
 cap(s, "Use of funds ($500K · 18–24 months runway)", MX, 1.85, CW);
 bar(s, [
   [U.team / 500, C.violet, `Team ${pct(U.team)}% ($${U.team}K)`],
@@ -355,9 +358,9 @@ cap(s, "18-Month Value-Inflection Milestones", MX, 3.45, CW);
   T(s, title, x + 0.18, 4.42, 2.54, 0.38, { fontFace: SERIF, fontSize: 17, bold: true, color: C.ink });
   T(s, desc, x + 0.18, 4.86, 2.54, 0.95, { fontSize: 12.5, color: C.body, lineSpacingMultiple: 1.18 });
 });
-T(s, `harsh@anvest.in  ·  anvest.in  ·  5-Year Venture Scenario: ${short(M.scenario_arr_cr.Y5)} (~$${M.scenario_y5_usd_m}M) ARR`, MX, 6.18, CW, 0.35, { fontSize: 13.5, bold: true, color: C.ink, align: "center" });
+T(s, TRACK_B ? `harsh@anvest.in  ·  anvest.in  ·  Phase 1 Baseline: ${short(M.scenario_arr_cr.Y5)} (~$${M.scenario_y5_usd_m}M)  |  Category Path: $50M–$100M+ ARR` : `harsh@anvest.in  ·  anvest.in  ·  5-Year Venture Scenario: ${short(M.scenario_arr_cr.Y5)} (~$${M.scenario_y5_usd_m}M) ARR`, MX, 6.18, CW, 0.35, { fontSize: 13.5, bold: true, color: C.ink, align: "center" });
 src(s, "Anvest operating model (FX ₹93/$). Targets are milestones from the 18-month Pre-Seed plan.");
-s.addNotes("We are raising $500K Pre-Seed at a $3.5M post-money cap ($400K first close, room to $750K) to fund 18–24 months of runway to Institutional Seed readiness at ~100 Desk teams and ₹1.12 Cr+ ARR.");
+s.addNotes(TRACK_B ? "We are raising $500K-$1.5M+ Pre-Seed / Institutional Seed to fund commercial exchange licensing, broker MCP integrations and hiring; the $500K base plan carries a 36-month cash horizon on fixed spend (operating break-even crosses at M44 if unraised)." : "We are raising $500K Pre-Seed at a $3.5M post-money cap ($400K first close, room to $750K) to fund 18–24 months of runway to Institutional Seed readiness at ~100 Desk teams and ₹1.12 Cr+ ARR.");
 
 // ================================================================ Appendix (4 Slides)
 // A1 Bridge
@@ -379,7 +382,7 @@ src(s, "Anvest operating model (FX ₹93/$). Workbook available in data room.");
 
 // A2 5-Year Venture Scale Scenario (chart added by finish_deck.py)
 s = page();
-head(s, `Appendix A2. 5-year scale scenario: ${short(M.scenario_arr_cr.Y5)} (~$${M.scenario_y5_usd_m}M) ARR post-Seed`);
+head(s, TRACK_B ? `Appendix A2. Phase 1 5-year baseline: ${short(M.scenario_arr_cr.Y5)} (~$${M.scenario_y5_usd_m}M) ARR (3.4% SAM)` : `Appendix A2. 5-year scale scenario: ${short(M.scenario_arr_cr.Y5)} (~$${M.scenario_y5_usd_m}M) ARR post-Seed`);
 cap(s, "Exit ARR by revenue line, ₹ crore", MX, 1.5, 6.4);
 table(s, [["", "Sellers*", "Site MAU", "Retail subs", "Desk seats", "Partners (users)", "ARR"],
   ...[["M15", "M15"], ["Y2", "Y2"], ["Y3", "Y3"], ["Y4", "Y4"], ["Y5", "Y5"]].map(([k, l]) => {
@@ -393,7 +396,7 @@ T(s, [
   { text: "12 broker/wealth partners + SEBI-compliant rule baskets from M22 post-RA & empanelment.", options: { bullet: { indent: 12 }, breakLine: true } },
   { text: `Core subscriptions (retail + Desk) add ₹${M.scenario_y5_core_cr} Cr; partners & baskets add ₹${M.scenario_y5_conditional_cr} Cr.`, options: { bullet: { indent: 12 } } },
 ], 7.2, 4.05, 5.53, 2.4, { fontSize: 12, paraSpaceAfter: 5, name: "Scenario conditions" });
-src(s, "Anvest operating model. *Including founder. Post-Y5 expands into AIFs, family offices and CA wealth practices. FX ₹93/$.");
+src(s, TRACK_B ? "Anvest operating model. *Including founder. Phase 2 expansion into broker MCP/APIs, AIFs, family offices & NRI wealth drives $50M–$100M+ ARR. FX ₹93/$." : "Anvest operating model. *Including founder. Post-Y5 expands into AIFs, family offices and CA wealth practices. FX ₹93/$.");
 
 // A3 Verification Architecture & Regulatory Guardrails
 s = page();
