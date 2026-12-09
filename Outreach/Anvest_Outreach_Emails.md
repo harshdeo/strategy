@@ -5,8 +5,8 @@
 ## Round structure & outreach channel rules
 
 - **Two-Track Ask:**
-  - **Track A (Indian Pre-Seed / Micro-VCs):** `$500K Pre-Seed ($3.5M post-money cap; $400K minimum close)` giving a **36-month cash horizon** on fixed spend (18-month Institutional Seed milestone plan; reaching Month-44 operating break-even requires ~₹20 L (~$22K) more, or the `$750K` case at Month-41 BE). Link Track A exclusively to **`Anvest_PreSeed_Deck.pdf`**.
-  - **Track B (Tier-1 India & Global VCs / Programs):** **`$1.5M` Modeled Institutional Seed (`$500K-$1.5M+` flexible sizing)** reaching ₹1.31 Cr M15 / ₹1.69 Cr M18 ARR and Month-40 operating break-even with zero cash-out, zero hardcoded cap, and Y5 Phase-1 baseline ₹80.62 Cr (`3.4%` of `$255M` SAM). Link Track B exclusively to **`Anvest_Seed_TrackB_Deck.pdf`**.
+  - **Track A (Indian Pre-Seed / Micro-VCs):** `$500K Pre-Seed ($3.5M post-money cap; $400K minimum close)` with an 18-month Institutional Seed milestone plan (36-month cash runway; reaching Month-44 operating break-even needs ~₹20 L more or the `$750K` case). Link Track A exclusively to **`Anvest_PreSeed_Deck.pdf`**.
+  - **Track B (Tier-1 India & Global VCs / Programs):** **`$1.5M` Seed (`$500K-$1.5M+` flexible sizing)** reaching ₹1.31 Cr M15 / ₹1.69 Cr M18 ARR and Month-40 operating break-even with zero cash-out, zero hardcoded cap, and Y5 Phase-1 baseline ₹80.62 Cr (`3.4%` of `$255M` SAM). Link Track B exclusively to **`Anvest_Seed_TrackB_Deck.pdf`**.
 - **Holiday-Shielded Launch Sequence (Avoid Dec 21-Jan 3 Dead Zone):**
   - **Wed Dec 9 (Live Check & SEBI Warmup):** `market-ui@7c201b8` / `bf71084` is live on Vercel (`anvest.in`); `P6-intel :8002` stays held for `AI3-GATE`, so rehearse live demos on the current M1 image, record a 3-min Loom backup, set up per-target ungated DocSend links (`/anvest-w1a`, `/anvest-w1b`, `/anvest-gc`, `/anvest-ribbit`, `/anvest-nexus`), and send **25-30 SEBI RA/IA WhatsApp/LinkedIn DMs**.
   - **Thu Dec 10 - Fri Dec 11 (Bucket 1: Track A Wave 1 + Warm-Intro Prep):** Send **Wave 1A calibration** (5 funds: Eximius, Inuka, PointOne, Gemba, PeerCapital) Thu 9:00-10:30 AM IST, line up IITG/Shiprocket/New Relic/INV95 introducers for Track B (holding actual intro forwards until Jan 5), review Thu DocSend drop-off, then send **Wave 1B** (6 funds: All In, Titan, AJVC, Together, DeVC, Cedar Hill) Fri by 10:30 AM IST.
@@ -23,22 +23,18 @@
 ### Eximius Ventures
 
 **To:** pitches@eximiusvc.com  
-**Subject:** Anvest: verified Indian AI research & wealth OS | $500K Pre-Seed
+**Subject:** Anvest: AI research & strategy terminal for India | $500K Pre-Seed
 
 Hi Pearl and team,
 
-Your pre-seed fintech and enterprise-AI focus matches **Anvest** (`anvest.in`): a document-grounded AI research and multi-asset wealth operating system built for Indian retail investors and SEBI-registered advisory desks.
+Your pre-seed fintech and applied-AI focus fits **Anvest** (`anvest.in`), an AI research and strategy terminal for Indian investors and SEBI advisory desks.
 
-I'm Harsh (IIT Guwahati; 7.5 years AI and distributed backend engineering at New Relic, Shiprocket, Weave and JLR). Over the past 12 months I bootstrapped Anvest solo across 6,120 NSE/BSE stocks, 5,324 mutual funds, 6,225 bonds, plain-English screening, 5-year Indian-cost backtesting and goal planning in one workflow.
+Users screen stocks in plain English, run 5-year Indian-cost backtests, paper-trade with virtual ₹1L, track theses, and ask filing-cited questions in one place. Because raw Indian filings break generic LLMs (Reliance XBRL period tags, 10x Adani Ports feed errors, corrupted City Union Bank scans), we repair source filings first and run all math in Python (50/50 XBRL audit match; 5,650-stock parity on Dec 7).
 
-Generic LLMs fail silently on Indian market data: Reliance Q4 XBRL tags full-year profit with quarter dates, secondary vendor feeds reported Adani Ports FY25 profit 10x too high (`₹1,09,197 Cr` vs `₹11,092 Cr` filed), and major bank PDFs hide corrupted text layers (City Union Bank). We solved that data layer first: 50/50 audited Q2 FY27 NSE XBRL match, 5,650-stock 0-diff parity on Dec 7 and deterministic Python code running every calculation.
-
-With ₹0 ad spend, genuine registered accounts grew ~5x since October to 156 (154 external, 105 activated [68%], 16 retained across 2+ weeks, 68% repeat AI research usage across 693 queries; excluding 29 disposable-domain test accounts). Paywall activation is gated strictly on commercial NSE/BSE redistribution licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA Desk design partners ahead of licensed checkout.
-
-Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon on an 18-month Institutional Seed milestone plan).
+I built Anvest solo in 12 months with ₹0 raised (IIT Guwahati; 7.5 yrs AI & backend at New Relic, Shiprocket, Weave, JLR). With ₹0 ads, accounts grew 5x since Oct to 156 (68% repeat AI usage). Checkout awaits NSE/BSE data licensing funded in this `$500K Pre-Seed` (`$3.5M` cap) while we onboard SEBI RA/IA design partners.
 
 Deck (ungated): `[DocSend Link /anvest-w1a -> Anvest_PreSeed_Deck.pdf]`  
-Could I show you a 20-minute live demo next week?
+Open to a 15-minute live demo next week?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -48,20 +44,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### All In Capital
 
 **To:** kb@allincapital.vc  
-**Subject:** Anvest: 12-month bootstrapped Indian wealth & filing AI OS | $500K Pre-Seed
+**Subject:** Anvest: solo-built Indian market terminal, 5x growth | $500K Pre-Seed
 
 Hi Kushal,
 
-You back technical founders at day zero before the market narrative is obvious; **Anvest** (`anvest.in`) is live after 12 months of bootstrapped engineering with ~5x account growth since October.
+You back technical founders at day zero; **Anvest** (`anvest.in`) is live after 12 months of solo engineering with ₹0 raised and 5x account growth since October.
 
-I'm Harsh (IIT Guwahati; 7.5 years AI and backend systems at New Relic, Shiprocket, Weave and JLR). Anvest gives 4.6 Cr active Indian investors and independent SEBI advisers institutional-caliber tools in plain language: filing-cited Q&A, editable multi-asset screens, Indian-cost backtesting and wealth planning across 6,120 stocks, 5,324 mutual funds and 6,225 bonds.
+Anvest puts the full investing workflow in one place for Indian retail investors and SEBI advisory firms: plain-English stock screening -> 5-year Indian-cost backtesting -> live paper trading -> thesis tracking, backed by filing-cited Q&A, mutual funds, bonds and wealth simulation. Raw Indian filings break standard chatbots silently (Reliance XBRL dates, 10x Adani Ports vendor errors, City Union Bank corrupted scans), so we repair filings first and keep every calculation inside Python code (50/50 XBRL match; 5,650-stock parity Dec 7).
 
-Why standard wrappers break here: Indian XBRL files mislabel annual periods (Reliance Q4), vendor feeds ship 10x errors (Adani Ports FY25 profit), and scanned bank filings fail standard OCR (City Union Bank). We built deterministic filing repair and sandboxed Python math underneath: 50/50 XBRL extraction match, 5,650-stock 0-diff parity on Dec 7 and 6.85M indexed passages.
-
-With ₹0 ad spend, we have 154 external accounts (105 activated, 16 retained 2+ weeks, 68% repeat AI usage across 693 queries). Paywall activation is gated strictly on commercial NSE/BSE licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA Desk design partners this week. Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon).
+At ₹0 ad spend, accounts reached 156 (68% repeat AI across 693 queries). Raising `$500K Pre-Seed` (`$3.5M` cap) to close commercial NSE/BSE licensing and convert SEBI RA/IA design partners into paid Desk teams (`₹2,999/seat`).
 
 Deck (ungated): `[DocSend Link /anvest-w1b -> Anvest_PreSeed_Deck.pdf]`  
-Would 20 minutes next week work for a live walkthrough?
+Could I show you a 15-minute live demo next week?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -71,20 +65,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### Titan Capital
 
 **To:** manik@titancapital.vc  
-**Subject:** Anvest: deterministic financial AI & wealth OS for India | $500K Pre-Seed
+**Subject:** Anvest: AI research & backtesting terminal for India | $500K Pre-Seed
 
 Hi Manik,
 
-Your technology investment team backs applied AI and Indian fintech infrastructure where **Anvest** (`anvest.in`) sits.
+Your applied AI and Indian fintech focus matches **Anvest** (`anvest.in`), an AI research and strategy terminal built solo over 12 months with ₹0 raised (IIT Guwahati; 7.5 yrs AI & backend at New Relic, Shiprocket, Weave, JLR).
 
-I'm Harsh (IIT Guwahati; 7.5 years AI & distributed systems at New Relic, Shiprocket, Weave and JLR). Over the last year I bootstrapped a complete multi-asset research and wealth operating system for Indian investors and SEBI-registered advisers: 6,120 stocks, 5,324 mutual funds, 6,225 bonds, AI screening, costed 5-year backtesting and goal planning.
+Investors and SEBI advisers can screen stocks in plain English, backtest 5 years with real Indian brokerage/STT/slippage, paper-trade with virtual capital, and ask filing-cited questions across equities, mutual funds and bonds. Generic LLMs fail on raw Indian data (Reliance XBRL period shifts, 10x Adani Ports profit mismatches, corrupted City Union Bank scans), so Anvest repairs filings first and runs all math in Python (50/50 XBRL match; 5,650-stock parity Dec 7).
 
-Raw Indian filings break off-the-shelf RAG: Reliance's XBRL tags annual numbers as single quarters, secondary feeds misquoted Adani Ports profit by 10x, and scanned bank PDFs like City Union Bank corrupt standard text extraction. At Anvest, repaired XBRL/OCR pipelines feed Python-sandboxed calculations so the LLM explains filings without ever guessing math: 50/50 audited XBRL match and 5,650-stock 0-diff parity verified Dec 7.
-
-With ₹0 ad spend, genuine accounts grew ~5x since October to 156 (105 activated, 16 active 2+ weeks, 68% repeat AI usage). Paywall activation is gated strictly on commercial NSE/BSE redistribution licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA Desk design partners ahead of licensed checkout. Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon).
+With ₹0 ads, accounts grew 5x since Oct to 156 (68% repeat AI). Raising `$500K Pre-Seed` (`$3.5M` cap) to fund NSE/BSE data licensing and scale paid SEBI Desk teams.
 
 Deck (ungated): `[DocSend Link /anvest-w1b -> Anvest_PreSeed_Deck.pdf]`  
-Open to a 20-minute live demo next week?
+Open to a 15-minute live walkthrough next week?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -94,20 +86,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### Inuka Capital
 
 **To:** pitch@inuka.vc  
-**Subject:** Anvest: automating Indian filing research for advisers & retail | $500K Pre-Seed
+**Subject:** Anvest: AI filing research & backtesting for Indian advisers | $500K Pre-Seed
 
 Hi Gautam and Raj,
 
-Anvest (`anvest.in`) replaces manual exchange-filing spreadsheets for Indian advisory desks and puts the same verified research tools in the hands of retail investors, fitting your India digitization thesis.
+**Anvest** (`anvest.in`) gives independent Indian advisory firms and active investors one clean terminal to research filings, screen stocks in plain English, cost-backtest ideas, paper-trade and track theses.
 
-I'm Harsh (IIT Guwahati; 7.5 years backend and AI engineering). Built solo over 12 months, Anvest unifies 6,120 stocks, 5,324 mutual funds, 6,225 bonds and 2.96M announcements: users ask a plain-English question, verify filing citations, build editable screens, run Indian-cost backtests and model wealth goals in one place.
+Built solo over 12 months (IIT Guwahati; 7.5 yrs AI & backend engineering), Anvest fixes raw Indian data traps before AI reads them: Reliance XBRL date tags, 10x Adani Ports profit errors and corrupted bank PDF scans (50/50 XBRL match; 5,650-stock parity Dec 7). Deterministic Python code runs every financial calculation so numbers never come from an LLM.
 
-We fixed the underlying data traps first: catching Reliance XBRL period shifts, 10x vendor profit errors on Adani Ports and corrupted PDF layers in City Union Bank. Verified on 50/50 Q2 FY27 XBRL filings, 30 major annual reports (Dec 5) and 5,650-stock 0-diff parity (Dec 7). With ₹0 marketing spend, genuine accounts grew ~5x since October to 156 (16 active 2+ weeks, 68% repeat AI users).
-
-Paywall activation is gated strictly on commercial NSE/BSE redistribution licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA Desk design partners ahead of checkout. Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon).
+With ₹0 marketing spend, live accounts grew 5x since October to 156 (16 active 2+ weeks, 68% repeat AI usage across 693 queries). Raising `$500K Pre-Seed` (`$3.5M` cap) for NSE/BSE commercial data licensing and SEBI RA/IA Desk expansion ahead of paid checkout.
 
 Deck (ungated): `[DocSend Link /anvest-w1a -> Anvest_PreSeed_Deck.pdf]`  
-Could we schedule a 20-minute product walkthrough?
+Would 15 minutes next week work for a live demo?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -117,20 +107,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### Gemba Capital
 
 **To:** info@gembacapital.in  
-**Subject:** Anvest: multi-asset verified AI & wealth OS (attention Adith) | $500K Pre-Seed
+**Subject:** Anvest: AI research & strategy terminal for India (attn Adith) | $500K Pre-Seed
 
 Hi Adith and Gemba team,
 
-Your pre-seed fintech and wealthtech conviction (including Wint Wealth) fits **Anvest** (`anvest.in`): a document-grounded AI research and multi-asset wealth operating system covering 6,120 stocks, 5,324 mutual funds, 6,225 bonds, costed backtests and goal planning.
+Your fintech conviction (including Wint Wealth) fits **Anvest** (`anvest.in`), an AI research and strategy terminal for Indian investors and SEBI advisory firms across stocks, mutual funds, bonds and wealth simulation.
 
-I'm Harsh (IIT Guwahati; 7.5 years AI & systems engineering at New Relic, Shiprocket, Weave and JLR). I spent 12 months building the deterministic filing layer underneath before seeking capital, catching errors that break retail tools (Reliance Q4 XBRL period drift, 10x Adani Ports feed errors, corrupted City Union Bank PDFs).
+I built Anvest solo over 12 months (IIT Guwahati; 7.5 yrs engineering at New Relic, Shiprocket, Weave, JLR) to solve the hard filing layer first: catching Reliance XBRL period shifts, 10x Adani Ports vendor profit errors and corrupted City Union Bank scans (50/50 XBRL match; 5,650-stock parity Dec 7). Users go from a plain-English screen to a 5-year Indian-cost backtest, live paper portfolio and tracked thesis in one account.
 
-Audits verify 50/50 Q2 FY27 XBRL match, 15,899 recovered cash-flow rows and 5,650-stock 0-diff parity (Dec 7). With ₹0 marketing spend, genuine accounts grew ~5x since October to 156 (16 active 2+ weeks, 68% repeat AI users). Paywall activation is gated strictly on commercial exchange licensing funded in this round; we are onboarding our founding SEBI RA/IA Desk partner cohort ahead of licensed checkout.
-
-Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon on fixed spend).
+With ₹0 ads, accounts grew 5x since Oct to 156 (68% repeat AI usage). Raising `$500K Pre-Seed` (`$3.5M` cap) for NSE/BSE data licensing and SEBI RA/IA Desk rollout (`₹2,999/seat`).
 
 Deck (ungated): `[DocSend Link /anvest-w1a -> Anvest_PreSeed_Deck.pdf]`  
-Would 20 minutes next week work for a live demo?
+Open to a 15-minute live walkthrough next week?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -140,20 +128,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### DeVC
 
 **To:** hello@devc.com  
-**Subject:** Anvest: 12-mo bootstrapped AI wealth OS, 156 real accounts | $500K Pre-Seed
+**Subject:** Anvest: solo-built AI terminal for Indian markets, 5x growth | $500K Pre-Seed
 
 Hi DeVC team,
 
-Operator-led AI and Indian fintech sit directly at the heart of what I built at **Anvest** (`anvest.in`).
+I'm Harsh (IIT Guwahati; 7.5 yrs AI & backend at New Relic, Shiprocket, Weave, JLR) and spent the past 12 months building **Anvest** (`anvest.in`) solo with ₹0 raised.
 
-I'm Harsh (IIT Guwahati; 7.5 years distributed systems & AI at New Relic, Shiprocket, Weave and JLR). Over the past 12 months I bootstrapped an AI research and multi-asset wealth operating system for Indian retail investors and independent SEBI advisers: filing-cited Q&A, editable screens, Indian-cost backtesting and portfolio planning across 6,120 stocks, 5,324 mutual funds and 6,225 bonds.
+Anvest connects plain-English stock screening -> 5-year Indian-cost backtesting -> live paper trading -> thesis tracking alongside filing-cited AI Q&A, mutual funds, bonds and wealth simulation. Because raw Indian filings break generic chatbots (Reliance XBRL date errors, 10x Adani Ports feed mismatches, corrupted bank PDF scans), we repair source filings first and run all calculations in Python (50/50 XBRL match; 5,650-stock parity Dec 7).
 
-Why generic AI breaks here: Reliance Q4 XBRL mislabels full-year numbers, secondary feeds missed Adani Ports FY25 profit by 10x, and scanned bank PDFs like City Union Bank scramble OCR. We engineered deterministic filing repair and sandboxed Python math underneath, verified across 50/50 XBRL audits and 5,650-stock 0-diff parity on Dec 7.
-
-With ₹0 ad spend, genuine registered accounts grew ~5x since October to 156 (154 external, 105 activated, 16 active 2+ weeks, 68% repeat AI users). Paywall activation is gated strictly on commercial NSE/BSE licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA Desk partners ahead of checkout. Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon).
+With ₹0 spent on ads, accounts grew 5x since Oct to 156 (16 active 2+ weeks, 68% repeat AI across 693 queries). Raising `$500K Pre-Seed` (`$3.5M` cap) for NSE/BSE licensing and SEBI RA/IA Desk expansion.
 
 Deck (ungated): `[DocSend Link /anvest-w1b -> Anvest_PreSeed_Deck.pdf]`  
-Would love to show you a 20-minute live demo next week.
+Would value 15 minutes for a live demo next week.
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -163,18 +149,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### AJVC (A Junior VC)
 
 **To:** team@ajuniorvc.com (alongside [ajuniorvc.com](https://www.ajuniorvc.com/) application)  
-**Subject:** Anvest: solo engineer, 12-mo live wealth & AI OS, ~5x account growth | $500K Pre-Seed
+**Subject:** Anvest: solo engineer, live market terminal, 5x account growth | $500K Pre-Seed
 
 Hi Aviral and AJVC team,
 
-I just submitted our application on the portal and wanted to share a direct note. I'm Harsh (IIT Guwahati; 7.5 years systems & AI engineering at New Relic, Shiprocket, Weave and JLR), building **Anvest** (`anvest.in`) so Indian retail investors operate with institutional-caliber research tools.
+Just submitted our application on the portal and wanted to add a direct note. I'm Harsh (IIT Guwahati; 7.5 yrs engineering at New Relic, Shiprocket, Weave, JLR) building **Anvest** (`anvest.in`), an AI research and strategy terminal for Indian markets.
 
-Bootstrapped solo over 12 months, Anvest unifies 6,120 stocks, 5,324 mutual funds, 6,225 bonds, editable screening, 5-year Indian-cost backtesting and wealth planning on top of repaired statutory filings. We solved real market data failures first: catching Reliance XBRL period shifts, 10x vendor profit bugs on Adani Ports and corrupted PDF scans like City Union Bank (50/50 XBRL audit match; 5,650-stock 0-diff parity on Dec 7; 6.85M Qdrant passages).
+Bootstrapped solo over 12 months with ₹0 raised, Anvest lets investors and SEBI advisers go from a plain-English stock screen to a 5-year costed backtest, simulated paper portfolio and thesis journal, backed by filing-cited Q&A, mutual funds and bonds. We repair broken Indian filings underneath first (Reliance XBRL dates, 10x Adani Ports errors, City Union Bank scans) with Python code executing every number (50/50 XBRL match; 5,650-stock parity Dec 7).
 
-With ₹0 ad spend, genuine accounts grew ~5x since October to 156 (154 external, 105 activated, 16 retained 2+ weeks, 68% repeat AI users). Paywall activation is gated strictly on commercial exchange licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA Desk partners this week. Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon).
+With ₹0 ads, live accounts grew 5x since Oct to 156 (68% repeat AI). Raising `$500K Pre-Seed` (`$3.5M` cap) for exchange licensing and SEBI Desk launch.
 
 Deck (ungated): `[DocSend Link /anvest-w1b -> Anvest_PreSeed_Deck.pdf]`  
-Happy to walk through the live platform anytime.
+Happy to show you a 15-minute live walkthrough anytime.
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -184,20 +170,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### Together Fund
 
 **To:** deals@together.fund  
-**Subject:** Anvest: code-verified vertical AI for Indian financial research | $500K Pre-Seed
+**Subject:** Anvest: Python-verified financial AI terminal for India | $500K Pre-Seed
 
 Hi Together team,
 
-Your thesis backing systems founders building AI-native vertical software matches **Anvest** (`anvest.in`): LLMs handle query intent and plain-English explanation, while deterministic Python code runs every financial formula and claim-ledger check against repaired exchange filings.
+Your focus on technical founders building vertical AI software fits **Anvest** (`anvest.in`): plain-English screening, 5-year Indian-cost backtests, live paper trading, thesis tracking and filing Q&A built solo over 12 months.
 
-Indian regulatory filings break naive RAG pipelines: Reliance XBRL swaps full-year and quarterly periods, secondary feeds showed 10x profit errors on Adani Ports FY25, and bank PDFs like City Union Bank hide garbled text layers. We fixed the ingestion and verification kernel first: 15,899 recovered cash-flow rows, 50/50 XBRL extraction match, 5,650-stock 0-diff parity (Dec 7) and 6.85M Qdrant passages.
+Generic LLMs break silently on Indian disclosures: Reliance XBRL tags annual columns with quarter dates, vendor feeds misreported Adani Ports FY25 profit 10x too high, and scanned bank PDFs like City Union Bank corrupt standard OCR. At Anvest, AI translates intent and explains filings while Python repairs disclosures and runs every calculation deterministically (50/50 XBRL match; 5,650-stock parity Dec 7).
 
-On top runs a live multi-asset workflow (6,120 stocks, 5,324 MFs, 6,225 bonds, AI screens, costed backtesting, goal planning) with ~5x account growth since October (156 real accounts, 16 active 2+ weeks, 68% repeat AI usage, ₹0 ad spend). Paywall activation is gated strictly on commercial exchange licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA Desk design partners ahead of checkout.
-
-Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon on fixed spend).
+With ₹0 ad spend, accounts grew 5x since Oct to 156 (68% repeat AI across 693 queries). Raising `$500K Pre-Seed` (`$3.5M` cap) to close NSE/BSE commercial data licensing and convert SEBI RA/IA design partners into paid Desk teams.
 
 Deck (ungated): `[DocSend Link /anvest-w1b -> Anvest_PreSeed_Deck.pdf]`  
-Open to a 20-minute technical walkthrough next week?
+Open to a 15-minute technical demo next week?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -207,18 +191,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### PointOne Capital
 
 **To:** mihir.jha@pointone.capital  
-**Subject:** Anvest: live Indian AI research & wealth OS, ~5x account growth | $500K Pre-Seed
+**Subject:** Anvest: live Indian research & strategy terminal, 5x growth | $500K Pre-Seed
 
 Hi Mihir,
 
-PointOne writes first cheques into technical founders with live product pull; over the past 12 months I bootstrapped **Anvest** (`anvest.in`), an AI research and multi-asset wealth operating system for Indian retail investors and SEBI-registered advisers.
+PointOne backs technical founders early with live product pull; over 12 months I solo-built **Anvest** (`anvest.in`), an AI research and strategy terminal for Indian investors and SEBI advisory desks.
 
-Live today with ₹0 outside capital: 6,120 stocks, 5,324 mutual funds, 6,225 bonds, 2.96M announcements, plain-English screening, costed Indian backtesting and wealth planning. We engineered past Indian filing bugs first (Reliance XBRL period shifts, 10x vendor errors on Adani Ports, corrupted City Union Bank PDFs), achieving 50/50 XBRL extraction match and 5,650-stock 0-diff parity on Dec 7.
+Live today with ₹0 raised: plain-English stock screening -> 5-year Indian-cost backtesting -> virtual paper trading -> thesis tracking, alongside filing-cited Q&A, mutual funds, bonds and wealth simulation. We repaired Indian filing traps underneath first (Reliance XBRL dates, 10x Adani Ports errors, corrupted City Union Bank scans) achieving 50/50 XBRL match and 5,650-stock parity on Dec 7.
 
-With ₹0 ad spend, genuine registered accounts grew ~5x since October to 156 (105 activated, 16 retained 2+ weeks, 68% repeat AI usage). Paywall activation is gated strictly on commercial NSE/BSE redistribution licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA Desk partners ahead of licensed checkout (`₹2,999/seat` Desk + Plus/Pro). Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon).
+With ₹0 spent on ads, live accounts grew 5x since Oct to 156 (68% repeat AI). Raising `$500K Pre-Seed` (`$3.5M` cap) to fund NSE/BSE data licensing and launch paid SEBI Desk (`₹2,999/seat`) + Retail Pro plans.
 
 Deck (ungated): `[DocSend Link /anvest-w1a -> Anvest_PreSeed_Deck.pdf]`  
-Could we do a 20-minute live demo next week?
+Could we do a 15-minute live demo next week?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -228,18 +212,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### PeerCapital
 
 **To:** info@peercapital.in  
-**Subject:** Anvest: research & wealth OS for 4.6 Cr Indian investors | $500K Pre-Seed
+**Subject:** Anvest: AI research & strategy terminal for Indian markets | $500K Pre-Seed
 
 Hi PeerCapital team,
 
-India has 4.6 Cr active NSE investors, yet clean filing research, multi-asset screening and Indian-cost backtesting remain trapped behind expensive institutional terminals. I built **Anvest** (`anvest.in`) over the past 12 months to close that gap.
+India has 4.6 Cr active investors, yet equity research, Indian-cost backtesting and paper-trade discipline remain scattered across spreadsheets and tips. I built **Anvest** (`anvest.in`) solo over 12 months to unify all four steps in one terminal.
 
-Ask Anvest Intelligence a question and it checks repaired exchange filings, executes calculations in a deterministic Python sandbox, builds editable screens and simulates 5-year portfolios with real Indian brokerage, STT and stamp duty across 6,120 stocks, 5,324 MFs and 6,225 bonds. We catch silent vendor bugs like 10x Adani Ports profit mismatches, Reliance XBRL date errors and corrupted bank PDFs (50/50 XBRL match; 5,650-stock 0-diff parity Dec 7).
+Users screen stocks in plain English, backtest 5 years with real brokerage/STT/slippage, paper-trade with ₹1L virtual cash, and track their thesis, backed by filing Q&A, mutual funds and bonds. Because raw Indian filings break generic AI (Reliance XBRL dates, 10x Adani Ports feed errors, corrupted bank scans), every calculation runs in Python on repaired filings (50/50 XBRL match; 5,650-stock parity Dec 7).
 
-With ₹0 marketing spend, genuine accounts grew ~5x since October to 156 (105 activated, 16 retained 2+ weeks, 68% repeat AI usage). Paywall activation is gated strictly on commercial exchange licensing funded in this round; we are onboarding our founding SEBI RA/IA Desk cohort ahead of checkout. Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon).
+With ₹0 ads, accounts grew 5x since Oct to 156 (68% repeat AI). Raising `$500K Pre-Seed` (`$3.5M` cap) for NSE/BSE data licensing and SEBI RA/IA Desk expansion.
 
 Deck (ungated): `[DocSend Link /anvest-w1a -> Anvest_PreSeed_Deck.pdf]`  
-Would appreciate 20 minutes to show you the live product.
+Would appreciate 15 minutes to show you the live product.
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -249,18 +233,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### Cedar Hill Capital
 
 **To:** hello@cedarhill.vc  
-**Subject:** Anvest: deterministic filing AI for SEBI BFSI firms & retail | $500K Pre-Seed
+**Subject:** Anvest: audit-ready AI terminal for SEBI BFSI firms | $500K Pre-Seed
 
 Hi Cedar Hill team,
 
-Your maiden AI-first BFSI fintech fund aligns squarely with the regulatory shift driving **Anvest** (`anvest.in`): SEBI's 16 Dec 2024 RA & IA Amendments (`SEBI/LAD-NRO/GN/2024/220` & `219`) make registered research analysts and investment advisers personally liable for AI output, making unverified LLM wrappers unusable for client research.
+Your BFSI fintech thesis aligns directly with the regulatory catalyst behind **Anvest** (`anvest.in`): SEBI's Dec 2024 RA & IA rules hold 3,900 advisory firms personally liable for AI errors, making generic chatbots unusable for client research.
 
-Over the past 12 months I bootstrapped a deterministic Indian financial data and Python calculation layer covering 6,120 stocks, 5,324 mutual funds, 6,225 bonds and 6.85M Qdrant passages. It repairs XBRL period mislabeling (Reliance), flags 10x secondary feed errors (Adani Ports) and bypasses corrupted bank PDFs (City Union Bank), passing 50/50 XBRL audits and 5,650-stock 0-diff parity (Dec 7).
+Built solo over 12 months (IIT Guwahati; 7.5 yrs engineering at New Relic, Shiprocket, Weave, JLR), Anvest repairs raw Indian filings first (Reliance XBRL period dates, 10x Adani Ports profit mismatches, corrupted City Union Bank PDFs) and runs all calculations in Python (50/50 XBRL match; 5,650-stock parity Dec 7). On top sits a complete workflow: plain-English screening, 5-year Indian-cost backtesting, paper trading, filing Q&A, mutual funds and bonds.
 
-With ₹0 ad spend, genuine accounts grew ~5x since October to 156 (105 activated, 16 active 2+ weeks, 68% repeat AI users). Paywall activation is gated strictly on commercial NSE/BSE licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA firms for **Anvest Desk** (`₹2,999/seat/mo`). Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon).
+With ₹0 ads, accounts grew 5x since Oct to 156 (68% repeat AI). Raising `$500K Pre-Seed` (`$3.5M` cap) for NSE/BSE licensing and SEBI Desk launch (`₹2,999/seat`).
 
 Deck (ungated): `[DocSend Link /anvest-w1b -> Anvest_PreSeed_Deck.pdf]`  
-Could I walk you through a live 20-minute demo?
+Could I walk you through a 15-minute live demo?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -269,20 +253,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 
 ## Template A: other Track A current-round funds
 
-**Subject:** Anvest: document-grounded Indian AI research & wealth OS | $500K Pre-Seed
+**Subject:** Anvest: AI research & strategy terminal for Indian markets | $500K Pre-Seed
 
 Hi [FIRST NAME / TEAM],
 
-[Use the specific, verified opener from this fund's tracker row, in your own words.]
+[Use the specific, curated opener from this fund's tracker row, in your own words.]
 
-I'm Harsh (IIT Guwahati; 7.5 years AI & distributed backend at New Relic, Shiprocket, Weave and JLR). Over the past 12 months I bootstrapped **Anvest** (`anvest.in`) across 6,120 stocks, 5,324 mutual funds, 6,225 bonds, AI screening, Indian-cost backtesting and goal planning on one verified filing layer.
+I'm Harsh (IIT Guwahati; 7.5 yrs AI & backend at New Relic, Shiprocket, Weave, JLR). Over the past 12 months I built **Anvest** (`anvest.in`) solo with ₹0 raised: plain-English stock screening, 5-year Indian-cost backtesting, paper trading, thesis tracking and filing-cited AI across stocks, mutual funds and bonds.
 
-We fixed Indian filing traps underneath first (Reliance XBRL period shifts, 10x vendor errors on Adani Ports, corrupted bank PDFs like City Union Bank), hitting 50/50 audited XBRL extraction and 5,650-stock 0-diff parity on Dec 7. With ₹0 ad spend, genuine accounts grew ~5x since October to 156 (105 activated, 16 active 2+ weeks, 68% repeat AI users). Paywall activation is gated strictly on commercial NSE/BSE licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA Desk partners ahead of checkout.
-
-Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon on fixed spend) to secure exchange data licensing, file SEBI RA registration and scale Desk (`₹2,999/seat`) + retail Plus/Pro plans.
+We fixed broken Indian filings first (Reliance XBRL dates, 10x Adani Ports errors, City Union Bank corrupted scans) with Python running every calculation (50/50 XBRL match; 5,650-stock parity Dec 7). With ₹0 ads, accounts grew 5x since Oct to 156 (68% repeat AI usage). Raising `$500K Pre-Seed` (`$3.5M` cap) to activate NSE/BSE licensing and launch paid SEBI Desk (`₹2,999/seat`) + Retail Pro plans.
 
 Deck (ungated): `[DocSend Link -> Anvest_PreSeed_Deck.pdf]`  
-Could I show you the live platform for 20 minutes next week?
+Open to a 15-minute live demo next week?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -293,9 +275,9 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 
 Use the official fintech application linked from [Rainmatter](https://rainmatter.com/), with an ungated DocSend link or `Anvest_PreSeed_Deck.pdf`. Adapt to the form's exact questions; do not submit parallel duplicate pitches to founders.
 
-Anvest (`anvest.in`) gives everyday Indian investors and independent SEBI advisers the research workflow institutions use, in plain language: filing-cited Q&A, editable multi-asset screens, costed 5-year Indian backtests, paper trading and goal planning across 6,120 stocks, 5,324 mutual funds and 6,225 bonds. Built solo over 12 months with deterministic XBRL/OCR filing repair (50/50 audited XBRL match; 5,650-stock 0-diff parity Dec 7). Genuine accounts grew ~5x since October to 156 with ₹0 ad spend (105 activated, 16 active 2+ weeks, 68% repeat AI users). Paywall activation awaits commercial NSE/BSE data licensing funded in this round while we onboard our founding SEBI RA/IA Desk design-partner cohort. Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon on fixed spend) to secure exchange licensing and switch on Desk + Plus/Pro checkout.
+Anvest (`anvest.in`) is India's AI research and strategy terminal: investors and SEBI advisers go from a plain-English stock screen to a 5-year Indian-cost backtest, virtual paper portfolio and thesis journal, alongside filing-cited Q&A, mutual funds, bonds and wealth simulation. Built solo over 12 months on repaired NSE/BSE filings and Python math (50/50 XBRL match; 5,650-stock parity Dec 7). With ₹0 ads, live accounts grew 5x since Oct to 156 (16 active 2+ weeks, 68% repeat AI across 693 queries). Raising `$500K Pre-Seed` (`$3.5M` cap) to close NSE/BSE licensing and scale SEBI Desk (`₹2,999/seat`) + Retail Pro checkout.
 
-Addressing ecosystem adjacency directly: Tijori covers structured fundamentals and timelines, and Streak covers technical rules. Anvest connects plain-language filing research to multi-asset screens, costed backtesting and retail wealth planning in one non-day-trading account. Any commercial broker pilot stays a separate discussion.
+Ecosystem note: Tijori covers structured fundamentals and Streak covers technical rules; Anvest connects filing-cited Q&A, natural-language multi-asset screening, costed backtesting and wealth simulation in one non-execution workflow. Any Kite MCP pilot stays a separate technical track.
 
 ---
 
@@ -303,17 +285,17 @@ Addressing ecosystem adjacency directly: Tijori covers structured fundamentals a
 
 Use only with a verified business-development contact or introduction. Rewrite the ecosystem page of `Anvest_Strategic_Integration_Deck` before approaching brokers other than Zerodha.
 
-**Subject:** Answers from filings for your users: a small read-only pilot proposal
+**Subject:** Filing-cited Q&A for your users: small read-only pilot proposal
 
 Hi [FIRST NAME],
 
-I'm Harsh, founder of **Anvest** (`anvest.in`). It answers questions about Indian companies from repaired exchange filings and runs calculations in sandboxed Python, then lets users screen, cost-backtest and paper-trade ideas.
+I'm Harsh, founder of **Anvest** (`anvest.in`). We answer company questions directly from repaired Indian exchange filings, run all financial math in Python, and connect plain-English screening to costed backtesting and paper trading.
 
-[One specific observation about this broker's product and why verified filing Q&A helps its users.]
+[One specific observation about this broker's product and why filing-cited answers help its users.]
 
-I'd like to explore a small, opted-in, read-only pilot judged on answer accuracy, tiered p95 latency, cost per question and repeat use against thresholds your team sets. No integration exists today, and any partner endpoint would be built strictly to your agreed scope and security review.
+I'd like to explore a small, opted-in, read-only pilot judged on answer accuracy, latency, per-query cost and repeat engagement against SLAs you set. No live integration exists today; any partner endpoint would follow your scope and security review.
 
-The concise 6-slide proposal (`Anvest_Strategic_Integration_Deck.pdf`) is attached. Would 20 minutes with your product or engineering team be useful?
+Attached is a 6-slide proposal (`Anvest_Strategic_Integration_Deck.pdf`). Open to 20 minutes with your engineering or product team?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -326,13 +308,13 @@ Send only to people who actually know your work.
 
 Hi [INTRODUCER],
 
-Do you know [INVESTOR / ANGEL] closely enough to introduce us? I spent the past year building **Anvest** (`anvest.in`), a document-grounded AI research and multi-asset wealth OS for Indian investors and SEBI-registered advisers, and we are opening our `$500K Pre-Seed` (`$3.5M` cap). [One sentence on verified fit.]
+Do you know [INVESTOR / ANGEL] closely enough to introduce us? I spent the last 12 months building **Anvest** (`anvest.in`), an AI research and strategy terminal for Indian markets, and we are opening our `$500K Pre-Seed` (`$3.5M` cap). [One sentence on fit.]
 
-If you are comfortable, feel free to forward this note:
+If comfortable, feel free to forward this blurb:
 
-"Harsh (IIT Guwahati; 7.5 yrs AI & backend engineering at New Relic, Shiprocket, Weave, JLR) bootstrapped [anvest.in](https://anvest.in) solo over 12 months: filing-cited Q&A, screening, 5-year Indian-cost backtests and wealth planning across 6,120 stocks, 5,324 MFs and 6,225 bonds. Built on deterministic XBRL/OCR repair (50/50 XBRL audit match; 5,650-stock 0-diff parity on Dec 7). With ₹0 ad spend, genuine accounts grew ~5x since Oct to 156 (105 activated, 16 active 2+ weeks, 68% repeat AI users) while founding SEBI Desk partner onboarding is underway. Raising `$500K` (`$3.5M` cap; 36-mo cash horizon) to activate licensing & paid Desk/Plus plans. Ungated deck: `[DocSend Link]` (Pre-Seed PDF attached)."
+"Harsh (IIT Guwahati; 7.5 yrs AI & backend at New Relic, Shiprocket, Weave, JLR) built [anvest.in](https://anvest.in) solo over 12 months: plain-English stock screening -> 5Y Indian-cost backtesting -> live paper trading -> thesis tracking + filing-cited AI across stocks, mutual funds and bonds. Repaired XBRL/OCR filings and Python math underneath (50/50 XBRL match; 5,650-stock parity Dec 7). Accounts grew 5x since Oct to 156 with ₹0 ads (68% repeat AI). Raising `$500K Pre-Seed` (`$3.5M` cap) to activate NSE/BSE licensing and SEBI Desk rollout. Deck: `[DocSend Link]` (`Anvest_PreSeed_Deck.pdf` attached)."
 
-No problem at all if you don't know them closely enough.
+No worries at all if you don't know them well enough.
 
 Harsh
 
@@ -340,15 +322,15 @@ Harsh
 
 ## Template E: multi-stage VC relationship (no stage apology)
 
-**Subject:** Anvest: verified Indian AI research & wealth OS | quick intro
+**Subject:** Anvest: AI research & strategy terminal for India | intro
 
 Hi [FIRST NAME],
 
-I spent the past 12 months bootstrapping **Anvest** (`anvest.in`), a document-grounded AI financial intelligence and multi-asset wealth operating system for India's 4.6 Cr active investors and 3,900+ SEBI-registered advisory entities. [One verified thesis connection to this partner.]
+Over the past 12 months I built **Anvest** (`anvest.in`) solo to solve a clear gap for India's 4.6 Cr investors and 3,900+ SEBI advisory firms: one terminal where plain-English stock screening flows straight into 5-year Indian-cost backtesting, paper trading, thesis tracking and filing-cited AI across stocks, mutual funds and bonds. [One thesis link to this partner.]
 
-Rather than wrapping an LLM over noisy vendor APIs, we fixed the statutory Indian filing layer first (catching Reliance XBRL period shifts, 10x Adani Ports vendor mismatches and corrupted bank PDFs like City Union Bank) and put Python code in charge of every calculation. With ₹0 ad spend, external accounts grew ~5x since October to 154 (105 activated, 16 active 2+ weeks, 68% repeat AI users). Paywall activation is gated strictly on commercial NSE/BSE redistribution licensing while our founding SEBI RA/IA Desk cohort onboards.
+Generic LLMs break silently on raw Indian filings (Reliance XBRL dates, 10x Adani Ports vendor errors, corrupted bank PDF scans), so Anvest repairs source filings first and runs every calculation in Python. With ₹0 ads, live accounts grew 5x since Oct to 156 (68% repeat AI across 693 queries).
 
-We are raising our `$1.5M` Institutional Seed case (`$500K-$1.5M+` flexible) to complete exchange data licensing, file SEBI RA registration and scale Desk (`₹2,999/seat`), broker APIs and consumer Plus/Pro inside India's `$255M` SAM / `$1.3B` TAM. Deck: `[DocSend Link -> Anvest_Seed_TrackB_Deck.pdf]`. Would value 20 minutes for a live demo.
+We are raising `$1.5M` Seed (`$500K-$1.5M+` flexible) to activate NSE/BSE commercial licensing and scale SEBI RA/IA Desk teams (`₹2,999/seat`), Retail Pro and broker APIs inside India's `$255M` SAM / `$1.3B` TAM. Deck: `[DocSend Link -> Anvest_Seed_TrackB_Deck.pdf]`. Open to 20 minutes for a live demo?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -358,18 +340,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ## Template F: Elevation Capital
 
 **Route:** Official pitch form at [elevationcapital.com/pitch](https://www.elevationcapital.com/pitch) (plus warm intro where available).  
-**Subject:** Anvest: document-grounded AI research & wealth OS for India's 4.6 Cr investors
+**Subject:** Anvest: AI research & strategy terminal for India's 4.6 Cr investors
 
 Hi [Name],
 
-Institutions have analysts, terminals and quant desks; 4.6 Cr active Indian investors and independent advisers rely on scattered PDFs and conflicted feeds. Over the past 12 months I built **Anvest** (`anvest.in`) to close that gap: one verified workspace unifying filing-cited AI Q&A, multi-asset screening (6,120 stocks, 5,324 MFs, 6,225 bonds), 5-year Indian-cost backtesting and goal planning.
+Institutions have analysts and quant terminals; India's 4.6 Cr investors and independent SEBI advisers rely on messy PDFs, spreadsheets and tips. Over 12 months I built **Anvest** (`anvest.in`) solo to unify the full workflow: plain-English stock screening -> 5-year Indian-cost backtesting -> simulated paper trading -> tracked thesis journal + filing-cited AI across stocks, mutual funds and bonds.
 
-Beneath the UI sits a year of deterministic financial data engineering: 15,899 recovered cash-flow rows, 3,608 flagged vendor conflicts (including 10x Adani Ports profit bugs and Reliance XBRL period errors), 50/50 Q2 FY27 XBRL match and 5,650-stock 0-diff parity verified Dec 7. Python code executes every calculation so the LLM never guesses figures.
+Why chat wrappers fail here: raw Indian filings break standard LLMs (Reliance XBRL swaps annual and quarterly dates, vendor feeds misreported Adani Ports profit by 10x, City Union Bank scans hide corrupted text layers). Anvest repairs filings first and runs all math in Python (50/50 XBRL match; 5,650-stock parity Dec 7).
 
-With ₹0 marketing spend, genuine registered accounts grew ~5x since October to 156 (105 activated, 16 active 2+ weeks, 68% repeat AI usage). Paywall activation awaits commercial exchange data licensing funded in this round while we onboard our founding SEBI RA/IA Desk partner cohort. Our Phase-1 operating model reaches ₹80.62 Cr (`$8.7M`) ARR by capturing just 3.4% of India's `$255M` SAM (`$1.3B` TAM), leaving substantial headroom across broker APIs, AIFs and regulated baskets. Raising `$500K-$1.5M+` Pre-Seed/Seed (`$1.5M` Seed model reaches ₹1.69 Cr M18 ARR and M40 break-even).
+With ₹0 ads, accounts grew 5x since Oct to 156 (16 active 2+ weeks, 68% repeat AI across 693 queries). Under Dec 2024 SEBI AI liability rules, 3,900 advisory firms need audit-ready tools right now. Raising `$500K-$1.5M+` Pre-Seed/Seed (`$1.5M` modeled Seed reaches ₹1.69 Cr M18 ARR inside India's `$255M` SAM / `$1.3B` TAM; Phase-1 baseline ₹80.62 Cr Y5 ARR).
 
-Deck (ungated Track B link): `[DocSend Link -> Anvest_Seed_TrackB_Deck.pdf]`  
-Could I show you a 20-minute live demo?
+Deck: `[DocSend Link -> Anvest_Seed_TrackB_Deck.pdf]`  
+Open to 20 minutes for a live walkthrough?
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -379,17 +361,17 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ## Template G: Accel Atoms AI
 
 **Route:** Apply through [Accel Atoms](https://atoms.accel.com/apply) (plus India partner warm intro).  
-**Subject:** Anvest: code-verified financial AI & wealth OS for India
+**Subject:** Anvest: Python-verified AI research & strategy terminal for India
 
 Hi Atoms team,
 
-I'm applying with **Anvest** (`anvest.in`), a document-grounded AI research and multi-asset wealth operating system built solo over 12 months for Indian retail investors and SEBI-registered advisers. Users go from a filing question to an editable screen, a costed 5-year backtest and goal planning across 6,120 stocks, 5,324 MFs and 6,225 bonds.
+I'm applying with **Anvest** (`anvest.in`), an AI research and strategy terminal built solo over 12 months for Indian investors and SEBI advisory desks. Users go from a plain-English stock screen to a 5-year Indian-cost backtest, live paper trade and thesis journal, backed by filing-cited Q&A, mutual funds, bonds and wealth simulation.
 
-Why the architecture matters: Indian exchange filings break standard LLM pipelines (Reliance XBRL swaps full-year and quarter dates, secondary feeds shipped 10x Adani Ports profit errors, scanned bank PDFs like City Union Bank scramble OCR). We built XBRL/OCR trust gates, 6.85M Qdrant passages, deterministic Python math and 11,600+ automated tests (50/50 XBRL extraction match; 5,650-stock 0-diff parity Dec 7).
+Technical differentiation: Indian disclosures break generic RAG pipelines (Reliance XBRL dates, 10x Adani Ports feed errors, corrupted City Union Bank scans). Anvest repairs XBRL and PDF OCR layers first, keeping every ratio and backtest calculation strictly inside Python (50/50 XBRL match; 5,650-stock parity Dec 7).
 
-With ₹0 ad spend, genuine accounts grew ~5x since October to 156 (105 activated, 16 active 2+ weeks, 68% repeat AI usage). Paywall activation awaits commercial NSE/BSE data licensing funded in this round while we onboard our founding SEBI RA/IA Desk design partners. Raising `$500K-$1.5M+` Seed (`$1.5M` Seed plan scales Desk, broker MCP & hiring with M40 break-even).
+With ₹0 ads, accounts grew 5x since Oct to 156 (68% repeat AI usage). Raising `$500K-$1.5M+` Seed (`$1.5M` model scales Desk teams, broker APIs and engineering) ahead of NSE/BSE licensing checkout.
 
-Deck (ungated Track B link): `[DocSend Link -> Anvest_Seed_TrackB_Deck.pdf]`
+Deck: `[DocSend Link -> Anvest_Seed_TrackB_Deck.pdf]`
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -402,11 +384,11 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 
 Hi [Introducer],
 
-Would you be comfortable introducing me to [Blume partner/principal], if you know them closely enough? I built **Anvest** (`anvest.in`) solo over the past 12 months: a verified AI research and multi-asset wealth OS serving India's 4.6 Cr active equity investors and SEBI-registered advisory desks.
+Could you introduce me to [Blume partner/principal] if you know them well enough? I built **Anvest** (`anvest.in`) solo over the past 12 months: India's AI research and strategy terminal connecting plain-English stock screening, 5-year Indian-cost backtesting, paper trading, filing Q&A, mutual funds and bonds in one account.
 
-We fixed the underlying Indian filing pipeline first (50/50 XBRL extraction match, 5,650-stock 0-diff parity on Dec 7, sandboxed Python calculation engine), grew ~5x to 156 genuine accounts with ₹0 ad spend (16 retained 2+ weeks, 68% repeat AI users) and are onboarding our founding SEBI Desk partner cohort ahead of licensed checkout. Would value sharing our Track B Seed roadmap (`[DocSend Link -> Anvest_Seed_TrackB_Deck.pdf]`).
+We repaired raw Indian filings and kept all financial math in Python first (50/50 XBRL match; 5,650-stock parity Dec 7), grew 5x since Oct to 156 accounts with ₹0 ads (68% repeat AI), and are onboarding SEBI RA/IA design partners ahead of licensed checkout. Happy to share our Seed roadmap (`[DocSend Link -> Anvest_Seed_TrackB_Deck.pdf]`).
 
-Totally fine if you don't know them closely enough.
+No worries if you don't know them closely enough.
 
 Harsh
 
@@ -417,17 +399,17 @@ Harsh
 ### Track B1: General Catalyst India (GC Seed / Venture Highway)
 
 **Route:** Warm introduction to GC India partners (Neeraj Arora, Priya Mohan, Anand Chandrasekaran) firing **Mon Jan 5, 2027**.  
-**Subject:** `Anvest: India's verified AI financial intelligence & wealth OS`
+**Subject:** `Anvest: India's AI research & strategy terminal`
 
 Hi [Name],
 
-General Catalyst's `$5B` commitment to applied AI and fintech in India lines up closely with what I bootstrapped over the past 12 months at **Anvest** (`anvest.in`).
+General Catalyst's `$5B` applied-AI commitment in India fits **Anvest** (`anvest.in`), which I built solo over the past 12 months (IIT Guwahati; 7.5 yrs AI & backend at New Relic, Shiprocket, Weave, JLR).
 
-4.6 Cr active Indian NSE investors and 3,900+ SEBI-registered advisory firms still make capital-allocation decisions on broken vendor data and noisy tips. Anvest combines a deterministic statutory filing layer (6,120 stocks, 5,324 mutual funds, 6,225 bonds, 6.85M filing passages) with a sandboxed Python calculation kernel so AI never invents financial numbers.
+4.6 Cr active Indian investors and 3,900+ SEBI advisory firms have no single terminal connecting verified company research to strategy validation. Anvest lets users screen stocks in plain English, run 5-year Indian-cost backtests, paper-trade with virtual capital, track theses and inspect mutual funds and bonds on top of repaired exchange filings and Python math (50/50 XBRL match; 5,650-stock parity Dec 7).
 
-We caught real failures other platforms miss (Reliance XBRL period shifts, 10x Adani Ports profit bugs, corrupted bank PDF scans on City Union Bank) and grew ~5x to 156 genuine accounts (105 activated, 16 active 2+ weeks, 68% repeat AI users, ₹0 ad spend). Paywall activation is gated strictly on commercial NSE/BSE redistribution licensing while we onboard founding SEBI Desk design partners. We are raising `$1.5M` Seed (`$500K-$1.5M+` flexible, scaling across India's `$255M` SAM / `$1.3B` TAM; Phase-1 3.4% SAM baseline reaches ₹80.62 Cr Y5 ARR).
+With ₹0 ads, accounts grew 5x since Oct to 156 (68% repeat AI across 693 queries). Raising `$1.5M` Seed (`$500K-$1.5M+` flexible) for commercial NSE/BSE licensing and SEBI RA/IA Desk scaling across India's `$255M` SAM / `$1.3B` TAM (Phase-1 Y5 baseline ₹80.62 Cr ARR).
 
-Deck (ungated Track B link): `[DocSend Link /anvest-gc -> Anvest_Seed_TrackB_Deck.pdf]`  
+Deck: `[DocSend Link /anvest-gc -> Anvest_Seed_TrackB_Deck.pdf]`  
 Open to 20 minutes for a live demo this week?
 
 Harsh Bhardwaj  
@@ -438,15 +420,15 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### Track B2: Ribbit Capital
 
 **Route:** Warm fintech founder / operator introduction firing **Mon Jan 5, 2027** (post-holiday US partner return).  
-**Subject:** `Anvest: verified research & wealth OS on top of India's market rails`
+**Subject:** `Anvest: AI research & strategy terminal for India's 4.6 Cr investors`
 
 Hi [Name],
 
-Indian brokers solved order execution for 4.6 Cr investors, yet serious investment research, cross-asset diagnostics and SEBI-compliant decision tooling remain fragmented across spreadsheets and broken data feeds.
+Indian brokers solved order execution for 4.6 Cr retail investors, yet research, backtesting and SEBI-compliant advisory workflows remain trapped in PDFs and spreadsheets.
 
-Over the past 12 months I solo-built **Anvest** (`anvest.in`, 7.5 yrs AI & systems at New Relic, Shiprocket, JLR; IIT Guwahati): a multi-asset wealth and research OS spanning 6,120 stocks, 5,324 mutual funds, 6,225 bonds, 5-year Indian-cost backtesting and filing-cited AI Q&A. Because Indian statutory filings break standard RAG (10x Adani Ports vendor profit errors, Reliance XBRL period shifts, corrupted City Union Bank scans), every calculation runs in deterministic Python against repaired NSE/BSE filings (50/50 XBRL match; 5,650-stock 0-diff parity).
+I built **Anvest** (`anvest.in`) solo over 12 months (IIT Guwahati; 7.5 yrs AI & backend at New Relic, Shiprocket, Weave, JLR): plain-English screening -> 5-year Indian-cost backtesting -> live paper trading -> thesis journal, backed by filing Q&A, mutual funds, bonds and wealth simulation. We repair broken Indian XBRL and scanned bank PDFs first and run all financial math in Python (50/50 XBRL match; 5,650-stock parity).
 
-Traction with ₹0 ad spend: 156 genuine accounts (~5x since Oct, 105 activated, 16 retained 2+ weeks, 68% repeat AI users) alongside SEBI's 16 Dec 2024 AI liability mandate (`SEBI/LAD-NRO/GN/2024/220`) pushing 3,900+ advisory firms toward audit-grade research software. Would love 20 minutes to show you the live product and share our `$1.5M` Seed plan (`[DocSend Link /anvest-ribbit -> Anvest_Seed_TrackB_Deck.pdf]`).
+With ₹0 ads, live accounts grew 5x since Oct to 156 (68% repeat AI) while SEBI's Dec 2024 AI liability mandate pushes 3,900+ advisory firms toward audit-ready software. Would love 20 minutes to demo live and share our `$1.5M` Seed plan (`[DocSend Link /anvest-ribbit -> Anvest_Seed_TrackB_Deck.pdf]`).
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -456,18 +438,18 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### Track B3: Nexus Venture Partners
 
 **Route:** Warm technical founder / IIT / New Relic introduction firing **Mon Jan 5, 2027**.  
-**Subject:** `Anvest: deterministic XBRL/PDF engine + AI wealth OS for Indian markets`
+**Subject:** `Anvest: Python-verified financial AI terminal for Indian markets`
 
 Hi [Name],
 
-Indian financial data breaks naive AI systems silently: Reliance Q4 XBRL tags annual profits as a single quarter, vendor APIs printed Adani Ports FY25 profit 10x too high, and scanned bank results like City Union Bank scramble OCR text layers.
+Raw Indian exchange data breaks standard LLMs silently: Reliance XBRL mixes annual and quarterly dates, vendor feeds misreported Adani Ports profit 10x too high, and scanned bank PDFs like City Union Bank scramble text extraction.
 
-I spent the past 12 months solo-engineering **Anvest** (`anvest.in`, ex-New Relic, Shiprocket, Weave, JLR; IIT Guwahati) from the ground up around verification first: repaired XBRL/OCR ingestion across 2.96M announcements and 6.85M Qdrant passages, a deterministic Python sandbox that executes all financial math, 50/50 Q2 FY27 XBRL match and 5,650-stock 0-diff parity (Dec 7).
+I spent 12 months building **Anvest** (`anvest.in`, ex-New Relic, Shiprocket, Weave, JLR; IIT Guwahati) around deterministic data repair and Python math first (50/50 XBRL match; 5,650-stock parity Dec 7). On top sits a complete investor and advisor loop: plain-English stock screening -> 5-year Indian-cost backtesting -> live paper trading -> thesis journal, plus filing Q&A, mutual funds and bonds.
 
-That technical core powers a live multi-asset research and wealth OS across 6,120 stocks, 5,324 mutual funds and 6,225 bonds. With ₹0 marketing spend, genuine accounts grew ~5x since Oct to 156 (105 activated, 16 retained 2+ weeks, 68% repeat AI users), while onboarding our founding SEBI RA/IA Desk partner cohort ahead of licensed checkout. Raising `$1.5M` Seed (`$500K-$1.5M+` flexible, reaching ₹1.69 Cr M18 ARR and M40 break-even) to activate commercial licensing and scale paid Desk + retail Plus/Pro inside India's `$255M` SAM / `$1.3B` TAM.
+With ₹0 ads, accounts grew 5x since Oct to 156 (68% repeat AI across 693 queries). Raising `$1.5M` Seed (`$500K-$1.5M+` flexible) to activate NSE/BSE licensing and scale SEBI Desk (`₹2,999/seat`) + Retail Pro inside India's `$255M` SAM / `$1.3B` TAM.
 
-Deck (ungated Track B link): `[DocSend Link /anvest-nexus -> Anvest_Seed_TrackB_Deck.pdf]`  
-Would value 20 minutes to walk through the architecture and live app.
+Deck: `[DocSend Link /anvest-nexus -> Anvest_Seed_TrackB_Deck.pdf]`  
+Would value 20 minutes for a live technical walkthrough.
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -477,15 +459,15 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 ### Track B4: Lightspeed India Partners (Zomint-Aware Brief)
 
 **Route:** Warm India fintech/AI partner intro firing **Mon Jan 5, 2027** (respecting Lightspeed's Oct 2026 Zomint ₹36 Cr Seed co-lead).  
-**Subject:** `Anvest: self-directed AI research OS & SEBI Desk infra (zero advisory overlap)`
+**Subject:** `Anvest: self-directed AI terminal & SEBI Desk infra (zero advisory overlap)`
 
 Hi [Name],
 
-I know Lightspeed co-led Zomint in Oct 2026 for human-led wealth management; **Anvest** (`anvest.in`) sits on the complementary software-infrastructure side with zero advisory or AUM conflict. We do not manage money or offer human advisory: Anvest builds self-directed multi-asset research software for retail investors and B2B workflow tooling (**Anvest Desk**) for independent SEBI RAs/IAs navigating SEBI's 16 Dec 2024 AI liability rules.
+I know Lightspeed co-led Zomint for human-led wealth management; **Anvest** (`anvest.in`) is pure self-directed software infrastructure with zero AUM or human-advisory overlap.
 
-Over 12 months bootstrapped (ex-New Relic, Shiprocket, JLR; IIT Guwahati), I solved underlying Indian filing failures (Reliance XBRL period shifts, 10x Adani Ports vendor profit errors, corrupted City Union Bank scans) across 6,120 stocks, 5,324 MFs, 6,225 bonds and 6.85M filing passages (50/50 XBRL match; 5,650-stock 0-diff parity). Genuine accounts grew ~5x since Oct to 156 (105 activated, 16 active 2+ weeks, 68% repeat AI users, ₹0 ad spend) while onboarding our founding SEBI Desk partner cohort.
+We give retail investors and independent SEBI RAs/IAs navigating Dec 2024 AI liability rules one terminal to screen stocks in plain English, backtest 5 years with real Indian costs, paper-trade, track theses and query repaired exchange filings across stocks, mutual funds and bonds (50/50 XBRL match; 5,650-stock parity Dec 7). Built solo in 12 months (ex-New Relic, Shiprocket, JLR; IIT Guwahati) and grew 5x since Oct to 156 accounts with ₹0 ads (68% repeat AI).
 
-If independent research and SEBI Desk software fits outside existing portfolio bounds, I would love 20 minutes to show you the live product (`[DocSend Link /anvest-lsip -> Anvest_Seed_TrackB_Deck.pdf]`).
+If self-directed research tooling and SEBI Desk infra fits alongside your portfolio, I'd love 20 minutes to demo live (`[DocSend Link /anvest-lsip -> Anvest_Seed_TrackB_Deck.pdf]`).
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -496,16 +478,16 @@ harsh@anvest.in · [anvest.in](https://anvest.in)
 
 **Route:** Official form at [ycombinator.com/apply](https://www.ycombinator.com/apply) on Sat Dec 12 (never cold-email `apply@ycombinator.com`; standard deal `$125K` for `7%` post-money SAFE + `$375K` uncapped MFN SAFE).
 
-- **Describe what your company does in 50 characters or less (42 chars):**  
-  `Verified AI research & wealth OS for India`
+- **Describe what your company does in 50 characters or less (43 chars):**  
+  `AI research & strategy terminal for India`
 - **What is your company going to make? Why do you need to make it?**  
-  Anvest (`anvest.in`) is a document-grounded AI research, screening, backtesting and wealth planning OS for India's 4.6 Cr active equity investors and 3,900+ SEBI-registered advisory firms. Today retail tools wrap LLMs over broken vendor APIs that fail silently on Indian statutory filings (Reliance XBRL mixes annual and quarterly numbers; secondary feeds misreported Adani Ports FY25 profit 10x at `₹1,09,197 Cr` vs `₹11,092 Cr`; scanned bank PDFs like City Union Bank scramble text). Anvest repairs the underlying XBRL/OCR filings across 6,120 stocks, 5,324 MFs and 6,225 bonds and runs every financial calculation inside a deterministic Python sandbox so answers never fabricate numbers.
+  Anvest (`anvest.in`) is an AI research and strategy terminal for India's 4.6 Cr active investors and 3,900+ SEBI advisory firms. Users go from a plain-English stock screen to a 5-year Indian-cost backtest, live paper trading, thesis journal and filing-cited Q&A across stocks, mutual funds and bonds. Today generic LLMs break silently on raw Indian disclosures (Reliance XBRL mixes annual and quarterly dates, vendor feeds printed Adani Ports FY25 profit 10x too high, City Union Bank scans scramble OCR). Anvest repairs filings first and runs all math in Python code.
 - **How far along are you? / Progress since launch:**  
-  Live at `anvest.in`, solo-built over 12 months with ₹0 outside capital. 156 genuine registered accounts (154 external, ~5x vs 20 Oct; 29 disposable-domain accounts excluded), 105 activated (68%), 16 retained across 2+ weeks, 693 external AI queries (68% repeat rate), 50/50 audited Q2 FY27 XBRL match, 5,650-stock 0-diff parity (Dec 7) and 6.85M Qdrant passages. Paywall launches once commercial NSE/BSE redistribution licensing closes (`$85K` derived M1-18 data/RA/cloud spend).
+  Live at `anvest.in`, solo-built over 12 months with ₹0 raised. 156 accounts (~5x vs Oct, 154 external, 105 activated [68%], 16 retained across 2+ weeks), 693 external AI queries (68% repeat AI rate), 50/50 audited Q2 FY27 XBRL match and 5,650-stock parity (Dec 7). Paid checkout opens once commercial NSE/BSE data licensing closes (`$85K` data/SEBI/cloud allocation).
 - **Why did you pick this idea? What domain insight do you have?**  
-  I have 7.5 years of AI and distributed backend engineering (New Relic, Shiprocket, Weave, JLR; IIT Guwahati). While investing in Indian equities, I kept hitting silent data errors across vendor screeners and generic LLMs. Under SEBI's 16 Dec 2024 RA & IA Amendments (`SEBI/LAD-NRO/GN/2024/220` & `219`), registered analysts face personal liability for unverified AI output, creating urgent B2B willingness to pay (`₹2,999/seat/mo` Desk tier) on top of organic public-page retail discovery.
+  I have 7.5 years of AI and distributed backend engineering (New Relic, Shiprocket, Weave, JLR; IIT Guwahati) and kept hitting silent data bugs while investing in India. Under SEBI's Dec 2024 AI liability rules, registered analysts face personal liability for unverified AI outputs, creating immediate demand for **Anvest Desk** (`₹2,999/seat/mo`) alongside organic retail search traffic.
 - **Market size / upside:**  
-  India's investment-tech & advisory software market represents a `$1.3B` TAM (`$255M` SAM across active self-directed traders and SEBI RAs/IAs/MFDs). Capturing just `3.4%` of SAM reaches ₹80.62 Cr (`$8.7M`) ARR in Phase 1, with substantial expansion inside the `$255M` SAM / `$1.3B` TAM across broker APIs, AIFs and regulated baskets.
+  `$1.3B` bottom-up TAM and `$255M` SAM across active self-directed traders and 21,750 initial professional seats (SEBI RAs/IAs/MFDs). Capturing `3.4%` of SAM reaches ₹80.62 Cr (`$8.7M`) ARR in Phase 1, with broker APIs and regulated rule baskets expanding deeper inside `$255M` SAM / `$1.3B` TAM.
 
 ---
 
@@ -515,31 +497,31 @@ Line up introducers in December; ask them to forward on **Mon Jan 5 - Thu Jan 7,
 
 Hi `[Introducer]`, could you introduce me to `[Investor Name]` at `[Fund]`? Feel free to forward the note below:
 
-> "Harsh (IIT Guwahati; 7.5 yrs AI/systems at New Relic, Shiprocket, JLR) bootstrapped **Anvest** (`anvest.in`) solo over 12 months: a verified AI research & multi-asset wealth OS for India (6,120 stocks, 5,324 MFs, 6,225 bonds, 5Y Indian-cost backtests). `[INSERT HOOK BELOW]` With ₹0 ad spend: 156 real accounts (105 activated, 16 active 2+ weeks, 68% repeat AI users) with SEBI RA/IA founding Desk onboarding active. Track B Seed deck: `[DocSend Link -> Anvest_Seed_TrackB_Deck.pdf]` (PDF attached)."
+> "Harsh (IIT Guwahati; 7.5 yrs AI/backend at New Relic, Shiprocket, JLR) built **Anvest** (`anvest.in`) solo in 12 months with ₹0 raised: India's AI research & strategy terminal (plain-English screener -> 5Y Indian-cost backtest -> live paper trade -> thesis journal + filing Q&A, MFs & bonds). `[INSERT HOOK BELOW]` Grew 5x since Oct to 156 accounts with ₹0 ads (68% repeat AI) while onboarding SEBI Desk design partners. Seed deck: `[DocSend Link -> Anvest_Seed_TrackB_Deck.pdf]`."
 
 **Pick one hook matching the fund:**
-1. **Deep-Tech / AI (Nexus, Khosla, pi Ventures):** *We solved Indian XBRL period bugs, 10x vendor mismatches (Adani Ports) and corrupted bank PDFs (City Union Bank) via deterministic repair and sandboxed Python math (`50/50` XBRL audit; `5,650`-stock 0-diff parity).*
-2. **Consumer Fintech (Goodwater, GC India, Ribbit):** *Organic public-asset SEO and an AI Q&A loop grew active external users to 105 (68% repeat AI) with ₹0 ads while B2B SEBI Desk teams pay `₹2,999/seat` (`87%` incremental software GM).*
-3. **Global Fintech Infra (Nyca, Portage, Fin, Clocktower):** *SEBI's 16 Dec 2024 AI liability rules force 3,900+ Indian advisory firms onto filing-cited, audit-ready software; Anvest is their workflow and data layer.*
-4. **IITG / Quant & Fintech Angels (`INV72-77`, `INV95`):** *Built a full deterministic quant-finance kernel, backtester with Indian STT/stamp costs and 6.85M-passage RAG stack solo before raising first capital.*
+1. **Deep-Tech / AI (Nexus, Khosla, pi Ventures):** *Fixed Reliance XBRL date errors, 10x Adani Ports vendor bugs and corrupted bank PDFs first with Python running all math (`50/50` XBRL match; `5,650`-stock parity).*
+2. **Consumer Fintech (Goodwater, GC India, Ribbit):** *Organic public pages and an AI research loop drove 156 accounts (68% repeat AI) with ₹0 ads while SEBI Desk teams pay `₹2,999/seat` (`87%` incremental software GM).*
+3. **Global Fintech Infra (Nyca, Portage, Fin, Clocktower):** *SEBI's Dec 2024 AI liability rules force 3,900+ advisory firms onto audit-ready research software; Anvest is that workflow layer.*
+4. **IITG / Quant & Fintech Angels (`INV72-77`, `INV95`):** *Built deterministic Python quant math, Indian-cost backtester (STT/stamp/slippage) and paper-trading loop solo before raising capital.*
 
 ---
 
 ## Master Pre-Seed VC & Angel Cold Email (Send With Ungated DocSend + 1-Pager)
 
-**Subject:** `Anvest ($500K Pre-Seed): Document-grounded AI research & wealth OS for India`
+**Subject:** `Anvest ($500K Pre-Seed): AI research & strategy terminal for India`
 
 Hi [First Name],
 
-I'm Harsh (IIT Guwahati; 7.5 years distributed systems and multi-agent AI at New Relic, Shiprocket, Weave and JLR). Over the past 12 months, I bootstrapped **Anvest** (`anvest.in`) with ₹0 outside capital: a document-grounded AI financial intelligence and wealth operating system built on repaired Indian exchange filings, mutual fund disclosures and bond data.
+I'm Harsh (IIT Guwahati; 7.5 yrs AI & backend at New Relic, Shiprocket, Weave, JLR) and spent the past 12 months building **Anvest** (`anvest.in`) solo with ₹0 raised: India's AI research and strategy terminal.
 
-Wrapping generic LLMs around raw Indian filings fails silently (Reliance Q4 XBRL tags full-year figures with quarter dates; secondary feeds reported Adani Ports FY25 profit 10x off at `₹1,09,197 Cr` vs `₹11,092 Cr` filed; tier-1 bank PDFs hide corrupted OCR numbers). We built the deterministic data and Python math engine underneath, spanning 6,120 stocks, 5,324 mutual funds, 6,225 bonds, AI screening, 5-year Indian-cost backtesting and multi-asset wealth planning in one non-advisory workflow.
+Investors go from a plain-English stock screen to a 5-year Indian-cost backtest, live paper trading and tracked thesis, alongside filing-cited Q&A, mutual funds, bonds and wealth simulation. Because raw Indian filings break generic LLMs (Reliance XBRL dates, 10x Adani Ports profit mismatches, corrupted bank PDF scans), we repair source filings first and run all calculations in Python (50/50 XBRL match; 5,650-stock parity Dec 7).
 
-- **Real traction (₹0 ad spend):** 156 genuine accounts (~5x vs Oct, 105 activated, 16 active across 2+ weeks, 68% repeat AI usage across 693 queries; 29 disposable-domain test accounts excluded).
-- **Immediate wedge:** SEBI's 16 Dec 2024 AI liability rules hold 3,900 RA/IA/PMS firms liable for AI output; we monetize first via **Anvest Desk** (`₹2,999/seat/mo`; 87% incremental software GM) while public asset pages compound organic retail acquisition.
-- **Commercial status:** Paywall activation is gated strictly on commercial NSE/BSE redistribution licensing funded in this round; we are onboarding our founding cohort of SEBI RA/IA Desk design partners ahead of licensed checkout.
+- **Traction (₹0 ad spend):** 156 accounts (5x since Oct, 105 activated, 16 active 2+ weeks, 68% repeat AI across 693 queries).
+- **Wedge:** Dec 2024 SEBI AI liability rules push 3,900 advisory firms to **Anvest Desk** (`₹2,999/seat`, 87% incremental GM) while free public pages pull organic retail search.
+- **Launch status:** Paid checkout awaits NSE/BSE data licensing funded in this round; SEBI RA/IA design partners onboarding now.
 
-Raising `$500K Pre-Seed` (`$3.5M` post-money cap; 36-month cash horizon on an 18-month milestone plan) to secure exchange licensing, file SEBI RA registration and scale paid Desk teams. Ungated deck: `[DocSend Link]` (1-pager attached). Open to 20 minutes next week for a live product demo?
+Raising `$500K Pre-Seed` (`$3.5M` cap; 36-month cash horizon on an 18-month milestone plan). Ungated deck: `[DocSend Link]` (1-pager attached). Open to 15 minutes for a live demo next week?
 
 Harsh Bhardwaj  
 Founder & CEO, Anvest · harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -550,15 +532,15 @@ Founder & CEO, Anvest · harsh@anvest.in · [anvest.in](https://anvest.in)
 
 Send alongside the 6-slide `Anvest_Strategic_Integration_Deck.pdf` (no hype, engineering-first).
 
-**Subject:** `Kite MCP x Anvest: Verified Indian filings & deterministic math layer (pilot proposal)`
+**Subject:** `Kite MCP x Anvest: filing-cited Q&A & Python math layer (pilot proposal)`
 
 Hi [First Name / Kailash / Nithin / Rainmatter Team],
 
-I'm Harsh (ex-New Relic, Shiprocket, JLR), founder of **Anvest** (`anvest.in`). Over the past year, I solo-built a repaired Indian statutory filings warehouse and deterministic Python finance kernel spanning 6,120 stocks, 2.96M announcements, 6.85M indexed passages, plus 5,324 mutual funds and 6,225 bonds.
+I'm Harsh (ex-New Relic, Shiprocket, JLR), founder of **Anvest** (`anvest.in`). Over the past year I solo-built a repaired Indian filings layer and Python finance engine alongside plain-English screening, 5-year Indian-cost backtesting, paper trading, mutual funds and bonds.
 
-With Kite MCP live, users connecting AI assistants to their holdings still run straight into raw Indian exchange data bugs (wrong FY23+ XBRL period tags on Reliance, 10x secondary feed mismatches on Adani Ports and corrupted OCR text layers on scanned bank results). Attached is a concise 6-slide proposal for a small, read-only, opted-in **Kite MCP pilot** designed to complement Tijori's structured widgets and Streak's technical workflows with weekly filing-cited holding digests and verified Q&A (zero credential storage, explicit accuracy/latency/cost SLAs).
+With Kite MCP live, users connecting AI assistants to holdings hit raw Indian data traps (wrong FY23+ XBRL period tags on Reliance, 10x feed mismatches on Adani Ports and corrupted OCR layers on scanned bank PDFs). Attached is a 6-slide proposal for a small, read-only, opted-in **Kite MCP pilot** complementing Tijori's widgets and Streak's technical tools with weekly filing-cited holding digests and verified Q&A (zero credential storage, explicit accuracy/latency/cost SLAs).
 
-Would anyone on the Kite/MCP engineering team be open to a 30-minute technical walkthrough of our XBRL repair pipeline and live product? (Separately, we are raising our initial institutional equity round, decoupled from the pilot, and happy to share our overview if Rainmatter would like to evaluate independently.)
+Would anyone on the Kite/MCP engineering team be open to a 30-minute technical walkthrough? (Separately, our Pre-Seed round stays decoupled from the pilot and happy to share if Rainmatter evaluates equity independently.)
 
 Harsh Bhardwaj  
 harsh@anvest.in · [anvest.in](https://anvest.in)
@@ -571,7 +553,7 @@ Run DMs and booking calls from Wed Dec 9 onward so early demos and `"Confirmed"`
 
 ### Option A: WhatsApp / LinkedIn DM
 
-Hi [Name], saw your work at [Firm Name]. Under SEBI's 16 Dec 2024 AI disclosure and liability rules, we built **Anvest** (`anvest.in`): an AI research terminal grounded in repaired NSE/BSE filings where deterministic code runs every calculation and links straight back to exchange filings (we flagged 3,608 vendor conflicts like Adani Ports FY25 PAT and corrupted bank scans). We are onboarding 10 SEBI RAs/IAs as **Founding Desk Partners** (free access while our commercial exchange licence closes, plus locked-in founding pricing after). Open to a 10-minute live demo on 2 stocks you cover?
+Hi [Name], saw your work at [Firm Name]. Under SEBI's Dec 2024 AI liability rules, we built **Anvest** (`anvest.in`): an AI research and strategy terminal grounded in repaired NSE/BSE filings where Python runs every number and links straight back to exchange filings. We are onboarding 10 SEBI RAs/IAs as **Founding Desk Partners** (free access while our exchange license closes, plus locked-in founding pricing after). Open to a 10-minute live demo on 2 stocks you cover?
 
 ### Option B: Short Cold Email
 
@@ -579,11 +561,11 @@ Hi [Name], saw your work at [Firm Name]. Under SEBI's 16 Dec 2024 AI disclosure 
 
 Hi [Name],
 
-Under SEBI's 16 Dec 2024 RA & IA Amendments (`SEBI/LAD-NRO/GN/2024/220` & `219`), registered firms remain personally accountable for AI-assisted output, making raw feeds and unverified LLMs risky on client research.
+Under SEBI's 16 Dec 2024 RA & IA Amendments (`SEBI/LAD-NRO/GN/2024/220` & `219`), registered firms are personally accountable for AI-assisted output, making unverified LLMs risky on client research.
 
-Over the past year, I built **Anvest** (`anvest.in`) to fix the underlying Indian filing layer first: repaired FY23+ XBRL period dates, OCR trust gates for scanned bank results, deterministic Python math and unified coverage across 6,120 stocks, 5,324 mutual funds and 6,225 bonds.
+Over the past year I built **Anvest** (`anvest.in`) to fix raw Indian filings first (XBRL period repairs, scanned bank PDF checks, Python math) across stocks, mutual funds, bonds, AI screening and 5-year backtesting.
 
-Before activating paid checkout for **Anvest Desk** (`₹2,999/seat/mo`), I'm onboarding **10 SEBI firms as Founding Design Partners**: complimentary team access for 60 days plus a founding discount post-launch in return for feedback. Can I send a 2-minute video on a company you cover, or grab 15 minutes this week?
+Before paid checkout opens for **Anvest Desk** (`₹2,999/seat/mo`), I'm onboarding **10 SEBI firms as Founding Design Partners**: free team access for 60 days plus founding pricing post-launch. Can I send a 2-minute video on a company you cover, or grab 15 minutes this week?
 
 Harsh Bhardwaj  
 Founder, Anvest · harsh@anvest.in · [anvest.in](https://anvest.in)

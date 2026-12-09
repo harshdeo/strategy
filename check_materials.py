@@ -230,7 +230,7 @@ def main():
             pct = round(uses[key] / raise_k * 100)
             if f"${uses[key]}K" not in texts[doc] or f"{pct}%" not in texts[doc]:
                 failures.append(f"{doc}: use-of-funds {key} (${uses[key]}K / {pct}%) does not reconcile with operating model")
-    for label, pdf, expected_pages in (("seed deck", SEED_PDF, 17), ("trackb deck", TRACKB_PDF, 17), ("partner deck", PARTNER_PDF, 6),
+    for label, pdf, expected_pages in (("seed deck", SEED_PDF, 14), ("trackb deck", TRACKB_PDF, 14), ("partner deck", PARTNER_PDF, 6),
                                        ("one-pager", ONEPAGER, 1)):
         pages = len(fitz.open(pdf))
         if pages != expected_pages:

@@ -17,7 +17,7 @@ function newDeck({ title, footer }) {
   const pres = new pptxgen();
   pres.layout = "LAYOUT_WIDE";
   pres.author = "Harsh Bhardwaj";
-  pres.company = "Anvest Fintech Private Limited";
+  pres.company = "Anvest";
   pres.title = title;
   pres.theme = { headFontFace: SERIF, bodyFontFace: SANS };
   const titlePh = {
