@@ -35,56 +35,55 @@
 </style>
 </head>
 <body>
-  <div class="top"><div class="brand">Anvest</div><div class="when">Pre-Seed Overview  |  December 2026</div></div>
-  <h1>The AI research &amp; strategy terminal for Indian markets.</h1>
-  <p class="sub">Ask about any company, screen stocks in plain English, backtest with real Indian costs, and paper-trade your thesis at <strong>anvest.in</strong>.</p>
+  <div class="top"><div class="brand">Anvest</div><div class="when">Pre-seed overview  |  December 2026</div></div>
+  <h1>Research, test and track Indian stock ideas in one place.</h1>
+  <p class="sub">Ask about any listed company in plain English, backtest with Indian trading costs, paper-trade, and keep the thesis on record at <strong>anvest.in</strong>.</p>
 
   <div class="tiles">
-    <div class="tile"><b>Screen -&gt; Backtest -&gt; Paper Trade</b><span>Closed-loop hypothesis testing + filing AI, MFs, bonds &amp; wealth</span></div>
-    <div class="tile"><b>50/50 XBRL &amp; 5,650-Stock Parity</b><span>Repaired Indian filings + Python math (zero LLM arithmetic)</span></div>
-    <div class="tile"><b>%%REGISTERED_ACCTS%% Accounts · %%REPEAT_PCT%% Repeat AI</b><span>~5× growth since Oct · ₹0 spent on ads</span></div>
+    <div class="tile"><b>Live product</b><span>Research, screens, costed backtests, paper trading and a wealth simulator across %%STOCKS_COUNT%% stocks, %%MF_COUNT%% funds and %%BONDS_COUNT%% bonds</span></div>
+    <div class="tile"><b>50/50 filings matched</b><span>Audit, 20 Oct 2026: revenue and profit for 50 companies' Q2 FY27 results matched their exchange XBRL filings</span></div>
+    <div class="tile"><b>%%REGISTERED_ACCTS%% accounts · %%RESEARCH_ROWS%% questions</b><span>%%RESEARCH_USERS%% external users asked research questions; %%REPEAT_USERS%% came back. No paid marketing; no revenue yet</span></div>
   </div>
 
   <div class="cols">
     <div class="col">
-      <h2>The Problem &amp; Hard Data Layer</h2>
-      <p>India has 13.4 Cr registered investors and 3,900 SEBI RA/IA/PMS firms, yet institutions hold the terminals while everyone else reads messy PDFs and tips. Wrapping ChatGPT around raw Indian filings fails silently:</p>
+      <h2>The problem</h2>
+      <p>India has 13.4 Cr registered NSE investors and %%SEBI_FIRMS%% SEBI-registered RA, IA and PMS firms. They can find opinions anywhere but cannot easily check the numbers or test an idea. Indian exchange data is messy enough that chat tools repeat its errors:</p>
       <ul>
-        <li><strong>Broken XBRL Dates (Reliance Q4):</strong> Quarter and full-year columns tag identical Jan–Mar dates; our parser restores true annual periods.</li>
-        <li><strong>10× Vendor Errors (Adani Ports FY25):</strong> A major feed showed ₹1,09,197 Cr profit vs ₹11,092 Cr filed; cross-source checks block 10× outliers.</li>
-        <li><strong>Corrupted Bank Scans (City Union Bank):</strong> Printed PDF reads 21.73% CAR while the hidden text layer reads 27.73%; OCR trust gates block corrupted scans.</li>
+        <li><strong>Reliance Q4 (XBRL):</strong> quarter and full-year columns carry the same Jan–Mar date tag; our parser restores the annual period.</li>
+        <li><strong>Adani Ports FY25 (data feed):</strong> a feed showed ₹1,09,197 Cr profit against ₹11,092 Cr filed; cross-source checks block it.</li>
+        <li><strong>City Union Bank Q1 (scan):</strong> printed PDF 21.73% capital adequacy, hidden text layer 27.73%; an OCR check rejects the text layer.</li>
       </ul>
-      <p>We repair the source filings first and run every calculation in Python code, never in an LLM.</p>
+      <p>Anvest repairs the data first and runs every calculation in code, not in the language model.</p>
 
-      <h2>Product &amp; Why Now</h2>
-      <p>Live today at <strong>anvest.in</strong>: go from natural-language equity screens to 5Y Indian-cost backtests, live virtual paper trading and thesis tracking, plus filing Q&amp;A across Indian stocks, mutual funds, bonds, IPOs and wealth simulation (zero buy/sell tips).</p>
+      <h2>Why now</h2>
       <ul>
-        <li><strong>Dec 2024 SEBI AI Liability:</strong> RA and IA rules make advisers personally liable for AI errors, requiring filing-cited math.</li>
-        <li><strong>~₹0.75 / Answer Economics:</strong> Supports a free retail funnel; AlphaSense ($600M+ ARR) proves verified financial AI globally.</li>
+        <li><strong>Dec 2024 SEBI rules:</strong> registered research analysts and advisers that use AI must disclose it and are solely responsible for its output, so they need figures they can check.</li>
+        <li><strong>AI cost:</strong> an answer now costs under ₹1 to serve, so a free retail tier is affordable.</li>
       </ul>
     </div>
 
     <div class="col">
-      <h2>Traction (to 8 Dec 2026)</h2>
-      <p>With ₹0 spent on ads, live accounts grew ~5× since October to <strong>%%REGISTERED_ACCTS%%</strong> (<strong>%%ACTIVATED_EXTERNAL%% activated</strong>, <strong>%%RETAINED_2W%% active across 2+ weeks</strong>) with <strong>%%RESEARCH_ROWS%% external AI queries</strong> and a <strong>%%REPEAT_PCT%% repeat AI rate</strong>.</p>
-      <p>Paid checkout waits solely on commercial NSE/BSE data redistribution licensing funded in this round; converting SEBI RA/IA design partners ahead of launch.</p>
+      <h2>Traction (8 Dec 2026)</h2>
+      <p><strong>%%REGISTERED_ACCTS%%</strong> accounts (%%EXTERNAL_ACCTS%% external). <strong>%%RESEARCH_USERS%%</strong> external users asked <strong>%%RESEARCH_ROWS%%</strong> research questions; <strong>%%REPEAT_USERS%%</strong> asked more than once and <strong>%%RETAINED_2W%%</strong> used Anvest in two or more separate weeks. No spend on ads.</p>
+      <p>Revenue is ₹0 until the NSE/BSE data licence this round funds. The round first tests whether advisers pay.</p>
 
-      <h2>Market &amp; Go-To-Market</h2>
-      <p><strong>$%%TAM_USD_B%%B TAM</strong> (4.6 Cr NSE investors + 3.55L pro seats) and <strong>$%%SAM_USD_M%%M SAM</strong> (96L active traders + 21,750 initial pro seats across %%SEBI_FIRMS%% SEBI firms &amp; 3,350 top MFDs).</p>
+      <h2>Business model</h2>
       <ul>
-        <li><strong>Year-1 Wedge (Anvest Desk, ₹%%DESK_LIST%%/seat/mo):</strong> Outbound + PLG to SEBI RAs, IAs &amp; MFDs facing AI liability (87% incremental software gross margin).</li>
-        <li><strong>Organic Funnel (Retail Pro, ₹199–₹599/mo):</strong> Public stock, MF, bond &amp; simulator pages pull search traffic and retain users in one workflow.</li>
+        <li><strong>Anvest Desk, ₹%%DESK_LIST%%/seat/mo:</strong> first revenue; founder-led sales to SEBI-registered firms and top distributors from month 3.</li>
+        <li><strong>Retail Pro, ₹199–₹599/mo</strong> from free public pages; <strong>Partner API, ₹6–₹15/user/mo</strong> from year 2.</li>
       </ul>
+      <p><strong>Market:</strong> $%%TAM_USD_B%%B TAM and $%%SAM_USD_M%%M SAM at list prices; the first buyers are %%SAM_PRO_SEATS%% professional seats.</p>
 
-      <h2>Team &amp; The Ask</h2>
-      <p><strong>Harsh Bhardwaj, Founder &amp; CEO:</strong> IIT Guwahati; 7.5 years AI &amp; backend engineering at New Relic, Shiprocket, Weave and Jaguar Land Rover. Built Anvest solo in 12 months with ₹0 raised; transitioning full-time on close.</p>
+      <h2>Team and the ask</h2>
+      <p><strong>Harsh Bhardwaj, founder and CEO:</strong> IIT Guwahati; 7.5 years of AI and backend engineering at New Relic, Shiprocket, Weave and Jaguar Land Rover. Built Anvest alone in 12 months, no outside capital.</p>
       <div class="ask">
-        <strong>Raising $%%ROUND_TARGET_K%%K Pre-Seed ($%%ROUND_CAP_M%%M post-money cap)</strong> for an 18-month milestone plan (36-month cash runway): exchange licensing, checkout, Growth/Data/Quant hires, %%T_TEAMS%%->%%T_TEAMS_M18%% Desk teams and %%T_ARR%%–%%T_ARR_M18%% ARR.
+        <strong>Raising $%%ROUND_TARGET_K%%K pre-seed ($%%ROUND_CAP_M%%M post-money cap, $%%ROUND_FIRST_K%%K first close).</strong> Plan: data licence and paid checkout with the first %%T_TEAMS_M3%% paying Desk teams by month 3; %%T_TEAMS_M12%% teams and %%T_ARR_M12%% ARR by month 12; %%T_TEAMS_M18%% teams and %%T_ARR_M18%% ARR by month 18 (month 15: %%T_ARR%%). Cash lasts to month %%T_CASHOUT%%.
       </div>
     </div>
   </div>
 
-  <p class="note">Sources: Production snapshot (8 Dec 2026); 50-filing Q2 FY27 XBRL audit; 5,650-stock parity check (7 Dec); NSE Market Pulse; SEBI directory. Model targets assume FX ₹%%FX%% = $1.</p>
+  <p class="note">Sources: production snapshot (8 Dec 2026; internal and disposable accounts excluded); 50-company Q2 FY27 revenue and profit audit (20 Oct 2026); NSE; SEBI directory. Revenue figures are plan; FX ₹%%FX%% = $1.</p>
   <footer><span><b>Harsh Bhardwaj</b>  |  harsh@anvest.in  |  anvest.in</span><span>Confidential  |  %%VERSION%%</span></footer>
 </body>
 </html>

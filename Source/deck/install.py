@@ -8,7 +8,7 @@ HERE = Path(__file__).parent
 IM = HERE.parents[1] / "Investor_Materials"
 for name, master, title in (
     ("seed", "Anvest_PreSeed_Deck", "Anvest Pre-Seed Deck, December 2026"),
-    ("seed_trackb", "Anvest_Seed_TrackB_Deck", "Anvest Seed Track B Deck, December 2026"),
+    ("seed_trackb", "Anvest_Seed_TrackB_Deck", "Anvest Seed Deck, December 2026"),
     ("partner", "Anvest_Strategic_Integration_Deck", "Anvest: proposed partner pilot"),
 ):
     if not ((HERE / f"{name}.pptx").exists() and (HERE / f"{name}.pdf").exists()):

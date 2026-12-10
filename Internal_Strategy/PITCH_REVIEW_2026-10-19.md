@@ -133,3 +133,23 @@ The founder set the aim: institutional tools for the public at large, with Anves
 6. **Find out what drove 24 to 26 Oct**, and export Search Console queries to confirm the brand-search reading.
 7. **Decide on public wealth tools.** Planning and calculators sit behind login, which conflicts with the mission's novice entry point.
 8. **Read every line and put it in your own words.** Confirm the stop rule on page 12, and take legal advice on employer IP before saying "full-time at first close" to anyone.
+
+## Review of 10 December 2026: "no-BS" rewrite of commit 7d28854
+
+Input: the owner's request to make the deck free of unsupported claims and red flags, and a review of the 7d28854 rewrite. The Elevation Capital page cited by that rewrite is a podcast landing page with a gated PDF; its guidance was never read, so the rewrite followed general YC/Sequoia practice (one claim per slide, evidence under it, nothing the founder cannot defend in diligence).
+
+Adopted:
+- **Traction** shows a dated funnel (154 external accounts, 103 asked research questions, 70 came back, 16 used Anvest in 2+ weeks), ₹0 revenue and "no paid marketing". Removed "5× growth" (cumulative, driven by one unexplained October week), "68% repeat" (read as retention; the retention figure is 16), "100% organic" (unverifiable) and the cumulative chart.
+- **Audit claim** corrected to its real scope and date: revenue and PAT for 50/50 Q2 FY27 filings, 20 Oct 2026 (`Source/filing_check.json`). It had been shown as a 7 Dec audit of all figures. The 5,650 check is an internal cache-vs-warehouse consistency check; it stays in the memo, labelled as such, and is off the decks, one-pager and emails.
+- **SEBI wording**: the Dec 2024 RA/IA amendments require disclosure of AI use and make the registered entity solely responsible for its output. "Personally liable" and "AI liability" were overstatements and are gone everywhere.
+- **Competition** names real alternatives (Screener/Tijori/Trendlyne, Tickertape/smallcase/StockEdge, ChatGPT/Perplexity/Claude, Excel) with "where Anvest is different", not "nobody connects".
+- **Market** drops the AlphaSense valuation comparable; the third card is the first-buyer segment (21,750 seats).
+- **Ask**: the month-3 milestone is the modelled 3 paying teams, not "10+ paid pilots". Track B no longer parks 63% of $1.5M as a buffer: the model now hires 5 more engineers and 5 sellers over 24 months (`uof_months=24`), spends $1,130K, keeps $370K reserve, and shows month-18/24 milestones. "$500K–$1.5M+ flexible" and "CCD/CCPS/iSAFE" removed. The cap moved off the cover to the ask slide.
+- **Appendix** drops pre-revenue LTV/CAC (6.1x) and database jargon; every model figure is labelled "plan, not measured".
+- The gate (`check_materials.py`) now lists the removed phrases in `STALE` and fails a deck that shows a "Buffer".
+
+Not done, needs the owner:
+- **Full-time status.** "Transitioning full-time on close" was removed from the team slide and one-pager; nothing replaces it. Decide what to say, after legal advice on employer IP.
+- **Customer evidence.** There are 0 LOIs. The deck says the round first tests whether advisers pay; adviser conversations or signed pilots would be the strongest addition.
+- **Founder insight.** The team slide lists experience, not why Harsh is the person to build this. Add a one-line personal reason only if it is true.
+- **File name.** The Track B PDF is still called `Anvest_Seed_TrackB_Deck.pdf`; rename before sending if "Track B" should not be visible.

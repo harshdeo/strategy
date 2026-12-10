@@ -14,7 +14,7 @@ T(s, "Anvest", MX, 0.55, 4, 0.6, { fontSize: 30, bold: true, color: C.violet, na
 T(s, "A verified Indian filings intelligence layer for the questions your users ask about their holdings", MX, 1.5, 9.8, 1.7, { fontFace: SERIF, fontSize: 31, bold: true, color: C.ink, name: "Thesis", lineSpacingMultiple: 1.06 });
 T(s, "A proposal for a small, read-only Kite MCP / opted-in pilot. Built to complement Tijori's fundamental widgets and Streak's technical trading with filing-cited Q&A and deterministic math.", MX, 3.45, 9.2, 1.0, { fontSize: 15, lineSpacingMultiple: 1.15, name: "Proposal" });
 rule(s, MX, 5.0, CW, C.ink);
-[[n(COV.dashboard_symbols), "listed symbols in the warehouse"], ["2.96M / 6.85M", "announcements & indexed passages"], ["50/50 + 5,650", "XBRL extraction & 7 Dec parity (0 diffs)"]].forEach(([a, b], i) => {
+[[n(COV.dashboard_symbols), "listed symbols in the warehouse"], ["2.96M / 6.85M", "announcements & indexed passages"], ["50/50", "Q2 FY27 filings matched on revenue and profit (20 Oct)"]].forEach(([a, b], i) => {
   const x = MX + i * 4.1;
   T(s, a, x, 5.12, 3.8, 0.42, { fontSize: 21, bold: true, color: C.ink, name: `Fact ${i + 1}` });
   T(s, b, x, 5.55, 3.7, 0.5, { fontSize: 11, name: `Fact ${i + 1} label` });
@@ -56,7 +56,7 @@ s.addNotes("Here is the exact output a Kite user or Kite MCP client receives: de
 
 // ---------------------------------------------------------------- 4 Hard Data Layer
 s = page();
-head(s, "The hard part is the filing layer underneath, verified across 5,650 stocks");
+head(s, "The hard part is the filing layer underneath, and we check it against the filings");
 table(s, [
   ["What raw exchange feeds do", "Verified production case", "Warehouse repair"],
   ["XBRL dates full-year columns with quarter dates.", "RELIANCE Q4: quarter & full-year both tagged Jan–Mar.", "True period resolved FY23+"],
@@ -64,9 +64,9 @@ table(s, [
   ["Secondary feeds disagree with exchange filings.", "ADANIPORTS FY25 PAT: ₹1,09,197 Cr vs ₹11,092 Cr filed.", "3,608 conflicts flagged (1,022 cos)"],
   ["Bank PDFs carry corrupted OCR text layers.", "City Union Bank Q1: 21.73 printed vs 27.73 text layer.", "OCR trust gate (10/10 bank scans)"],
 ], { y: 1.4, colW: [4.4, 4.85, 2.88], rowH: [0.34, 0.66, 0.66, 0.66, 0.66], fontSize: 12, boldFirst: true, name: "Filing failures table" });
-T(s, lead("Verified Dec 2026: ", "50/50 Q2 FY27 XBRL extraction match (20 Oct), 30-company audit (5 Dec) and 5,650/5,650 cache-to-screener parity (7 Dec)."), MX, 4.75, CW, 0.55, { fontSize: 13, name: "Live" });
+T(s, lead("Verified Dec 2026: ", "revenue and profit matched the exchange XBRL for 50/50 Q2 FY27 filings (20 Oct); 30-company audit (5 Dec); stock pages consistent with the warehouse for 5,650/5,650 stocks (7 Dec, internal check)."), MX, 4.75, CW, 0.55, { fontSize: 13, name: "Live" });
 T(s, lead("Scoped pilot deliverables: ", "partner API / MCP keys, per-holding weekly filing digest and page-level PDF citation anchors built to your agreed specification."), MX, 5.4, CW, 0.6, { fontSize: 13, name: "Deliverables" });
-src(s, "Anvest data audits (Jul–Dec 2026); 19 Nov route qualification eval; 7 Dec production parity receipt.");
+src(s, "Anvest data audits (Jul–Dec 2026); 19 Nov route qualification eval; 7 Dec internal consistency check.");
 s.addNotes("Our year of XBRL repair and OCR trust gating saves a partner from rediscovering thousands of Indian filing edge cases.");
 
 // ---------------------------------------------------------------- 5 Pilot SLAs

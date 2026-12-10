@@ -39,7 +39,12 @@ STALE = ["₹8.3 L", "₹8.29", "₹51.8", "₹52 Cr", "₹50 Cr+", "₹14.5", "
          "Version 1 Nov 2026", "Version 8 Dec 2026", "Key v3 Summary", "Six reasons to pass", "₹23.1 Cr", "₹23 crore", "$700K",
          "Full-time from first close", "M42 break-even", "Runway reserve",
          "184 accounts", "182 external", "6x since Oct", "6× since Oct", "$50M–$100M+", "$50M-$100M+", "$100M+",
-         "if unraised", "df8e0b9", "operating_model.py"]
+         "if unraised", "df8e0b9", "operating_model.py",
+         # 10 Dec 2026 investor review: unverifiable, overclaimed or red-flag phrasing removed from every material
+         "100% organic", "Nobody connects", "AlphaSense", "personally liable", "personal liability", "AI liability",
+         "6.1x", "flexible sizing", "$500K–$1.5M+", "$500K-$1.5M+", "Transitioning full-time", "10+ paid Desk pilots",
+         "CCD / CCPS", "5x since Oct", "5× since Oct", "5× account growth", "68% repeat", "design partners",
+         "5,650-stock parity", "5,650/5,650 full stock parity", "Phase-1 baseline", "Dec 7 audit", "Spot audit, 7 Dec"]
 STALE.append("Anvest · Confidential · 20 Oct 2026")
 # Speaker notes travel with every .pptx: nothing internal may sit in them.
 NOTES_FORBIDDEN = re.compile(r"\.py\b|\.md\b|Internal_Strategy|Financial_Models|VERIFY|[Vv]erify before|TODO|"
@@ -189,6 +194,9 @@ def main():
         for s in STALE:
             if s in texts[doc]:
                 failures.append(f"{doc}: stale or unsupported text '{s}'")
+    for doc in ("seed deck .pptx", "seed deck .pdf", "trackb deck .pptx", "trackb deck .pdf"):
+        if "Buffer" in texts[doc]:
+            failures.append(f"{doc}: use of funds shows a 'Buffer' instead of a reserve tied to a plan horizon")
     for doc in ("trackb deck .pptx", "trackb deck .pdf", "partner deck .pptx", "partner deck .pdf"):
         if "$3.5M" in texts[doc]:
             failures.append(f"{doc}: contains Track A valuation cap anchor '$3.5M'")
@@ -199,10 +207,10 @@ def main():
         failures.append("trackb deck notes: contains Track A valuation cap anchor '$3.5M'")
     # Dated production evidence and source-audit scope must survive every export.
     for doc in ("seed deck .pptx", "seed deck .pdf", "trackb deck .pptx", "trackb deck .pdf"):
-        for claim in ("50/50", reg_str, res_rows_str, "5,650"):
+        for claim in ("50/50", reg_str, res_rows_str, "20 Oct 2026"):
             if claim not in texts[doc]:
                 failures.append(f"{doc}: missing scoped traction evidence {claim!r}")
-    for claim in ("50/50", reg_str, res_rows_str, "5,650"):
+    for claim in ("50/50", reg_str, res_rows_str, "20 Oct 2026"):
         if claim not in texts["one-pager"]:
             failures.append(f"one-pager: missing scoped traction evidence {claim!r}")
     for doc in ("seed deck .pptx", "seed deck .pdf", "trackb deck .pptx", "trackb deck .pdf", "partner deck .pptx", "partner deck .pdf", "one-pager", "memo"):

@@ -92,7 +92,7 @@
     <tr><th style="width:24%">Audit / Drill</th><th style="width:14%">Date</th><th style="width:22%">Measured result</th><th>Scope &amp; verification method</th></tr>
     <tr><td>XBRL extraction audit</td><td>20 Oct 2026</td><td>50 / 50 matched</td><td>Revenue &amp; PAT verified on 50 distinct consolidated Q2 FY27 NSE XBRL filings vs XMLs.</td></tr>
     <tr><td>30-company filing audit</td><td>5 Dec 2026</td><td>30 / 30 verified</td><td>10 lenders + 20 non-lenders vs FY26 AR &amp; Q1/Q2; continuing ROE &amp; bank equity rules.</td></tr>
-    <tr><td>Cache-to-MV parity</td><td>7 Dec 2026</td><td>5,650 / 5,650 (0 diffs)</td><td>Full production parity on market cap, P/B &amp; ROE (4,743 ROE rows, 0 R8 breaks).</td></tr>
+    <tr><td>Internal consistency (stock pages vs warehouse)</td><td>7 Dec 2026</td><td>5,650 / 5,650 (0 diffs)</td><td>Market cap, P/B and ROE shown on stock pages equal the warehouse values (4,743 ROE rows). An internal check, not an accuracy test against filings.</td></tr>
     <tr><td>Automated tests &amp; DR</td><td>4–7 Dec 2026</td><td>11,600+ tests · 6.2m restore</td><td>Isolated suites across 6 repos; 4 Dec encrypted restore &amp; 7-table rebuild (0 tech diffs).</td></tr>
   </table>
   <h3>4B. AI Pipeline Grounding, Routing &amp; Safety Evaluations (Pre-Cutover Baselines)</h3>
@@ -111,7 +111,7 @@
   <table>
     <tr><th style="width:27%">Control area</th><th>Technical &amp; regulatory implementation</th></tr>
     <tr><td>Advice &amp; jailbreak defense</td><td>Deterministic intent classifier + system policy + post-LLM numeric claim-ledger stripping block buy/sell/hold calls, price targets, forecasts and portfolio recommendations (verified on adversarial prompts G43–G48 &amp; G50).</td></tr>
-    <tr><td>SEBI RA &amp; retail algos</td><td>SEBI (Research Analysts) (Third Amendment) Regulations, 2024 (SEBI/LAD-NRO/GN/2024/220) and SEBI (Investment Advisers) (Second Amendment) Regulations, 2024 (SEBI/LAD-NRO/GN/2024/219), notified 16 Dec 2024, make registered entities liable for AI outputs. RA registration is funded this round (targeted Month 6); backtests remain simulations until approvals clear.</td></tr>
+    <tr><td>SEBI RA &amp; retail algos</td><td>SEBI (Research Analysts) (Third Amendment) Regulations, 2024 (SEBI/LAD-NRO/GN/2024/220) and SEBI (Investment Advisers) (Second Amendment) Regulations, 2024 (SEBI/LAD-NRO/GN/2024/219), notified 16 Dec 2024, require registered research analysts and advisers to disclose AI use and make them solely responsible for its output. RA registration is funded this round (targeted Month 6); backtests remain simulations until approvals clear.</td></tr>
   </table>
   </section>
 

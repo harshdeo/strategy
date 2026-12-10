@@ -37,6 +37,7 @@ SAM_SEATS_PER_FIRM = 3          # average Desk seats per professional firm (1-5 
 class Plan:
     name: str = "first_close"
     months: int = 18
+    uof_months: int = 18                 # months of planned spend the use-of-funds split covers; the rest is reserve
     raise_usd: float = 400_000
     # Retail: organic search, launch and creators bring monthly active users (MAU)
     launch_month: int = 2
@@ -98,15 +99,21 @@ MAXIMUM = replace(FIRST_CLOSE, name="maximum", raise_usd=750_000, mau_growth_y1=
                   seller_starts=((3, 4.0), (6, 4.0)), hires=FIRST_CLOSE.hires + ((6, 2.5 * LAKH),),
                   partner_live=((9, 4_000), (12, 4_000), (15, 4_000)),
                   marketing=((2, 3.0 * LAKH), (7, 5.0 * LAKH)))
+# Track B deploys the $1.5M over 24 months instead of parking most of it: five engineers (M4, M8, M12, M15, M18)
+# and five sellers (M6, M10, M13, M16, M19) on top of the founding three, with marketing stepping up at M7 and M13.
+# What is not spent by M24 is the reserve.
 SEED_TRACK_B = replace(
     MAXIMUM,
     name="seed_track_b",
     raise_usd=1_500_000,
+    uof_months=24,
     mau_growth_y1=0.22,
-    seller_starts=((3, 4.0), (6, 4.0), (10, 4.0)),
-    hires=FIRST_CLOSE.hires + ((4, 3.25 * LAKH), (6, 2.5 * LAKH), (10, 2.5 * LAKH)),
+    seller_starts=((3, 4.0), (6, 4.0), (10, 4.0), (13, 4.0), (16, 4.0), (19, 4.0)),
+    hires=FIRST_CLOSE.hires + ((4, 3.25 * LAKH), (6, 2.5 * LAKH), (10, 2.5 * LAKH),
+                               (8, 3.0 * LAKH), (12, 3.0 * LAKH), (15, 3.25 * LAKH), (18, 3.0 * LAKH),
+                               (13, 2.75 * LAKH), (16, 2.75 * LAKH), (19, 2.75 * LAKH)),
     partner_live=((8, 4_000), (11, 5_000), (14, 6_000), (17, 6_000)),
-    marketing=((2, 4.0 * LAKH), (7, 7.5 * LAKH)),
+    marketing=((2, 4.0 * LAKH), (7, 8.0 * LAKH), (13, 14.0 * LAKH)),
 )
 SCENARIO = replace(
     TARGET, name="scenario", months=60,
@@ -346,7 +353,8 @@ def key_figures():
         gm, inc_desk_gm, cac, pay_rev, pay_gm = ue["gm"], ue["inc_desk_gm"], ue["cac"], ue["pay_rev"], ue["pay_gm"]
         cash_out, breakeven, long_rows = runway(p)
         low = min(long_rows, key=lambda r: r.cash)
-        cat = {k: sum(r.cost[k] for r in rows) for k in rows[0].cost}
+        uof_rows = run(p, months=p.uof_months)
+        cat = {k: sum(r.cost[k] for r in uof_rows) for k in uof_rows[0].cost}
         uses = {"team": cat["salaries"],
                 "compliance_infra": cat["infrastructure"] + cat["data_and_compliance"],
                 "growth_founder": cat["growth"] + cat["other"]}
@@ -380,7 +388,11 @@ def key_figures():
             "ltv_cac_blended": round(ue["ltv_cac_blended"], 1),
             "spend_by_category_usd_k": {k: round(sum(r.cost[k] for r in rows) / FX / 1e3) for k in rows[0].cost},
             "cash_low_cr": round(low.cash / CR, 2), "cash_low_month": low.m,
-            "use_of_funds_usd_k": uses,
+            "use_of_funds_usd_k": uses, "uof_months": p.uof_months,
+            "teams_m3": round(rows[2].teams), "arr_m24_cr": round(uof_rows[-1].mrr * 12 / CR, 2) if p.uof_months >= 24 else None,
+            "teams_m24": round(uof_rows[-1].teams) if p.uof_months >= 24 else None,
+            "headcount_m18": 1 + sum(1 for start, _ in p.hires if start <= 18),
+            "headcount_m24": 1 + sum(1 for start, _ in p.hires if start <= 24),
         }
     out["sensitivity"] = sensitivities()
     sc = run(SCENARIO)
@@ -506,7 +518,7 @@ def write_xlsx(path=None):
         ["TAM / SAM (List Prices)", f"${km['tam_usd_b']}B / ${km['sam_usd_m']}M", f"₹{km['tam_cr']:,} Cr TAM / ₹{km['sam_cr']:,} Cr SAM"],
         ["M15 Target ARR / Cash Horizon", f"₹{round(kt['arr_cr'] * 100)} L / {kt['teams']} teams", f"{kt['seats']} seats, {kt['partners']} partners; cash lasts to M{kt['cash_out_month']} (M{kt['breakeven_month']} BE needs ~₹20 L more, or $750K)"],
         ["M18 Institutional Seed Target", f"₹{kt['arr_m18_cr']} Cr / {kt['teams_m18']} teams", "Institutional Seed readiness milestone"],
-        ["Track B ($1.5M Seed Case)", f"M15 ₹{ks['arr_cr']} Cr / M18 ₹{ks['arr_m18_cr']} Cr", f"{ks['teams']} -> {ks['teams_m18']} Desk teams, {ks['partners']} partners, BE M{ks['breakeven_month']} (no cash-out)"],
+        ["Track B ($1.5M Seed Case)", f"M18 ₹{ks['arr_m18_cr']} Cr / M24 ₹{ks['arr_m24_cr']} Cr", f"{ks['teams_m18']} -> {ks['teams_m24']} Desk teams; M1–24 spend uses ${1500 - ks['use_of_funds_usd_k']['reserve_runway']}K, reserve ${ks['use_of_funds_usd_k']['reserve_runway']}K; BE M{ks['breakeven_month']} (no cash-out)"],
         ["Y5 Venture Scale Scenario", f"₹{k['scenario_arr_cr']['Y5']} Cr (${k['scenario_y5_usd_m']}M)", f"Core ₹{k['scenario_y5_core_cr']} Cr + Conditional ₹{k['scenario_y5_conditional_cr']} Cr"],
     ]
     for srow in summary_rows:

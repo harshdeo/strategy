@@ -45,6 +45,8 @@ tok = {
     "RESEARCH_USERS": res["external_users"],
     "RESEARCH_ROWS": res["external_rows"],
     "REPEAT_PCT": f"{rep_pct}%",
+    "REPEAT_USERS": res["external_repeat_users"],
+    "T_TEAMS_M3": t["teams_m3"], "T_TEAMS_M12": t["teams_m12"], "T_ARR_M12": inr(t["arr_m12_cr"]),
     "PASSAGES_M": f"{qd['passages_exact'] / 1e6:.2f}M",
     "ANN_M": f"{ann['total_rows'] / 1e6:.2f}M",
     "T_CASHOUT": t["cash_out_month"],
